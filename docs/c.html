@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5A1157"><meta name="color-scheme" content="light only">
+<title>मेरा अकाउंट · Door Butik</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Door Butik">
+<meta property="og:title" content="✂ Door Butik — मेरा अकाउंट"><meta property="og:description" content="अपना ऑर्डर, सिलाई की प्रगति, भुगतान और नाप एक जगह देखिए।">
+<meta property="og:image" content="https://filtara9811.github.io/door-butik/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--w:#5A1157;--g:#FFB800;--bg:#faf6fb;--ink:#2f2233;--mut:#7b6b7e;--ln:#e8dcea;--card:#fff;--soft:#f6edf6;--ok:#1f9d55;--bad:#c0262d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'Noto Sans Devanagari',system-ui,sans-serif;padding-bottom:84px;touch-action:manipulation}
+button,input,textarea{font-family:inherit}
+.top{background:linear-gradient(135deg,#5A1157,#7a1d76);color:#fff;padding:16px 18px 74px;border-radius:0 0 28px 28px}
+.top .row{display:flex;align-items:center;gap:12px}.av{width:52px;height:52px;border-radius:50%;background:#ffe9a8;color:var(--w);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;border:3px solid var(--g);overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.top small{opacity:.85}.top h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.wal{margin:-54px 0 14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 26px #5a115722;border:1px solid var(--ln)}
+.wal .t{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-weight:700;font-size:13px}
+.wal .amt{font-size:30px;font-weight:800;color:var(--w);line-height:1.1;margin:2px 0 10px}.wal .amt.z{color:var(--ok)}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stat div{background:var(--soft);border-radius:14px;padding:8px 6px;text-align:center;font-size:11px;color:var(--mut);font-weight:700}.stat b{display:block;font-size:15px;color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:24px;padding:14px;background:var(--w);color:#fff;font:800 15px 'Noto Sans Devanagari',sans-serif;margin-top:12px}.btn.gold{background:var(--g);color:#2f2233}.btn.ghost{background:transparent;color:var(--w);border:1.5px solid var(--w)}.btn:disabled{opacity:.6}
+h2.sec{font-size:16px;color:var(--w);margin:18px 2px 8px;font-weight:800}
+.oc{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:12px;width:100%;text-align:left;display:block;color:var(--ink)}
+.oc .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.oc b{font-size:15px}.oc small{display:block;color:var(--mut);font-size:12px}
+.chip{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:800;background:#fff3cd;color:#8a5a00;white-space:nowrap}.chip.ok{background:#d9f5e3;color:#116b38}.chip.bad{background:#fde2e2;color:#a01d24}
+.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 6px}.pg i{height:6px;border-radius:3px;background:var(--ln)}.pg i.on{background:var(--ok)}.pg i.cur{background:var(--g)}
+.pl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--ln);display:flex;max-width:560px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;border:0;background:transparent;padding:9px 0 8px;font:700 11px 'Noto Sans Devanagari',sans-serif;color:var(--mut)}.nav button span{display:block;font-size:22px;line-height:1.1}.nav button.on{color:var(--w)}.nav button.on span{transform:translateY(-1px) scale(1.12)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:12px}
+.ring{display:flex;align-items:center;gap:16px}.ring svg{flex:none}.ring .lg div{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:4px 0}.ring .lg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.pay{text-align:center}.pay canvas{width:200px;height:200px;border:1px solid var(--ln);border-radius:16px;margin:8px 0}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;border:1.5px solid var(--ln);border-radius:14px;padding:12px;font:600 15px 'Noto Sans Devanagari',sans-serif;outline:0;background:#fff;color:var(--ink)}input:focus,textarea:focus{border-color:var(--w)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{border:1.5px solid var(--ln);background:#fff;border-radius:18px;padding:7px 14px;font:700 13px 'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}.li:last-child{border:0}.li small{display:block;color:var(--mut);font-size:12px}.li b.p{color:var(--ok)}.li b.m{color:var(--bad)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(20,8,24,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}@keyframes fd{from{opacity:0}}
+.bs{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s}@keyframes up{from{transform:translateY(60px)}}
+.bs .gp{width:44px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 10px}.bs h3{margin:0 0 8px;color:var(--w)}
+.stp{list-style:none;margin:10px 0 4px;padding:0}.stp li{position:relative;padding:0 0 15px 40px;font-weight:700}.stp li small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.stp li:before{content:'';position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--ln)}.stp li:last-child:before{display:none}.stp li i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ln);color:#fff;font-style:normal;text-align:center;line-height:24px;font-size:13px}
+.stp li.ok i{background:var(--ok)}.stp li.ok:before{background:var(--ok)}.stp li.cur i{background:var(--g);color:#2f2233;animation:pl 1.2s infinite}.stp li.wait{color:var(--mut)}@keyframes pl{50%{opacity:.6}}
+.sm{background:var(--soft);border-radius:16px;padding:10px 14px;margin:8px 0;font-size:13px}.sm div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.sm .t{font-weight:800;color:var(--w);font-size:15px}
+.mz{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mz span{background:var(--soft);border-radius:12px;padding:4px 10px;font-size:13px}.mz b{color:var(--w)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}.ph{display:flex;flex-direction:column;align-items:center;gap:8px}.ph .av{width:96px;height:96px;font-size:40px}
+.msg{text-align:center;padding:70px 24px}.msg .ic{font-size:56px}.msg h2{color:var(--w)}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.op{border:2px solid var(--ln);background:#fff;border-radius:18px;padding:10px 12px;text-align:left;position:relative;font-family:inherit;color:var(--ink)}.op.on{border-color:#f08a24;background:#fff8ef;box-shadow:0 6px 16px #f08a2426}.op small{font-weight:700;color:var(--mut);display:block;font-size:13px}.op b{font-size:24px;display:block;line-height:1.2}.op em{font-style:normal;font-size:12px;font-weight:800;color:var(--ok)}.op.on:after{content:'✓';position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;background:#f08a24;color:#fff;text-align:center;line-height:24px;font-weight:800;font-size:14px}.op.wide{grid-column:1/-1}.op input{margin-top:4px;padding:8px 10px;font-size:18px}
+.ordrow{display:flex;gap:12px;align-items:center;border:1.5px solid var(--ln);border-radius:18px;padding:10px 12px;margin:8px 0}.ordrow .ic{width:46px;height:46px;border-radius:14px;background:#fff3e2;display:flex;align-items:center;justify-content:center;font-size:22px}.ordrow b.r{margin-left:auto;font-size:18px}
+.qrb{border:1.5px solid var(--ln);border-radius:22px;padding:14px;text-align:center;margin-top:10px}.qrw{position:relative;display:inline-block}.qrw canvas{width:230px;height:230px;border:1px solid var(--ln);border-radius:16px;display:block}.qrw .tm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:3px solid #f08a24;border-radius:30px;padding:4px 12px;font-weight:800;font-size:15px}.qrw.ex canvas{opacity:.15}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}.pills span{color:#fff;font-weight:800;font-size:12px;padding:4px 11px;border-radius:14px}
+.ok2{color:var(--ok);font-weight:800}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg"><div class="ic">⏳</div><p>आपका अकाउंट खुल रहा है…</p></div></div>
+<div id="ovl"></div>
+<script src="qr.js"></script>
+<script>
+const SB='https://goyvhgpfxjpxkytpeigr.supabase.co',KEY='sb_publishable_KvGMzlY-SAutX_XGSAqdEg_c6O_2T0n';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const QS=new URLSearchParams(location.search),TID=QS.get('t')||'',DEMO=QS.get('demo')==='1';
+const rpc=async(fn,body)=>{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}throw new Error(m||('HTTP '+r.status))}return r.json()};
+const money=n=>'₹'+(Math.round(+n||0)).toLocaleString('en-IN'),fdt=iso=>{try{return new Date(iso).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'})}catch(_){return iso||''}},fsh=t=>{try{return new Date(t).toLocaleDateString('hi-IN',{day:'numeric',month:'short'})}catch(_){return''}};
+const ST6=['रिक्वेस्ट','कटिंग','सिलाई','फिनिशिंग','डिस्पैच','डिलीवर'],EM6=['📥','✂️','🪡','🧼','🚚','🎉'];
+let D=null,TAB='home',timer=null;
+function toast(t){let e=$('#tst');if(!e){e=document.createElement('div');e.id='tst';e.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#2f2233;color:#fff;padding:10px 18px;border-radius:20px;z-index:99;font-weight:700;font-size:14px;max-width:86%;text-align:center';document.body.append(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400)}
+function ov(html){const d=document.createElement('div');d.className='ovl';d.innerHTML=html;$('#ovl').append(d);d.close=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});return d}
+function demo(){const mk=(id,n,st,adv,items,log)=>({rid:id,status:'approved',at:Date.now(),ord:{id:n,date:Date.now()-864e5*9,name:'आशु कुरैशी',mobile:'9540068380',due:new Date(Date.now()+864e5*6).toISOString().slice(0,10),items,disc:0,total:items.reduce((s,i)=>s+i.line,0),adv,rem:items.reduce((s,i)=>s+i.line,0)-adv,stage:st,fsTxt:['','कटिंग चल रही है','सिलाई चल रही है','फिनिशिंग चल रही है','डिस्पैच के लिए तैयार','डिलीवर हो गया'][st],times:[Date.now()-864e5*9,Date.now()-864e5*7,Date.now()-864e5*3,null,null,null].map((x,i)=>i<=st?x||Date.now()-864e5:null),log:log||[{t:Date.now()-864e5*9,txt:'ऑर्डर मिला'},{t:Date.now()-864e5*7,txt:'नाप ली गई'},{t:Date.now()-864e5*3,txt:'कटिंग शुरू'}].slice(0,2+st)}});
+ return{shop:{name:'Ashu Readymade',mobile:'9876543210',upi:'ashu@upi',fdisc:10,fcode:'abc'},cust:{name:'आशु कुरैशी',mobile:'9540068380',addr:'करोल बाग, दिल्ली',avatar:''},orders:[mk('r1','DB-1004',2,500,[{n:'सूट · पलाज़ो सूट',size:'M',qty:1,rate:1200,line:1200,m:[['अपर चेस्ट','36'],['कमर','32'],['हिप','40'],['लंबाई','44']]}]),mk('r2','DB-1001',5,1500,[{n:'लहंगा',size:'L',qty:1,rate:1500,line:1500,m:[['कमर','30'],['लंबाई','40']]},{n:'ब्लाउज़',size:'',qty:2,rate:350,line:700,m:[['चेस्ट','34']]}])],pays:[{id:'p1',rid:'r1',amt:300,ref:'UTR4821',status:'ok',at:Date.now()-864e5*4},{id:'p2',rid:'r1',amt:200,ref:'',status:'claimed',at:Date.now()-36e5}]}}
+async function load(){if(DEMO){D=demo();return}D=await rpc('butik_cust_get',{p_tid:TID})}
+const tot=()=>{let t=0,p=0;(D.orders||[]).forEach(o=>{if(o.ord){t+=+o.ord.total||0;p+=+o.ord.adv||0}});(D.pays||[]).forEach(x=>{if(x.status==='ok')p+=+x.amt});return{t,p:Math.min(p,t||p),r:Math.max(0,t-p)}};
+const ordPaid=o=>(+o.ord.adv||0)+(D.pays||[]).filter(x=>x.rid===o.rid&&x.status==='ok').reduce((s,x)=>s+ +x.amt,0);
+const ordRem=o=>Math.max(0,(+o.ord.total||0)-ordPaid(o));
+const claimed=()=>(D.pays||[]).filter(x=>x.status==='claimed').reduce((s,x)=>s+ +x.amt,0);
+function render(){const T=tot(),c=D.cust||{},nm=c.name||'ग्राहक',ini=(nm[0]||'C').toUpperCase();
+ const av=c.avatar?`<img src="${c.avatar}" alt="">`:esc(ini);
+ let body='';
+ if(TAB==='home')body=homeV(T);else if(TAB==='wal')body=walV(T);else if(TAB==='meas')body=measV();else body=profV(av);
+ $('#app').innerHTML=`<div class="top"><div class="row"><div class="av">${av}</div><div><small>${esc((D.shop||{}).name||'Door Butik')}</small><h1>नमस्ते ${esc(nm.split(' ')[0])} जी 🙏</h1></div></div></div>
+ <div class="wrap"><div class="wal"><div class="t"><span>💰 मेरा बाकी हिसाब</span><span>${D.orders.filter(o=>o.ord).length} ऑर्डर</span></div><div class="amt ${T.r?'':'z'}">${T.r?money(T.r):'सब चुकता ✓'}</div><div class="stat"><div><b>${money(T.t)}</b>कुल</div><div><b>${money(T.p)}</b>दिया</div><div><b>${money(T.r)}</b>बाकी</div></div>${claimed()?`<p class="hint" style="margin:8px 0 0;font-size:12px;color:var(--mut)">⏳ ${money(claimed())} का भुगतान दुकानदार की पुष्टि का इंतज़ार कर रहा है</p>`:''}</div>${body}</div>
+ <div class="nav">${[['home','🏠','होम'],['wal','💳','वॉलेट'],['meas','📏','मेरी नाप'],['prof','👤','प्रोफाइल']].map(([k,i,n])=>`<button type="button" class="${TAB===k?'on':''}" data-tab="${k}"><span>${i}</span>${n}</button>`).join('')}</div>`}
+function pgHTML(o){const s=Math.max(0,Math.min(5,+o.stage||0));return `<div class="pg">${ST6.map((_,i)=>`<i class="${i<s||s===5?'on':i===s?'cur':''}"></i>`).join('')}</div><div class="pl"><span>${ST6[s]}</span><span>${o.due?'📅 '+fdt(o.due):''}</span></div>`}
+function homeV(T){const os=D.orders;let h='<h2 class="sec">📦 मेरे ऑर्डर</h2>';
+ if(!os.length)h+='<div class="empty">अभी कोई ऑर्डर नहीं है।</div>';
+ os.forEach(o=>{if(!o.ord){h+=`<button type="button" class="oc" data-o="${o.rid}"><div class="h"><div><b>📥 नई रिक्वेस्ट</b><small>${fdt(o.at)}</small></div><span class="chip ${o.status==='rejected'?'bad':''}">${o.status==='rejected'?'रिजेक्ट':'अप्रूव का इंतज़ार'}</span></div></button>`;return}
+  const x=o.ord,rem=ordRem(o);h+=`<button type="button" class="oc" data-o="${o.rid}"><div class="h"><div><b>${esc(x.id)} · ${esc(x.items.map(i=>i.n.split(' · ')[0]).join(', '))}</b><small>${fdt(x.date)} · ${money(x.total)}</small></div><span class="chip ${x.stage>=5?'ok':''}">${esc(x.fsTxt||ST6[x.stage])}</span></div>${pgHTML(x)}<div class="pl" style="margin-top:6px"><span>${rem?'बाकी '+money(rem):'<span class="ok2">चुकता ✓</span>'}</span><span>विवरण ›</span></div></button>`});
+ if((D.shop||{}).fcode)h+=`<button type="button" class="btn gold" data-act="new">＋ नई नाप / नया ऑर्डर भेजें</button>`;return h}
+function ring(p,t){const R=44,C=2*Math.PI*R,f=t?Math.min(1,p/t):1;return `<svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" fill="none" stroke="#f0e3ee" stroke-width="14"/><circle cx="55" cy="55" r="${R}" fill="none" stroke="#1f9d55" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 55 55)"/><text x="55" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#2f2233">${Math.round(f*100)}%</text></svg>`}
+function walV(T){let h=`<div class="card"><div class="ring">${ring(T.p,T.t)}<div class="lg"><div><i style="background:#1f9d55"></i>दिया ${money(T.p)}</div><div><i style="background:#f0e3ee"></i>बाकी ${money(T.r)}</div><div style="color:var(--mut)">कुल ${money(T.t)}</div></div></div></div>`;
+ const sh=D.shop||{};
+ if(T.r>0){h+=`<h2 class="sec">💳 भुगतान करें</h2>`+(sh.upi?D.orders.filter(o=>o.ord&&ordRem(o)>0).map(o=>`<div class="ordrow"><div class="ic">✂️</div><div><b>${esc(o.ord.id)}</b><small style="display:block;color:var(--mut)">${esc(o.ord.items.map(i=>i.n.split(' · ')[0]).join(', '))} · बाकी ${money(ordRem(o))}</small></div><button type="button" class="chip ok" style="border:0;margin-left:auto;padding:8px 14px;font-size:13px" data-pay="${o.rid}">भुगतान ›</button></div>`).join(''):'<div class="card empty">दुकानदार ने अभी UPI नहीं जोड़ा है। दुकान पर या कैश से भुगतान करें।</div>')}
+ h+='<h2 class="sec">🧾 भुगतान का इतिहास</h2><div class="card">';const rows=[];
+ D.orders.forEach(o=>{if(o.ord&&+o.ord.adv)rows.push({t:o.ord.date,txt:'एडवांस · '+o.ord.id,a:+o.ord.adv,st:'ok'})});(D.pays||[]).forEach(x=>{const o=D.orders.find(z=>z.rid===x.rid);rows.push({t:x.at,txt:'UPI भुगतान'+(o&&o.ord?' · '+o.ord.id:'')+(x.ref?' · '+x.ref:''),a:+x.amt,st:x.status})});
+ rows.sort((a,b)=>b.t-a.t);h+=rows.length?rows.map(r=>`<div class="li"><span>${esc(r.txt)}<small>${fdt(r.t)}</small></span><span><b class="${r.st==='ok'?'p':''}">${money(r.a)}</b><small>${r.st==='ok'?'✓ मिल गया':r.st==='claimed'?'⏳ पुष्टि बाकी':'✕ नहीं मिला'}</small></span></div>`).join(''):'<div class="empty">अभी कोई भुगतान नहीं।</div>';return h+'</div>'}
+function measV(){let h='<h2 class="sec">📏 मेरी नाप</h2>',any=false;D.orders.forEach(o=>{if(!o.ord)return;o.ord.items.forEach(i=>{if(!(i.m||[]).length)return;any=true;h+=`<div class="card"><b>${esc(i.n)}${i.size?' · '+esc(i.size):''}</b><small style="display:block;color:var(--mut)">${esc(o.ord.id)} · ${fdt(o.ord.date)}</small><div class="mz">${i.m.map(m=>`<span>${esc(m[0])} <b>${esc(m[1])}</b></span>`).join('')}</div></div>`})});
+ if(!any)h+='<div class="empty">नाप अभी दर्ज नहीं है।</div>';if((D.shop||{}).fcode)h+=`<button type="button" class="btn" data-act="new">＋ नई नाप भेजें</button>`;return h}
+function profV(av){const c=D.cust||{};return `<h2 class="sec">👤 मेरी प्रोफाइल</h2><div class="card"><div class="ph"><div class="av" id="pav">${av}</div><label class="btn ghost" style="margin:0;width:auto;padding:8px 18px;font-size:13px">📷 फोटो बदलें<input type="file" id="pf" accept="image/*" hidden></label></div><label>नाम</label><input id="pn" value="${esc(c.name||'')}"><label>मोबाइल</label><input value="${esc(c.mobile||'')}" disabled><label>पता / शहर</label><input id="pad" value="${esc(c.addr||'')}" placeholder="शहर, इलाका…"><button type="button" class="btn ghost" id="loc" style="margin-top:8px">📍 मेरी लोकेशन अपने-आप भरें</button><button type="button" class="btn" data-act="save">✔ सेव करें</button></div><div class="card"><b>${esc((D.shop||{}).name||'')}</b>${(D.shop||{}).mobile?`<small style="display:block;color:var(--mut)">📞 ${esc(D.shop.mobile)}</small><a class="btn ghost" style="text-decoration:none;text-align:center" href="tel:${esc(D.shop.mobile)}">📞 दुकानदार को कॉल करें</a><a class="btn ghost" style="text-decoration:none;text-align:center" href="https://wa.me/91${esc(D.shop.mobile)}" target="_blank">💬 WhatsApp करें</a>`:''}</div>`}
+/* ---------- order sheet ---------- */
+function openOrder(rid){const o=D.orders.find(z=>z.rid===rid);if(!o)return;
+ if(!o.ord)return ov(`<div class="bs"><div class="gp"></div><h3>📥 रिक्वेस्ट</h3><ul class="stp"><li class="ok"><i>✓</i>फॉर्म भेजा गया<small>${fdt(o.at)}</small></li><li class="${o.status==='new'?'cur':'ok'}"><i>${o.status==='new'?'●':'✓'}</i>दुकानदार देख रहा है</li><li class="${o.status==='rejected'?'wait':'wait'}"><i>3</i>${o.status==='rejected'?'रिजेक्ट हुआ':'अप्रूव / रिजेक्ट'}</li></ul><button class="btn ghost" data-x>बंद करें</button></div>`);
+ const x=o.ord,s=Math.max(0,Math.min(5,+x.stage||0)),rem=ordRem(o);
+ const w=ov(`<div class="bs"><div class="gp"></div><h3>🧾 ऑर्डर ${esc(x.id)}</h3><ul class="stp">${ST6.map((n,i)=>{const c=i<s||s===5?'ok':i===s?'cur':'wait',tm=x.times&&x.times[i]?fsh(x.times[i]):'';return `<li class="${c}"><i>${c==='ok'?'✓':EM6[i]}</i>${n}<small>${i===s&&x.fsTxt?esc(x.fsTxt):c==='ok'?'हो गया':'बाकी'}${tm?' · '+tm:''}</small></li>`}).join('')}</ul>
+ ${(x.log||[]).length?`<h2 class="sec" style="margin-top:6px;font-size:14px">🕓 अपडेट</h2><div class="card" style="padding:4px 14px">${x.log.slice().reverse().map(l=>`<div class="li"><span>${esc(l.txt)}</span><small>${fsh(l.t)}</small></div>`).join('')}</div>`:''}
+ <div class="sm"><div class="t"><span>कुल</span><span>${money(x.total)}</span></div>${x.items.map(i=>`<div><span>${esc(i.n)}${i.size?' · '+esc(i.size):''} × ${i.qty}</span><span>${money(i.line)}</span></div>`).join('')}${x.disc?`<div><span>छूट</span><span>− ${money(x.disc)}</span></div>`:''}<div><span>दिया</span><span>${money(ordPaid(o))}</span></div><div><b>बाकी</b><b>${money(rem)}</b></div>${x.due?`<div><span>📅 डिलीवरी</span><span>${fdt(x.due)}</span></div>`:''}</div>
+ <button class="btn" id="iv">🧾 इनवॉइस डाउनलोड</button><button class="btn ghost" id="ip">🖨 प्रिंट / PDF</button>${rem&&(D.shop||{}).upi?'<button class="btn gold" id="pp">💳 बाकी भुगतान करें</button>':''}<button class="btn ghost" data-x>बंद करें</button></div>`);
+ $('#iv',w).onclick=()=>invoice(x,(D.shop||{}).name,'dl');$('#ip',w).onclick=()=>invoice(x,(D.shop||{}).name,'pr');const pp=$('#pp',w);if(pp)pp.onclick=()=>{w.close();paySheet(rid)}}
+/* ---------- pay ---------- */
+function upiLink(amt,o){const sh=D.shop||{};return `upi://pay?pa=${encodeURIComponent(sh.upi||'')}&pn=${encodeURIComponent(sh.name||'Door Butik')}&am=${(+amt||0).toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+(o?o.ord.id:''))}`}
+let PT=null;
+function paySheet(rid){const o=D.orders.find(z=>z.rid===rid);if(!o||!o.ord)return;const rem=ordRem(o),sh=D.shop||{},dp=+sh.fdisc||0,half=Math.ceil(rem/2),dis=Math.round(rem*dp/100),full=rem-dis;let mode='half',amt=half,left=300;
+ const w=ov(`<div class="bs"><div class="gp"></div><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="pt">🌗 आधा भुगतान</h3><button class="chip" data-x style="border:0;font-size:18px">✕</button></div>
+ <div class="ordrow"><div class="ic">✂️</div><div><b>${esc(o.ord.items.map(i=>i.n.split(' · ')[0]).join(', '))}</b><small style="display:block;color:var(--mut)">${esc(o.ord.id)} · ${esc(sh.name||'')}</small></div><b class="r">${money(rem)}</b></div>
+ <div class="opt"><button type="button" class="op on" data-m="half"><small>🌗 आधा</small><b>${money(half)}</b><em>बाकी ${money(rem-half)} डिलीवरी पर</em></button><button type="button" class="op" data-m="full"><small>💳 पूरा</small><b>${money(full)}</b><em>${dp?dp+'% छूट · '+money(dis)+' बचत':'बाकी कुछ नहीं'}</em></button><div class="op wide" data-m="cust"><small>✏️ अपनी रकम (कस्टम एडवांस)</small><input id="ca" inputmode="numeric" placeholder="जितना देना चाहें ₹ लिखिए" max="${rem}"></div></div>
+ <div class="qrb"><div class="qrw" id="qw"><canvas id="qrc"></canvas><span class="tm" id="tm">5:00</span></div><div class="pills"><span style="background:#2563eb">UPI</span><span style="background:#16a34a">GPay</span><span style="background:#6d28d9">PhonePe</span><span style="background:#0ea5e9">Paytm</span><span style="background:#f97316">BHIM</span></div><div style="font-weight:800;font-size:17px" id="to"></div><small style="color:var(--mut)">QR <span id="tm2">5:00</span> में एक्सपायर होगा · UPI ID: ${esc(sh.upi)}</small></div>
+ <a class="btn" id="upl" href="#" style="text-decoration:none;text-align:center">📲 UPI ऐप खोलकर भुगतान करें</a><label>UPI रेफरेंस / UTR (वैकल्पिक)</label><input id="ur" placeholder="भुगतान के बाद जो नंबर दिखे"><button class="btn gold" id="cs">✔ मैंने भुगतान कर दिया</button><p style="font-size:12px;color:var(--mut);text-align:center">दुकानदार पुष्टि करेगा, फिर आपका बाकी घट जाएगा।</p></div>`);
+ const draw=()=>{const c=$('#qrc',w);if(!window.qrCanvas||!c)return;const q=qrCanvas(upiLink(amt,o),400,1);c.width=q.width;c.height=q.height;c.getContext('2d').drawImage(q,0,0);$('#upl',w).href=upiLink(amt,o);$('#to',w).textContent=money(amt)+' → '+(sh.name||'')};
+ const tick=()=>{const m=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#tm',w).textContent=m;$('#tm2',w).textContent=m;if(left<=0){$('#qw',w).classList.add('ex');$('#tm',w).textContent='↻ नया QR';$('#tm',w).style.cursor='pointer'}};
+ const sel=m=>{mode=m;$$('.op',w).forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#pt',w).textContent=m==='half'?'🌗 आधा भुगतान':m==='full'?'💳 पूरा भुगतान':'✏️ अपनी रकम';if(m==='half')amt=half;else if(m==='full')amt=full;else amt=Math.min(rem,+$('#ca',w).value||0);left=300;$('#qw',w).classList.remove('ex');tick();draw()};
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)sel(b.dataset.m);if(e.target.id==='tm'&&left<=0)sel(mode)});
+ $('#ca',w).addEventListener('input',()=>{sel('cust')});
+ clearInterval(PT);PT=setInterval(()=>{if(!document.body.contains(w)){clearInterval(PT);return}if(left>0){left--;tick()}},1000);draw();tick();
+ $('#cs',w).onclick=async()=>{if(amt<=0)return toast('रकम लिखिए');const b=$('#cs',w);b.disabled=true;try{const ref=$('#ur',w).value.trim()+(mode==='full'&&dis?' (पूरा, छूट '+dis+')':'');if(!DEMO)await rpc('butik_pay_claim',{p_tid:TID,p_rid:o.rid,p_amt:amt,p_ref:ref});else D.pays.push({id:'n'+Date.now(),rid:o.rid,amt,ref,status:'claimed',at:Date.now()});toast('दुकानदार को बता दिया ✓');w.close();if(!DEMO)await load();render()}catch(e){b.disabled=false;toast('भेज नहीं पाए — इंटरनेट जाँचें')}}}
+/* ---------- profile ---------- */
+async function shrink(file,max,q){const u=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(u)}}
+let AVN=null;
+async function saveProf(){const c=D.cust;const b={p_tid:TID,p_name:$('#pn').value.trim(),p_addr:$('#pad').value.trim(),p_avatar:AVN||c.avatar||''};if(!b.p_name)return toast('नाम लिखिए');if(!DEMO){try{await rpc('butik_cust_save',b)}catch(_){return toast('सेव नहीं हुआ — इंटरनेट जाँचें')}}c.name=b.p_name;c.addr=b.p_addr;c.avatar=b.p_avatar;toast('प्रोफाइल सेव ✓');render()}
+function getLoc(btn){if(!navigator.geolocation)return toast('लोकेशन उपलब्ध नहीं');btn.textContent='⏳ ढूँढ रहे हैं…';navigator.geolocation.getCurrentPosition(async p=>{let a='';try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=hi&lat=${p.coords.latitude}&lon=${p.coords.longitude}`);const j=await r.json(),d=j.address||{};a=[d.road,d.neighbourhood||d.suburb,d.city||d.town||d.village,d.state,d.postcode].filter(Boolean).join(', ')}catch(_){}$('#pad').value=a||(p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4));btn.textContent='✅ लोकेशन मिल गई'},()=>{btn.textContent='📍 मेरी लोकेशन अपने-आप भरें';toast('लोकेशन की अनुमति दीजिए')},{timeout:15000})}
+/* ---------- invoice ---------- */
+async function invoice(o,shop,mode){try{await document.fonts.load("700 30px 'Noto Sans Devanagari'")}catch(_){}
+ const W=1240,rows=(o.items||[]).length,H=Math.max(1500,640+rows*84+420),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),F="'Noto Sans Devanagari',sans-serif",R=(t,xx,yy)=>{x.textAlign='right';x.fillText(t,xx,yy);x.textAlign='left'};
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#5A1157';x.fillRect(0,0,W,170);x.textBaseline='middle';x.fillStyle='#FFB800';x.font='900 56px '+F;x.fillText((shop||'Door Butik').toUpperCase().slice(0,26),56,70);x.fillStyle='#fff';x.font='700 32px '+F;x.fillText('इनवॉइस / बिल'+((o.shopMobile)?'  ·  📞 '+o.shopMobile:''),56,130);
+ x.fillStyle='#2f2233';x.font='700 30px '+F;x.fillText('ऑर्डर: '+(o.id||''),56,230);R('तारीख: '+new Date(o.date||Date.now()).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'}),W-56,230);
+ x.font='600 30px '+F;x.fillText('ग्राहक: '+(o.name||''),56,285);if(o.mobile)x.fillText('मोबाइल: '+o.mobile,56,335);if(o.addr){x.fillStyle='#6b5b6e';x.font='500 26px '+F;x.fillText(String(o.addr).slice(0,70),56,380)}
+ let y=430;x.fillStyle='#5A1157';x.fillRect(56,y,W-112,64);x.fillStyle='#fff';x.font='700 26px '+F;x.fillText('#  विवरण',76,y+32);R('नग',W-480,y+32);R('दर',W-300,y+32);R('रकम',W-76,y+32);y+=64;
+ (o.items||[]).forEach((i,k)=>{x.fillStyle=k%2?'#faf6fb':'#fff';x.fillRect(56,y,W-112,84);x.fillStyle='#2f2233';x.font='600 27px '+F;x.fillText((k+1)+'.  '+String(i.n+(i.size?' · '+i.size:'')).slice(0,34),76,y+42);R(String(i.qty),W-480,y+42);R(money(i.rate),W-300,y+42);x.font='800 28px '+F;R(money(i.line),W-76,y+42);y+=84});
+ y+=30;const paid=(+o.adv||0),L=[['कुल',money((+o.total||0)+(+o.disc||0))],...(o.disc?[['छूट','− '+money(o.disc)]]:[]),['कुल देय',money(o.total)],['भुगतान मिला',money(paid)],['बाकी',money(Math.max(0,o.total-paid))]];
+ L.forEach(l=>{const big=l[0]==='कुल देय'||l[0]==='बाकी';x.fillStyle=big?'#5A1157':'#4b3b4f';x.font=(big?'800 36px ':'600 28px ')+F;x.fillText(l[0],W-560,y+24);R(l[1],W-76,y+24);y+=big?64:52});
+ if(o.due){y+=10;x.fillStyle='#16a34a';x.font='700 28px '+F;x.fillText('📅 डिलीवरी की तारीख: '+fdt(o.due),56,y+24);y+=60}
+ x.fillStyle='#8b7d8e';x.font='500 24px '+F;x.textAlign='center';x.fillText('धन्यवाद 🙏  — '+(shop||'Door Butik'),W/2,H-70);x.textAlign='left';
+ const out=document.createElement('canvas');out.width=W;out.height=Math.min(H,Math.max(1200,y+170));out.getContext('2d').drawImage(cv,0,0);
+ const blob=await new Promise(r=>out.toBlob(r,'image/png')),fn='invoice-'+(o.id||'order')+'.png';
+ if(mode==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();toast('इनवॉइस डाउनलोड हो रही है ✓')}
+ else{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.append(f);f.contentDocument.write('<img src="'+out.toDataURL('image/png')+'" style="width:100%" onload="setTimeout(function(){print()},300)">');f.contentDocument.close();setTimeout(()=>f.remove(),60000)}}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if((b=t.closest('[data-tab]'))){TAB=b.dataset.tab;render();scrollTo(0,0);return}
+ if((b=t.closest('[data-o]')))return openOrder(b.dataset.o);
+ if((b=t.closest('[data-pay]')))return paySheet(b.dataset.pay);
+ if(t.closest('#loc'))return getLoc(t.closest('#loc'));
+ if((b=t.closest('[data-act]'))){const a=b.dataset.act;if(a==='save')return saveProf();if(a==='new'){const f=(D.shop||{}).fcode;if(f)location.href='f.html?l='+f+'&t='+TID}}});
+
+document.addEventListener('change',async e=>{if(e.target.id==='pf'&&e.target.files[0]){try{AVN=await shrink(e.target.files[0],320,.72);$('#pav').innerHTML='<img src="'+AVN+'" alt="">'}catch(_){}}});
+(async()=>{if(!TID&&!DEMO){$('#app').innerHTML='<div class="msg"><div class="ic">🔗</div><h2>लिंक सही नहीं है</h2><p>दुकानदार से अपना लिंक या QR दोबारा माँगिए।</p></div>';return}
+ try{await load()}catch(e){$('#app').innerHTML='<div class="msg"><div class="ic">📡</div><h2>अकाउंट नहीं खुल पाया</h2><p>इंटरनेट जाँचकर पेज दोबारा खोलिए।</p></div>';return}
+ if(!D){$('#app').innerHTML='<div class="msg"><div class="ic">🔗</div><h2>यह लिंक मौजूद नहीं है</h2><p>दुकानदार से नया लिंक माँगिए।</p></div>';return}
+ TAB=QS.get('tab')||'home';render();
+ if(!DEMO)timer=setInterval(async()=>{if($('#ovl').children.length||document.activeElement&&document.activeElement.tagName==='INPUT')return;try{await load();render();}catch(_){}},20000)})();
+</script>
+</body>
+</html>
