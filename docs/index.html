@@ -937,7 +937,7 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .pvf label{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:11px;font-weight:600;color:#5A1157;white-space:nowrap}
 .pvf input{width:64px;text-align:center;border:0;outline:0;font:600 19px 'Noto Sans Devanagari',sans-serif;color:#2f2233;background:none}.pvf input::placeholder{color:#B91C1C;font-size:13px}.pvf small{font-size:10px;color:#94a3b8}
 
-.addbar{display:flex;gap:6px;margin:10px 0 4px}.addbar .addrow{flex:1;margin:0!important;padding:11px 4px!important;font-size:12px!important;white-space:nowrap}
+.addbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.addbar .shf{flex:1 1 100%!important;background:#25D366!important;color:#fff!important;border:0!important;font-size:14px!important;padding:13px!important;border-radius:16px!important}.qrw{text-align:center}.qrw canvas{width:210px;height:210px;border:1px solid #e5d5e6;border-radius:14px}.addbar .addrow{flex:1;margin:0!important;padding:11px 4px!important;font-size:12px!important;white-space:nowrap}
 .ocb{display:flex;gap:8px;margin:6px 0 10px}.ocb .btn{flex:1;text-align:center;margin:0;cursor:pointer}
 .ocr,.grd{flex:1;min-height:0;overflow:auto}.gtb{margin-bottom:8px}.gtb .btn{margin:0;width:100%}
 .ocrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #eee5ee}.ocrow.off{opacity:.4}.ocn{flex:1;min-width:0}.ocn input{width:100%;border:0;border-bottom:1px solid #d9ccdc;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233;padding:2px 0;outline:0}.ocn small{font-size:10.5px;color:#8b7d8e}
@@ -1457,7 +1457,7 @@ function showForm(){
   <div class="nb3"><div class="t" id="nt">नोट लिखें…</div><button class="press" id="clip" aria-label="अटैच">📎</button><button class="press mic" id="mic" aria-label="वॉइस नोट">${MIC(20)}</button></div></div></div>
  <div class="bbar" id="bbar"><button class="bmn press" id="bmn" aria-label="छोटा करें">⌄</button><div class="bth" id="bth"></div><div class="bin" id="bin"></div><div class="bsw" id="bsw"><span class="bsl" id="bn">‹ ऑर्डर</span><span class="bsr" id="fc">कार्ट ›</span><b class="bkn" id="bkn" aria-label="खींचें">⇄</b></div><i class="bbd" id="bbd"></i></div><button class="ocf press" id="ocf" aria-label="फोटो से नाप भरें">📷</button></div>`);
  buildRows();$('#mdx').onclick=closeDrop;$('#airab').onclick=airaToggle;$('#airag').onclick=airaSettings;
- $('#rows').onclick=e=>{const xg=e.target.closest('[data-xg]');if(xg)return xg.dataset.xg==='ocr'?openOcr():openGrid();if(e.target.closest('[data-add]'))return openNamePicker(null);const a=e.target.closest('[data-act]');if(!a)return;const rw=a.closest('.row'),id=rw.dataset.id;cur=id;if(a.dataset.act==='tape')return rw.classList.contains('lock')?toast('पहले ऊपर की नाप भरें 🔒'):openTape();a.dataset.act==='guide'?openGuide():openVar()};
+ $('#rows').onclick=e=>{const xg=e.target.closest('[data-xg]');if(xg)return xg.dataset.xg==='share'?shareMeasForm():xg.dataset.xg==='ocr'?openOcr():openGrid();if(e.target.closest('[data-add]'))return openNamePicker(null);const a=e.target.closest('[data-act]');if(!a)return;const rw=a.closest('.row'),id=rw.dataset.id;cur=id;if(a.dataset.act==='tape')return rw.classList.contains('lock')?toast('पहले ऊपर की नाप भरें 🔒'):openTape();a.dataset.act==='guide'?openGuide():openVar()};
  $('#rows').oninput=e=>{const id=e.target.closest('.row').dataset.id;vals[id]=e.target.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');refresh()};
  $('#pf').onclick=openCust;$('#pc').onclick=openLooks;$('#addc').onclick=openAdd;$('#clip').onclick=openAttach;$('#nt').onclick=openMedia;$('#mic').onclick=openMedia;
  $('#tray3').onclick=e=>{const t=e.target.closest('.tp');if(!t)return;({tm:openMat,ts:openSize,tr:openRef})[t.id]()};
@@ -2001,7 +2001,7 @@ function openLooks(){
   if(i!==curLook){curLook=i;loadLook(looks[i]);applyLook(looks[i]);buildRows();paintTray();$('.list').scrollTo({top:0});toast(looks[i].name+' की नाप खुली')}o.close()};
  $('#nl',o).onclick=()=>{o.close();pendingNew=true;closeDrop();setTimeout(()=>toast('नया मॉडल / कपड़ा चुनकर ✂ नाप दबाइए'),500)};
 }
-function buildRows(){$('#rows').innerHTML=steps.map(rowHTML).join('')+'<div class="addbar">'+(isV()?'<button class="addrow press" data-add="1">＋ नई नाप</button>':'')+'<button class="addrow press" data-xg="grid">⊞ एक साथ भरें</button></div>';refresh();initRowLP()}
+function buildRows(){$('#rows').innerHTML=steps.map(rowHTML).join('')+'<div class="addbar">'+(isV()?'<button class="addrow press" data-add="1">＋ नई नाप</button>':'')+'<button class="addrow press" data-xg="grid">⊞ एक साथ भरें</button>'+(isV()?'<button class="addrow shf press" data-xg="share">📤 फॉर्म शेयर (WhatsApp)</button>':'')+'</div>';refresh();initRowLP()}
 const FN_BASE=['अपर चेस्ट','चेस्ट / बॉडी','कमर','हिप','लंबाई','बाजू','बाजू की लंबाई','बाजू का घेरा','मोहरी (कफ)','गला','आगे का गला','पीछे का गला','तीरा (कंधा)','घेरा','आर्महोल','जांघ','घुटना','पिंडली','पायचा (मोहरी)','टॉप लंबाई','पलाज़ो लंबाई','सलवार लंबाई','ब्लाउज़ लंबाई','स्कर्ट लंबाई','दुपट्टा लंबाई','कॉलर','पीठ की चौड़ाई'];
 function fieldBank(){const m=new Map();const add=n=>{n=String(n||'').trim();if(n&&!m.has(n.toLowerCase()))m.set(n.toLowerCase(),n)};
  (LS('db_fnames')||[]).forEach(add);steps.forEach(x=>add(x.h));try{TPLS.forEach(t=>t.fields.forEach(f=>add(f.h)))}catch(_){}FN_BASE.forEach(add);return[...m.values()]}
@@ -2565,7 +2565,17 @@ const brpc=async(fn,body)=>{const r=await fetch(BKU+'/rest/v1/rpc/'+fn,{method:'
 const hbx=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 async function shopAuth(){let sh=LS('db_shop');if(sh&&sh.id&&sh.key&&sh.ok)return sh;if(!sh||!sh.id||!sh.key){const h=hbx(16);sh={id:h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+hbx(6),key:hbx(24),ok:false}}
  await brpc('butik_register',{p_shop:sh.id,p_key:sh.key,p_name:(prof&&prof.name)||'Door Butik'});sh.ok=true;LS('db_shop',sh);return sh}
-window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name}});return FORMURL+code};
+window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name,vals:fv.vals||{}}});return FORMURL+code};
+async function shareMeasForm(){
+ if(!custOK()){toast('पहले ग्राहक का नाम और 10 अंक का मोबाइल भरें');return openCust()}
+ const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📤 फॉर्म शेयर</h3><p class="sub2">${esc(cust.name)} · ${esc(cust.mobile)}</p><div class="sc"><div class="qrw" id="qrw">⏳ लिंक बन रहा है…</div><p class="hint" style="text-align:center">ग्राहक यह QR स्कैन करे या लिंक खोले — नाप, फोटो भरकर सीधे आपके पास भेजेगा</p><button class="btn press" id="qW" disabled>💬 इसी नंबर पर WhatsApp भेजें</button><button class="btn ghost press" id="qC" disabled style="margin-top:8px">🔗 लिंक कॉपी करें</button></div>`,{h:'78%',pop:false});
+ const fv={name:cust.name,mobile:cust.mobile,due:cust.due||'',adv:'',vals:{...vals},lbl:{}};let link='';
+ try{link=await formLinkFor(curTplId,fv)}catch(e){$('#qrw',w).textContent='❌ लिंक नहीं बन पाया — इंटरनेट जाँचकर फिर खोलें'+(e.message==='old'?' (ऐप अपडेट करें)':'');return}
+ const q=await linkQR(link);$('#qrw',w).innerHTML='';if(q)$('#qrw',w).append(q);else $('#qrw',w).textContent=link;
+ const txt=`नमस्ते ${cust.name} जी 🙏\n${(prof&&prof.name)||'Door Butik'} की तरफ़ से आपका नाप-फॉर्म।\n\n👇 यहाँ खोलकर अपनी जानकारी, नाप और फोटो भरें (बाद में बदलाव भी कर सकते हैं):\n${link}`;
+ $('#qW',w).disabled=$('#qC',w).disabled=false;
+ $('#qW',w).onclick=()=>{const m=String(cust.mobile).replace(/\D/g,'').slice(-10);window.open('https://wa.me/91'+m+'?text='+encodeURIComponent(txt),'_blank')};
+ $('#qC',w).onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('लिंक कॉपी हो गया ✓')}catch(_){prompt('लिंक कॉपी करें',link)}}}
 let REQ=[];
 async function reqLoad(){const sh=LS('db_shop');if(!sh||!sh.ok)return REQ=[];try{REQ=await brpc('butik_list',{p_shop:sh.id,p_key:sh.key})}catch(_){}return REQ}
 function reqBox(){const n=REQ.filter(r=>r.status==='new').length,L=REQ.slice(0,30);if(!REQ.length)return'';
@@ -2898,6 +2908,7 @@ function tplCanvas(cat,fields,fv){fv=fv||{};const L=tplLayout(fields),cv=documen
  [['नाम',130,280,640],['मोबाइल',810,280,300],['डिलीवरी तारीख',130,350,420],['एडवांस ₹',640,350,470]].forEach(([t,a,b,w])=>{x.fillText(t,a,b);const tw=x.measureText(t).width;x.beginPath();x.moveTo(a+tw+14,b+16);x.lineTo(a+w,b+16);x.stroke();const key={'नाम':'name','मोबाइल':'mobile','डिलीवरी तारीख':'due','एडवांस ₹':'adv'}[t],v=fv[key];if(v){x.save();x.fillStyle='#1e3a8a';x.font='700 30px '+PF;x.fillText(key==='due'?fmt(v):String(v),a+tw+26,b-1);x.restore()}});
  x.fillStyle='#5A1157';x.font='700 30px '+PF;x.fillText('📏 नाप (इंच में)',110,430);
  L.boxes.forEach(b=>{x.strokeStyle='#5A1157';x.lineWidth=3;rrect(x,b.x,b.y,b.w,b.hh,22);x.stroke();x.font='600 24px '+PF;const tw=x.measureText(b.h).width;x.fillStyle='#fff';x.fillRect(b.x+b.w/2-tw/2-12,b.y-10,tw+24,20);x.fillStyle='#5A1157';x.textAlign='center';x.fillText(b.h,b.x+b.w/2,b.y);x.textAlign='left';x.fillStyle='#94a3b8';x.font='500 20px '+PF;x.fillText('inch',b.x+b.w-86,b.y+b.hh/2+8);const v=fv.vals&&fv.vals[b.id];if(v){x.fillStyle='#1e3a8a';x.font='700 46px '+PF;x.fillText(String(v),b.x+30,b.y+b.hh/2+10)}});
+ if(fv.qr){const by=Math.max(0,...L.boxes.map(b=>b.y+b.hh)),qs=200,qx=TW-130-qs-20,qy=TH-150-qs-34;if(by<qy-10){x.drawImage(fv.qr,qx,qy,qs,qs);x.fillStyle='#5A1157';x.font='700 22px '+PF;x.textAlign='center';x.fillText('स्कैन करके ऑनलाइन भरें / बदलें',qx+qs/2,qy+qs+22);x.textAlign='left'}}
  x.fillStyle='#a79aab';x.font='500 20px '+PF;x.textAlign='center';x.fillText('चारों कोने के काले चौकोर न ढकें · Door Butik',TW/2,TH-60);return cv}
 function getTplFields(cat,fv){const t=tplOf(cat),L=(fv&&fv.lbl)||{};return(cat===curTplId?steps:t.fields).map(f=>({id:f.id,h:L[f.id]||f.h}))}
 function tplEdit(k,fv,L,done){const box=k.indexOf('box:')===0,id=box?k.slice(4):'',f=box?L.boxes.find(z=>z.id===id):null,T={name:'ग्राहक का नाम',mobile:'मोबाइल नंबर',due:'डिलीवरी तारीख',adv:'एडवांस ₹'};
@@ -2905,19 +2916,21 @@ function tplEdit(k,fv,L,done){const box=k.indexOf('box:')===0,id=box?k.slice(4):
  const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>${box?esc(f.h):T[k]}</h3><div class="cfm" style="grid-template-columns:1fr">${box?`<label>बॉक्स का नाम (बदल सकते हैं)<input id="te1" value="${esc(f.h)}"></label>`:''}<label>${box?'नाप (इंच)':T[k]}<input id="te2" ${inp} ${k==='mobile'?'maxlength="10"':''} value="${esc(cur)}"></label></div><div class="sla3"><button class="btn press" id="teC">साफ़ करें</button><button class="btn gold press" id="teOk">✔ ठीक है</button></div>`,{h:'50%',pop:false});
  const ok=()=>{let v=$('#te2',w).value.trim();if(k==='mobile')v=v.replace(/\D/g,'');if(box){if(v)fv.vals[id]=v;else delete fv.vals[id];const nm=($('#te1',w).value||'').trim();if(nm&&nm!==f.h)fv.lbl[id]=nm}else fv[k]=v;w.close();done()};
  $('#teOk',w).onclick=ok;$('#teC',w).onclick=()=>{$('#te2',w).value=''};w.addEventListener('keydown',e=>{if(e.key==='Enter')ok()});setTimeout(()=>{try{$('#te2',w).focus()}catch(_){}},250)}
-async function formLinkFor(cat,fv){return window.makeFormLink?await window.makeFormLink(cat,fv):''}
+async function formLinkFor(cat,fv){if(!window.makeFormLink)throw new Error('old');return await window.makeFormLink(cat,fv)}
+const qrReady=()=>window.qrCanvas?Promise.resolve():loadJS('qr.js');
+async function linkQR(link){try{await qrReady();return qrCanvas(link,300,1)}catch(_){return null}}
 function openTplSheet(){let cat=curTplId;const fv={name:'',mobile:'',due:'',adv:'',vals:{},lbl:{}};
  const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>🖨 नाप-फॉर्म</h3><p class="sub2">किसी भी जगह टैप करके नाम, मोबाइल, तारीख या नाप भरिए, और बॉक्स का नाम भी बदल सकते हैं। छापिए या WhatsApp पर भेजिए।</p><div class="sgm" id="tpc">${TPLS.map(t=>`<button data-c="${t.id}" class="${t.id===cat?'on':''}">${t.em} ${esc(t.name)}</button>`).join('')}</div><div class="sc spv" id="tpv"></div><div class="sla3"><button class="btn tws press" id="tpS">💬 WhatsApp पर भेजें</button><button class="slm press" id="tpM" aria-label="और विकल्प">⋯</button></div>`,{h:'95%',pop:false});
  let cv=null;const draw=()=>{const fl=getTplFields(cat,fv),L=tplLayout(fl);cv=tplCanvas(tplOf(cat).name,fl,fv);const P=(x,y,w,h,k)=>`<button class="tph" data-tk="${k}" style="left:${x/TW*100}%;top:${y/TH*100}%;width:${w/TW*100}%;height:${h/TH*100}%"></button>`;
   $('#tpv',o).innerHTML=`<div class="a4w" style="position:relative"><img src="${cv.toDataURL('image/jpeg',.9)}" alt="फॉर्म">${P(130,250,650,60,'name')}${P(810,250,320,60,'mobile')}${P(130,320,430,60,'due')}${P(640,320,490,60,'adv')}${L.boxes.map(b=>P(b.x,b.y-12,b.w,b.hh+12,'box:'+b.id)).join('')}</div>`;LS('db_tpl_last',{cat,fields:fl})};
  draw();$('#tpc',o).onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;o.querySelectorAll('#tpc button').forEach(z=>z.classList.toggle('on',z===b));fv.vals={};fv.lbl={};draw()};
  $('#tpv',o).onclick=e=>{const b=e.target.closest('.tph');if(!b)return;tplEdit(b.dataset.tk,fv,tplLayout(getTplFields(cat,fv)),draw)};
- $('#tpS',o).onclick=async()=>{const bt=$('#tpS',o);bt.disabled=true;const old=bt.textContent;bt.textContent='⏳ तैयार हो रहा है…';let link='';try{link=await formLinkFor(cat,fv)}catch(e){}
+ $('#tpS',o).onclick=async()=>{const bt=$('#tpS',o);bt.disabled=true;const old=bt.textContent;bt.textContent='⏳ तैयार हो रहा है…';let link='';try{link=await formLinkFor(cat,fv);fv.qr=await linkQR(link);draw()}catch(e){toast('लिंक नहीं बन पाया — इंटरनेट जाँचें, अभी सिर्फ़ इमेज जाएगी')}
   const txt='नमस्ते 🙏 कृपया यह नाप-फॉर्म भरकर भेजिए।'+(link?'\n\n👇 सीधे यहाँ भरें (फोटो भी डाल सकते हैं):\n'+link:'')+'\n\n— '+((prof&&prof.name)||'Door Butik');
   try{const b=await cvBlob(cv);if(await nativeOut(b,'naap-form.png',txt))return;try{const f=new File([b],'naap-form.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'नाप फॉर्म'});return}}catch(e){if(e&&e.name==='AbortError')return}
    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}finally{bt.disabled=false;bt.textContent=old}};
  $('#tpM',o).onclick=()=>{const m=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>और विकल्प</h3><div class="sc"><button class="pmb" id="mP">🖨 PDF / प्रिंट</button><button class="pmb" id="mD">⬇ इमेज सेव करें</button></div>`,{h:'34%',pop:false});
-  $('#mP',m).onclick=async()=>{try{saveBlobOut(await cvPdf(cv,false),'naap-form-'+cat+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};$('#mD',m).onclick=async()=>saveBlobOut(await cvBlob(cv),'naap-form-'+cat+'.png')}}
+  $('#mP',m).onclick=async()=>{try{if(!fv.qr){try{fv.qr=await linkQR(await formLinkFor(cat,fv));draw()}catch(_){}}saveBlobOut(await cvPdf(cv,false),'naap-form-'+cat+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};$('#mD',m).onclick=async()=>{if(!fv.qr){try{fv.qr=await linkQR(await formLinkFor(cat,fv));draw()}catch(_){}}saveBlobOut(await cvBlob(cv),'naap-form-'+cat+'.png')}}}
 function solveH(a,b){/* a=[[u,v]x4] टेम्पलेट, b=[[x,y]x4] फोटो → 3x3 */
  const M=[];for(let i=0;i<4;i++){const[u,v]=a[i],[x,y]=b[i];M.push([u,v,1,0,0,0,-u*x,-v*x,x]);M.push([0,0,0,u,v,1,-u*y,-v*y,y])}
  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];if(Math.abs(d)<1e-12)return null;for(let k=c;k<9;k++)M[c][k]/=d;for(let r=0;r<8;r++)if(r!==c){const f=M[r][c];if(f)for(let k=c;k<9;k++)M[r][k]-=f*M[c][k]}}
@@ -3849,7 +3862,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-02.2';
+const APP_VER='2026-12-02.3';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;

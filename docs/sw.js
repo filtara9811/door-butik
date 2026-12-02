@@ -1,5 +1,5 @@
-const C='db-v2';
-const PRE=['./','./index.html','./sys1.js','./sys2.js'];
+const C='db-v3';
+const PRE=['./','./index.html','./sys1.js','./sys2.js','./qr.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
