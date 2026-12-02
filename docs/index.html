@@ -1070,6 +1070,10 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .mxfab .fc{width:44px;height:44px;border-radius:50%;background:#FFB800;font-size:20px;box-shadow:0 3px 8px rgba(255,184,0,.55)}.mxfab .fs{width:34px;height:34px;border-radius:50%;background:#F4EDF5;font-size:15px}
 .zrs{right:auto;left:8px}
 .mxb canvas.tfl,.mxb.on canvas.tfl{border:0}.mxb canvas.tfl{border-radius:10px}
+
+/* v46 form tap */
+.tph{position:absolute;background:transparent;border:0;border-radius:12px;padding:0}.tph:active{background:rgba(90,17,87,.14)}
+.btn.tws{background:#5A1157;color:#fff;font-weight:700}.cfm.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -2852,23 +2856,34 @@ const TW=1240,TH=1754;
 function tplLayout(fields){const n=fields.length,rows=Math.max(1,Math.ceil(n/2)),top=470,avail=TH-150-top,pitch=Math.min(150,avail/rows),bh=Math.min(96,pitch-34),bw=470,xs=[110,TW-110-bw];
  return{markers:[[60,60],[TW-60,60],[TW-60,TH-60],[60,TH-60]],ms:66,boxes:fields.map((f,k)=>({id:f.id,h:f.h,x:xs[k%2],y:top+Math.floor(k/2)*pitch+24,w:bw,hh:bh}))}}
 const cropRect=b=>({x:b.x+14,y:b.y+22,w:b.w-14-110,h:b.hh-22-10});
-function tplCanvas(cat,fields){const L=tplLayout(fields),cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const x=cv.getContext('2d');
+function tplCanvas(cat,fields,fv){fv=fv||{};const L=tplLayout(fields),cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const x=cv.getContext('2d');
  x.fillStyle='#fff';x.fillRect(0,0,TW,TH);x.fillStyle='#000';L.markers.forEach(m=>x.fillRect(m[0]-L.ms/2,m[1]-L.ms/2,L.ms,L.ms));x.textBaseline='middle';
  x.fillStyle='#5A1157';x.font='800 58px '+PF;x.textAlign='left';x.fillText('DOOR | BUTIK',130,130);x.font='600 30px '+PF;x.fillStyle='#4b3b4f';x.fillText('नाप पर्ची · '+cat,130,186);
  x.textAlign='right';x.fillStyle='#8b7d8e';x.font='500 22px '+PF;x.fillText('नीले/काले पेन से बॉक्स के अंदर साफ़ अंक लिखें · भिन्न: 12.5',TW-130,186);x.textAlign='left';
  x.strokeStyle='#8b7d8e';x.lineWidth=2;x.fillStyle='#2f2233';x.font='600 26px '+PF;
- [['नाम',130,280,640],['मोबाइल',810,280,300],['डिलीवरी तारीख',130,350,420],['एडवांस ₹',640,350,470]].forEach(([t,a,b,w])=>{x.fillText(t,a,b);const tw=x.measureText(t).width;x.beginPath();x.moveTo(a+tw+14,b+16);x.lineTo(a+w,b+16);x.stroke()});
+ [['नाम',130,280,640],['मोबाइल',810,280,300],['डिलीवरी तारीख',130,350,420],['एडवांस ₹',640,350,470]].forEach(([t,a,b,w])=>{x.fillText(t,a,b);const tw=x.measureText(t).width;x.beginPath();x.moveTo(a+tw+14,b+16);x.lineTo(a+w,b+16);x.stroke();const key={'नाम':'name','मोबाइल':'mobile','डिलीवरी तारीख':'due','एडवांस ₹':'adv'}[t],v=fv[key];if(v){x.save();x.fillStyle='#1e3a8a';x.font='700 30px '+PF;x.fillText(key==='due'?fmt(v):String(v),a+tw+26,b-1);x.restore()}});
  x.fillStyle='#5A1157';x.font='700 30px '+PF;x.fillText('📏 नाप (इंच में)',110,430);
- L.boxes.forEach(b=>{x.strokeStyle='#5A1157';x.lineWidth=3;rrect(x,b.x,b.y,b.w,b.hh,22);x.stroke();x.font='600 24px '+PF;const tw=x.measureText(b.h).width;x.fillStyle='#fff';x.fillRect(b.x+b.w/2-tw/2-12,b.y-10,tw+24,20);x.fillStyle='#5A1157';x.textAlign='center';x.fillText(b.h,b.x+b.w/2,b.y);x.textAlign='left';x.fillStyle='#94a3b8';x.font='500 20px '+PF;x.fillText('inch',b.x+b.w-86,b.y+b.hh/2+8)});
+ L.boxes.forEach(b=>{x.strokeStyle='#5A1157';x.lineWidth=3;rrect(x,b.x,b.y,b.w,b.hh,22);x.stroke();x.font='600 24px '+PF;const tw=x.measureText(b.h).width;x.fillStyle='#fff';x.fillRect(b.x+b.w/2-tw/2-12,b.y-10,tw+24,20);x.fillStyle='#5A1157';x.textAlign='center';x.fillText(b.h,b.x+b.w/2,b.y);x.textAlign='left';x.fillStyle='#94a3b8';x.font='500 20px '+PF;x.fillText('inch',b.x+b.w-86,b.y+b.hh/2+8);const v=fv.vals&&fv.vals[b.id];if(v){x.fillStyle='#1e3a8a';x.font='700 46px '+PF;x.fillText(String(v),b.x+30,b.y+b.hh/2+10)}});
  x.fillStyle='#a79aab';x.font='500 20px '+PF;x.textAlign='center';x.fillText('चारों कोने के काले चौकोर न ढकें · Door Butik',TW/2,TH-60);return cv}
-function getTplFields(cat){const t=tplOf(cat);return(cat===curTplId?steps:t.fields).map(f=>({id:f.id,h:f.h}))}
-function openTplSheet(){let cat=curTplId;
- const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>🖨 छपने वाला नाप-फॉर्म</h3><p class="sub2">इसे A4 पर छापिए (या खाली बिल-बुक की जगह रखिए)। दुकानदार बॉक्स में पेन से नाप लिखे, फिर 📷 से फोटो लेते ही सब अपने-आप भर जाएगा।</p><div class="sgm" id="tpc">${TPLS.map(t=>`<button data-c="${t.id}" class="${t.id===cat?'on':''}">${t.em} ${esc(t.name)}</button>`).join('')}</div><div class="sc spv" id="tpv"></div><div class="sla3"><button class="btn gold press" id="tpP">🖨 PDF / प्रिंट</button><button class="btn press" id="tpS">↗ शेयर</button><button class="slm press" id="tpD" aria-label="इमेज">⬇</button></div>`,{h:'95%',pop:false});
- let cv=null;const draw=()=>{const fl=getTplFields(cat);cv=tplCanvas(tplOf(cat).name,fl);$('#tpv',o).innerHTML=`<div class="a4w"><img src="${cv.toDataURL('image/jpeg',.9)}" alt="फॉर्म"></div>`;LS('db_tpl_last',{cat,fields:fl})};
- draw();$('#tpc',o).onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;o.querySelectorAll('#tpc button').forEach(z=>z.classList.toggle('on',z===b));draw()};
- $('#tpP',o).onclick=async()=>{try{saveBlobOut(await cvPdf(cv,false),'naap-form-'+cat+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};
- $('#tpD',o).onclick=async()=>saveBlobOut(await cvBlob(cv),'naap-form-'+cat+'.png');
- $('#tpS',o).onclick=async()=>{const b=await cvBlob(cv);if(await nativeOut(b,'naap-form.png'))return;try{const f=new File([b],'naap-form.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'नाप फॉर्म'});return}}catch(e){if(e&&e.name==='AbortError')return}saveBlobOut(b,'naap-form.png')}}
+function getTplFields(cat,fv){const t=tplOf(cat),L=(fv&&fv.lbl)||{};return(cat===curTplId?steps:t.fields).map(f=>({id:f.id,h:L[f.id]||f.h}))}
+function tplEdit(k,fv,L,done){const box=k.indexOf('box:')===0,id=box?k.slice(4):'',f=box?L.boxes.find(z=>z.id===id):null,T={name:'ग्राहक का नाम',mobile:'मोबाइल नंबर',due:'डिलीवरी तारीख',adv:'एडवांस ₹'};
+ const cur=box?(fv.vals[id]||''):(fv[k]||''),inp=k==='due'?'type="date"':k==='mobile'||k==='adv'||box?'inputmode="decimal"':'';
+ const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>${box?esc(f.h):T[k]}</h3><div class="cfm" style="grid-template-columns:1fr">${box?`<label>बॉक्स का नाम (बदल सकते हैं)<input id="te1" value="${esc(f.h)}"></label>`:''}<label>${box?'नाप (इंच)':T[k]}<input id="te2" ${inp} ${k==='mobile'?'maxlength="10"':''} value="${esc(cur)}"></label></div><div class="sla3"><button class="btn press" id="teC">साफ़ करें</button><button class="btn gold press" id="teOk">✔ ठीक है</button></div>`,{h:'50%',pop:false});
+ const ok=()=>{let v=$('#te2',w).value.trim();if(k==='mobile')v=v.replace(/\D/g,'');if(box){if(v)fv.vals[id]=v;else delete fv.vals[id];const nm=($('#te1',w).value||'').trim();if(nm&&nm!==f.h)fv.lbl[id]=nm}else fv[k]=v;w.close();done()};
+ $('#teOk',w).onclick=ok;$('#teC',w).onclick=()=>{$('#te2',w).value=''};w.addEventListener('keydown',e=>{if(e.key==='Enter')ok()});setTimeout(()=>{try{$('#te2',w).focus()}catch(_){}},250)}
+async function formLinkFor(cat,fv){return window.makeFormLink?await window.makeFormLink(cat,fv):''}
+function openTplSheet(){let cat=curTplId;const fv={name:'',mobile:'',due:'',adv:'',vals:{},lbl:{}};
+ const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>🖨 नाप-फॉर्म</h3><p class="sub2">किसी भी जगह टैप करके नाम, मोबाइल, तारीख या नाप भरिए, और बॉक्स का नाम भी बदल सकते हैं। छापिए या WhatsApp पर भेजिए।</p><div class="sgm" id="tpc">${TPLS.map(t=>`<button data-c="${t.id}" class="${t.id===cat?'on':''}">${t.em} ${esc(t.name)}</button>`).join('')}</div><div class="sc spv" id="tpv"></div><div class="sla3"><button class="btn tws press" id="tpS">💬 WhatsApp पर भेजें</button><button class="slm press" id="tpM" aria-label="और विकल्प">⋯</button></div>`,{h:'95%',pop:false});
+ let cv=null;const draw=()=>{const fl=getTplFields(cat,fv),L=tplLayout(fl);cv=tplCanvas(tplOf(cat).name,fl,fv);const P=(x,y,w,h,k)=>`<button class="tph" data-tk="${k}" style="left:${x/TW*100}%;top:${y/TH*100}%;width:${w/TW*100}%;height:${h/TH*100}%"></button>`;
+  $('#tpv',o).innerHTML=`<div class="a4w" style="position:relative"><img src="${cv.toDataURL('image/jpeg',.9)}" alt="फॉर्म">${P(130,250,650,60,'name')}${P(810,250,320,60,'mobile')}${P(130,320,430,60,'due')}${P(640,320,490,60,'adv')}${L.boxes.map(b=>P(b.x,b.y-12,b.w,b.hh+12,'box:'+b.id)).join('')}</div>`;LS('db_tpl_last',{cat,fields:fl})};
+ draw();$('#tpc',o).onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;o.querySelectorAll('#tpc button').forEach(z=>z.classList.toggle('on',z===b));fv.vals={};fv.lbl={};draw()};
+ $('#tpv',o).onclick=e=>{const b=e.target.closest('.tph');if(!b)return;tplEdit(b.dataset.tk,fv,tplLayout(getTplFields(cat,fv)),draw)};
+ $('#tpS',o).onclick=async()=>{const bt=$('#tpS',o);bt.disabled=true;const old=bt.textContent;bt.textContent='⏳ तैयार हो रहा है…';let link='';try{link=await formLinkFor(cat,fv)}catch(e){}
+  const txt='नमस्ते 🙏 कृपया यह नाप-फॉर्म भरकर भेजिए।'+(link?'\n\n👇 सीधे यहाँ भरें (फोटो भी डाल सकते हैं):\n'+link:'')+'\n\n— '+((prof&&prof.name)||'Door Butik');
+  try{const b=await cvBlob(cv);if(await nativeOut(b,'naap-form.png',txt))return;try{const f=new File([b],'naap-form.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'नाप फॉर्म'});return}}catch(e){if(e&&e.name==='AbortError')return}
+   window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}finally{bt.disabled=false;bt.textContent=old}};
+ $('#tpM',o).onclick=()=>{const m=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>और विकल्प</h3><div class="sc"><button class="pmb" id="mP">🖨 PDF / प्रिंट</button><button class="pmb" id="mD">⬇ इमेज सेव करें</button></div>`,{h:'34%',pop:false});
+  $('#mP',m).onclick=async()=>{try{saveBlobOut(await cvPdf(cv,false),'naap-form-'+cat+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};$('#mD',m).onclick=async()=>saveBlobOut(await cvBlob(cv),'naap-form-'+cat+'.png')}}
 function solveH(a,b){/* a=[[u,v]x4] टेम्पलेट, b=[[x,y]x4] फोटो → 3x3 */
  const M=[];for(let i=0;i<4;i++){const[u,v]=a[i],[x,y]=b[i];M.push([u,v,1,0,0,0,-u*x,-v*x,x]);M.push([0,0,0,u,v,1,-u*y,-v*y,y])}
  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];if(Math.abs(d)<1e-12)return null;for(let k=c;k<9;k++)M[c][k]/=d;for(let r=0;r<8;r++)if(r!==c){const f=M[r][c];if(f)for(let k=c;k<9;k++)M[r][k]-=f*M[c][k]}}
@@ -3357,9 +3372,9 @@ function composeOut(scale=1){const c=document.createElement('canvas');c.width=Ma
  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
  if(bg.k!=='none'&&(bg.k!=='img'||bg.im)){if(!bgDat||!bgKey)ensureBg();const t=document.createElement('canvas');t.width=W;t.height=H;const tx=t.getContext('2d');tx.putImageData(new ImageData(new Uint8ClampedArray(bgDat),W,H),0,0);x.drawImage(t,0,0,c.width,c.height)}
  x.drawImage(cv,0,0,c.width,c.height);return c}
-async function nativeOut(b,fn){const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return false;const P=C.Plugins||{};if(!P.Filesystem||!P.Share)return false;
+async function nativeOut(b,fn,text){const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return false;const P=C.Plugins||{};if(!P.Filesystem||!P.Share)return false;
  try{const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(b)});
-  const w=await P.Filesystem.writeFile({path:fn,data,directory:'CACHE'});await P.Share.share({title:'Door Butik',url:w.uri,dialogTitle:'इमेज सेव / शेयर करें'});return true}catch(e){if(e&&/cancel/i.test(String(e.message||e)))return true;return false}}
+  const w=await P.Filesystem.writeFile({path:fn,data,directory:'CACHE'});await P.Share.share(Object.assign({title:'Door Butik',url:w.uri,dialogTitle:'इमेज सेव / शेयर करें'},text?{text}:{}));return true}catch(e){if(e&&/cancel/i.test(String(e.message||e)))return true;return false}}
 async function saveImg(){const c=composeOut(1);c.toBlob(async b=>{if(!b)return toast('इमेज नहीं बन पाई');const fn='door-butik-'+Date.now()+'.png';if(await nativeOut(b,fn))return;
  try{const dl=window.claude&&await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:b});return toast('इमेज सेव हो गई ✓')}}catch(e){if(e&&e.code==='declined')return;if(e&&e.code!=='unavailable'&&e.code!=='not_granted'){toast('सेव नहीं हो पाई');return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('इमेज सेव हो रही है ⬇')},'image/png')}
@@ -3800,7 +3815,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-11-19.6';
+const APP_VER='2026-12-02.1';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
