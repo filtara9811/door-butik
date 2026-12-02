@@ -984,6 +984,9 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .oact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.oact button,.oact .oa{flex:1;padding:10px 8px;border-radius:14px;background:#F4EDF5;color:#5A1157;font:700 12px 'Noto Sans Devanagari',sans-serif;text-align:center;text-decoration:none;min-width:80px}.oact .pri{flex:2;background:#FFB800;color:#5A1157}
 
 /* v39 slip + search */
+.rqb{background:#fff;border:1.5px solid #FFB800;border-radius:20px;padding:12px;margin-bottom:12px}.rqh{font-weight:800;color:#5A1157;margin-bottom:8px}.rqh b{background:#FFB800;color:#2f2233;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:6px}
+.rqi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;background:#faf4fb;border-radius:14px;padding:10px 12px;margin-top:6px;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233}.rqi small{display:block;font-weight:500;color:#7b6b7e;font-size:12px}.rqi em{font-style:normal;font-size:12px;white-space:nowrap}.rqi.new{background:#fff6dc}
+.rim{display:flex;flex-wrap:wrap;gap:8px}.rim figure{margin:0;width:96px}.rim img{width:96px;height:96px;object-fit:cover;border-radius:12px}.rim figcaption{font-size:11px;text-align:center;color:#7b6b7e}.rta{width:100%;box-sizing:border-box;min-height:64px;border:1.5px solid #e5d5e6;border-radius:12px;padding:10px;font:600 14px 'Noto Sans Devanagari',sans-serif}.rl{display:block;margin:8px 0}.rl input{width:100%;box-sizing:border-box}
 .osr{margin-bottom:10px}.osr input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:18px;border:1.5px solid #e5d5e6;background:#fff;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233;outline:0}.osr input:focus{border-color:#5A1157}
 .osf{margin:6px 2px;font:600 12.5px 'Noto Sans Devanagari',sans-serif;color:#16a34a}
 .pvi.cf{cursor:pointer;overflow:hidden}.pvi.cf img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
@@ -2533,11 +2536,12 @@ function openOrderEdit(o){
 function showOrders(hl=[]){
  if(!isV())return showOrdersC(hl);
  orders.forEach(o=>o.pieces.forEach(ensurePno));saveAll();
- screen('📦 ऑर्डर डैशबोर्ड','<div class="osr"><input id="osn" autocomplete="off" placeholder="🔎 पर्ची नं. / इनवॉइस / नाम / मोबाइल" value="'+esc(oSt.q||'')+'"></div><div id="od"></div>');
- const runS=()=>{};
+ screen('📦 ऑर्डर डैशबोर्ड','<div class="osr"><input id="osn" autocomplete="off" placeholder="🔎 पर्ची नं. / इनवॉइस / नाम / मोबाइल" value="'+esc(oSt.q||'')+'"></div><div id="oreq"></div><div id="od"></div>');
+ const runS=()=>{};reqDraw();reqLoad().then(reqDraw);
  const draw=()=>{const sb=$('#sb'),y=sb.scrollTop;$('#od').innerHTML=ordDash();sb.scrollTop=y;const mo=$('#mo');if(mo)mo.onclick=showHome};draw();
  $('#osn').oninput=e=>{oSt.q=e.target.value;draw()};
  $('#sb').onclick=e=>{const t=e.target;let b;
+  if((b=t.closest('[data-rq]'))){return reqOpen(b.dataset.rq,draw)}
   if((b=t.closest('[data-chip]'))){oSt.chip=b.dataset.chip;return draw()}
   if((b=t.closest('[data-sf]'))){oSt.st=b.dataset.sf;return draw()}
   if((b=t.closest('[data-wa]'))){const o=orders.find(x=>x.id===b.dataset.wa);if(o)waUpdate(o);return}
@@ -2555,6 +2559,36 @@ function pickWorker(o,key,fwd,done){const nm=FS[key][1].replace(/ चल रह�
  w.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){sel=b.dataset.w;dr()}});
  $('#wkad',w).onclick=()=>{const v=$('#wkin',w).value.trim();if(!v)return;if(!WK.includes(v)){WK.push(v);LS('db_wk',WK)}sel=v;$('#wkin',w).value='';dr()};
  $('#wkok',w).onclick=()=>{o.wk=o.wk||{};o.wk[key]=sel;if(fwd){setFS(o,key,'वेंडर: '+FS[key][1]+(sel?' — '+sel:''))}else{o.log.push({t:Date.now(),txt:FS[key][1]+' — कारीगर: '+(sel||'कोई नहीं')});saveAll()}const wa=fwd&&$('#wkwa',w)&&$('#wkwa',w).checked&&o.cust.mobile;w.close();if(fwd)toast(NXL[key]+' ✓');try{homeNavRefresh()}catch(_){}done&&done();if(wa)waUpdate(o)}}
+/* ---------- ONLINE FORM (Supabase butik_*) ---------- */
+const BKU='https://goyvhgpfxjpxkytpeigr.supabase.co',BKK='sb_publishable_KvGMzlY-SAutX_XGSAqdEg_c6O_2T0n',FORMURL='https://filtara9811.github.io/door-butik/f.html?l=';
+const brpc=async(fn,body)=>{const r=await fetch(BKU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:BKK,Authorization:'Bearer '+BKK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}throw new Error(m||('HTTP '+r.status))}return r.json()};
+const hbx=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+async function shopAuth(){let sh=LS('db_shop');if(sh&&sh.id&&sh.key&&sh.ok)return sh;if(!sh||!sh.id||!sh.key){const h=hbx(16);sh={id:h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+hbx(6),key:hbx(24),ok:false}}
+ await brpc('butik_register',{p_shop:sh.id,p_key:sh.key,p_name:(prof&&prof.name)||'Door Butik'});sh.ok=true;LS('db_shop',sh);return sh}
+window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name}});return FORMURL+code};
+let REQ=[];
+async function reqLoad(){const sh=LS('db_shop');if(!sh||!sh.ok)return REQ=[];try{REQ=await brpc('butik_list',{p_shop:sh.id,p_key:sh.key})}catch(_){}return REQ}
+function reqBox(){const n=REQ.filter(r=>r.status==='new').length,L=REQ.slice(0,30);if(!REQ.length)return'';
+ return `<div class="rqb"><div class="rqh">📥 ऑनलाइन फॉर्म ${n?`<b>${n} नए</b>`:''}</div>${L.map(r=>{const d=r.data||{},st=r.status==='new'?'🆕 नया':r.status==='approved'?'✅ अप्रूव':'❌ रिजेक्ट';return `<button class="rqi ${r.status}" data-rq="${r.id}"><span><b>${esc(d.name||'—')}</b> · ${esc(d.mobile||'')}<small>${esc(d.catName||'')}${d.due?' · 📅 '+esc(fmt(d.due)):''}${r.n?' · 🖼 '+r.n:''}</small></span><em>${st}</em></button>`}).join('')}</div>`}
+function reqDraw(){const b=$('#oreq');if(b)b.innerHTML=reqBox()}
+async function reqOpen(id,after){const sh=LS('db_shop');let R;try{R=await brpc('butik_get',{p_shop:sh.id,p_key:sh.key,p_id:id})}catch(_){return toast('खुल नहीं पाया — इंटरनेट जाँचें')}if(!R)return;
+ const d=R.data||{},F=d.fields||[],imgs=R.imgs||[];
+ const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📥 ${esc(d.catName||'नाप फॉर्म')}</h3><p class="sub2">ग्राहक ने खुद भरा — जो बदलना हो बदलिए</p><div class="sc">
+ <div class="cfm"><label>नाम<input id="rn" value="${esc(d.name||'')}"></label><label>मोबाइल<input id="rm" inputmode="numeric" maxlength="10" value="${esc(d.mobile||'')}"></label><label>डिलीवरी तारीख<input id="rd" type="date" value="${esc(d.due||'')}"></label><label>एडवांस ₹<input id="ra" inputmode="decimal" value="${esc(d.adv||'')}"></label></div>
+ <label class="rl">पता<input id="rad" value="${esc(d.addr||'')}"></label>
+ <div class="lbl">📏 नाप (इंच)</div><div class="cfm">${F.map(f=>`<label>${esc(f.h)}<input data-rv="${esc(f.id)}" inputmode="decimal" value="${esc((d.vals||{})[f.id]||'')}"></label>`).join('')||'<p class="hint">कोई नाप नहीं</p>'}</div>
+ <div class="lbl">📝 नोट</div><textarea id="rno" class="rta">${esc(d.notes||'')}</textarea>
+ ${imgs.length?`<div class="lbl">🖼 फोटो (${imgs.length})</div><div class="rim">${imgs.map(i=>`<figure><img src="${i.u}" alt=""><figcaption>${i.k==='fab'?'कपड़ा':'डिज़ाइन'}</figcaption></figure>`).join('')}</div>`:''}
+ ${R.note?`<p class="hint">पिछला नोट: ${esc(R.note)}</p>`:''}</div>
+ <div class="sla3"><button class="btn ghost press" id="rX">❌ रिजेक्ट</button><button class="btn ghost press" id="rS">✏ सेव</button><button class="btn press" id="rOk">✅ अप्रूव</button></div>`,{h:'92%'});
+ const collect=()=>{const v={};w.querySelectorAll('[data-rv]').forEach(i=>{const x=i.value.trim();if(x)v[i.dataset.rv]=x});return{...d,name:$('#rn',w).value.trim(),mobile:$('#rm',w).value.replace(/\D/g,''),due:$('#rd',w).value,adv:$('#ra',w).value.trim(),addr:$('#rad',w).value.trim(),notes:$('#rno',w).value.trim(),vals:v}};
+ const save=async(st,note,dd)=>{try{await brpc('butik_set',{p_shop:sh.id,p_key:sh.key,p_id:id,p_status:st,p_note:note||'',p_data:dd})}catch(_){toast('सेव नहीं हुआ — इंटरनेट जाँचें');return false}return true};
+ $('#rS',w).onclick=async()=>{if(await save(R.status,R.note,collect())){toast('बदलाव सेव ✓');w.close();await reqLoad();reqDraw();after&&after()}};
+ $('#rX',w).onclick=()=>{const n=prompt('रिजेक्ट का कारण (वैकल्पिक)','');if(n===null)return;(async()=>{if(await save('rejected',n,collect())){toast('रिजेक्ट किया');w.close();await reqLoad();reqDraw();after&&after()}})()};
+ $('#rOk',w).onclick=async()=>{const dd=collect();if(!dd.name)return toast('नाम खाली है');if(R.status==='approved'&&!confirm('यह पहले अप्रूव हो चुका है। दोबारा ऑर्डर बनाएँ?'))return;if(!(await save('approved','',dd)))return;const o=orderFromReq(dd,imgs);orders.unshift(o);saveAll();toast('अप्रूव ✓ — ऑर्डर '+o.id+' बन गया');w.close();await reqLoad();try{showOrders()}catch(_){}after&&after()}}
+function orderFromReq(d,imgs){const F=d.fields||[],refs=imgs.filter(i=>i.k!=='fab').map(i=>i.u),fb=imgs.filter(i=>i.k==='fab').map(i=>i.u),cf={};fb.forEach((u,i)=>cf['मेरा कपड़ा '+(i+1)]=u);
+ const p={id:'P'+Date.now(),pn:d.catName||'सूट',qty:1,base:BASE,cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},meas:F.map(f=>[f.h,(d.vals||{})[f.id]||'']).filter(m=>m[1]!==''),des:[],add:[],fabs:[],mtr:[],notes:d.notes||'',size:'',refs,cfab:cf,thumb:refs[0]||fb[0]||''};p.no=nextPno();
+ const adv=+d.adv||0;return{id:'DB-'+(1001+orders.length),cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},pieces:[p],disc:0,adv,pay:{kind:'half',mode:'cash'},coupon:'',rem:0,stage:0,times:[Date.now()],thumb:p.thumb,fs:'placed',log:[{t:Date.now(),txt:'ऑनलाइन फॉर्म से — दुकानदार ने अप्रूव किया'}]}}
 /* ---------- PROFILE MENU (drawer) ---------- */
 let prof=LS('db_prof')||{name:'Door Butik',owner:'',mobile:'',photo:''},notifOn=LS('db_notif')!==false;
 const profIni=()=>esc((prof.owner||prof.name||'D')[0].toUpperCase());
@@ -3815,7 +3849,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-02.1';
+const APP_VER='2026-12-02.2';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
