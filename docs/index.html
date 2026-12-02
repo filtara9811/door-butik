@@ -984,7 +984,7 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .oact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.oact button,.oact .oa{flex:1;padding:10px 8px;border-radius:14px;background:#F4EDF5;color:#5A1157;font:700 12px 'Noto Sans Devanagari',sans-serif;text-align:center;text-decoration:none;min-width:80px}.oact .pri{flex:2;background:#FFB800;color:#5A1157}
 
 /* v39 slip + search */
-.rqb{background:#fff;border:1.5px solid #FFB800;border-radius:20px;padding:12px;margin-bottom:12px}.rqh{font-weight:800;color:#5A1157;margin-bottom:8px}.rqh b{background:#FFB800;color:#2f2233;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:6px}
+.rqit{border:1.5px solid #e5d5e6;border-radius:16px;padding:10px;margin:10px 0}.rqt{margin-bottom:6px;color:#5A1157}.rqb{background:#fff;border:1.5px solid #FFB800;border-radius:20px;padding:12px;margin-bottom:12px}.rqh{font-weight:800;color:#5A1157;margin-bottom:8px}.rqh b{background:#FFB800;color:#2f2233;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:6px}
 .rqi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;background:#faf4fb;border-radius:14px;padding:10px 12px;margin-top:6px;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233}.rqi small{display:block;font-weight:500;color:#7b6b7e;font-size:12px}.rqi em{font-style:normal;font-size:12px;white-space:nowrap}.rqi.new{background:#fff6dc}
 .rim{display:flex;flex-wrap:wrap;gap:8px}.rim figure{margin:0;width:96px}.rim img{width:96px;height:96px;object-fit:cover;border-radius:12px}.rim figcaption{font-size:11px;text-align:center;color:#7b6b7e}.rta{width:100%;box-sizing:border-box;min-height:64px;border:1.5px solid #e5d5e6;border-radius:12px;padding:10px;font:600 14px 'Noto Sans Devanagari',sans-serif}.rl{display:block;margin:8px 0}.rl input{width:100%;box-sizing:border-box}
 .osr{margin-bottom:10px}.osr input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:18px;border:1.5px solid #e5d5e6;background:#fff;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233;outline:0}.osr input:focus{border-color:#5A1157}
@@ -2210,7 +2210,7 @@ let ADD=[['dori','डोरी','🪢',10],['lace','लेस','🎀',40],['butt
 let cust={name:'',mobile:'',due:'',photo:''},addons={},cart=[],orders=[],openIds=new Set();
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 cart=LS('db_cart')||[];orders=LS('db_orders')||[];
-const saveAll=()=>{LS('db_cart',cart);LS('db_orders',orders)};
+const saveAll=()=>{LS('db_cart',cart);LS('db_orders',orders);try{window.trackAll&&trackAll()}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString(lang==='en'?'en-IN':'hi-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
 const fmtT=t=>new Date(t).toLocaleTimeString(lang==='en'?'en-IN':'hi-IN',{hour:'2-digit',minute:'2-digit'});
@@ -2553,7 +2553,8 @@ function showOrders(hl=[]){
   if((b=t.closest('[data-prev]'))){const[id,pi]=b.dataset.prev.split('.'),o=orders.find(x=>x.id===id);if(o){const p=o.pieces[+pi];openSlip(0,p,o.cust,{o,adv:o.adv||0,recv:o.times&&o.times[0]?new Date(o.times[0]).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'}):''})}return}
   if((b=t.closest('[data-edit]'))){const o=orders.find(x=>x.id===b.dataset.edit);if(o)openOrderEdit(o);return}
   if((b=t.closest('[data-nx2]'))){const o=orders.find(x=>x.id===b.dataset.nx2),n=o&&NXT[o.fs];if(!o||!n)return;pickWorker(o,n,true,draw);return}}}
-function waUpdate(o){const f=FS[o.fs],n=wkOf(o,o.fs),tt=orderTotal(o),msg=`नमस्ते ${o.cust.name||''} जी 🙏\n${prof.name||'Door Butik'} से आपके ऑर्डर ${o.id} का अपडेट:\n${f[0]} ${f[1]}${n?' ('+n+' के पास)':''}\n📅 डिलीवरी: ${fmt(oDue(o))}\n💰 कुल ₹${tt} · भुगतान ₹${o.adv||0} · बाकी ₹${Math.max(0,tt-(o.adv||0))}`;let m=String(o.cust.mobile||'').replace(/\D/g,'');if(m.length===10)m='91'+m;window.open('https://wa.me/'+m+'?text='+encodeURIComponent(msg),'_blank')}
+async function waUpdate(o){let lk='';try{if(LS('db_shop')&&LS('db_shop').ok||o.tid){await Promise.race([ensureTid(o),new Promise(r=>setTimeout(r,4000))]);if(o.tid)lk='\n\n🔗 ऑर्डर स्टेटस और इनवॉइस:\n'+trackURL(o)}}catch(_){}
+ const f=FS[o.fs],n=wkOf(o,o.fs),tt=orderTotal(o),msg=`नमस्ते ${o.cust.name||''} जी 🙏\n${prof.name||'Door Butik'} से आपके ऑर्डर ${o.id} का अपडेट:\n${f[0]} ${f[1]}${n?' ('+n+' के पास)':''}\n📅 डिलीवरी: ${fmt(oDue(o))}\n💰 कुल ₹${tt} · भुगतान ₹${o.adv||0} · बाकी ₹${Math.max(0,tt-(o.adv||0))}${lk}`;let m=String(o.cust.mobile||'').replace(/\D/g,'');if(m.length===10)m='91'+m;window.open('https://wa.me/'+m+'?text='+encodeURIComponent(msg),'_blank')}
 function pickWorker(o,key,fwd,done){const nm=FS[key][1].replace(/ चल रही है$/,''),w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>${fwd?'आगे किसे दें?':'कारीगर चुनें'}</h3><p class="sub2">${FS[key][0]} ${esc(nm)} — ${esc(o.id)}</p><div class="wkl" id="wkl"></div><div class="wkn"><input id="wkin" placeholder="नया कारीगर का नाम"><button id="wkad">＋</button></div>${fwd?'<label class="wkc"><input type="checkbox" id="wkwa" checked> ग्राहक को WhatsApp अपडेट भेजें</label>':''}<button class="btn gold press" id="wkok">${fwd?'✔ आगे बढ़ाएँ':'सेव करें'}</button>`,{h:'72%',pop:false});
  let sel=wkOf(o,key);const dr=()=>{$('#wkl',w).innerHTML=['',...WK].map(n=>`<button class="${sel===n?'on':''}" data-w="${esc(n)}">${n?'👷 '+esc(n):'— कोई नहीं —'}</button>`).join('')};dr();
  w.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){sel=b.dataset.w;dr()}});
@@ -2565,7 +2566,8 @@ const brpc=async(fn,body)=>{const r=await fetch(BKU+'/rest/v1/rpc/'+fn,{method:'
 const hbx=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 async function shopAuth(){let sh=LS('db_shop');if(sh&&sh.id&&sh.key&&sh.ok)return sh;if(!sh||!sh.id||!sh.key){const h=hbx(16);sh={id:h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+hbx(6),key:hbx(24),ok:false}}
  await brpc('butik_register',{p_shop:sh.id,p_key:sh.key,p_name:(prof&&prof.name)||'Door Butik'});sh.ok=true;LS('db_shop',sh);return sh}
-window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name,vals:fv.vals||{},perm:fv.perm||fperm(),cats:TPLS.map(k=>({id:k.id,name:k.name,fields:(k.id===cat?getTplFields(cat,fv):k.fields).map(f=>({id:f.id,h:f.h}))}))}});return FORMURL+code};
+const SUBS={suit:['सलवार सूट','पलाज़ो सूट','अनारकली','कुर्ती','को-ऑर्ड सेट'],saree:['साड़ी फॉल / पिको','साड़ी + ब्लाउज़','पेटीकोट'],blouse:['सादा ब्लाउज़','पैडेड ब्लाउज़','डिज़ाइनर ब्लाउज़','बैकलेस'],lehenga:['लहंगा-चोली','A-लाइन लहंगा','फिश-कट','दुपट्टा सेट'],gown:['फ्लोर लेंथ','एंकल लेंथ','इंडो-वेस्टर्न','A-लाइन गाउन']};
+window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name,vals:fv.vals||{},perm:fv.perm||fperm(),prices:Object.fromEntries(TPLS.map(k=>[k.id,k.price||BASE])),cats:TPLS.map(k=>({id:k.id,name:k.name,em:k.em||'👗',subs:SUBS[k.id]||[],sizes:(k.sizes||[]).map(z=>({n:z.n,v:z.v})),fields:(k.id===cat?getTplFields(cat,fv):k.fields).map(f=>({id:f.id,h:f.h}))}))}});return FORMURL+code};
 const fperm=()=>Object.assign({edit:false,add:false,del:false,cat:true},LS('db_fperm')||{});
 async function shareMeasForm(){
  if(!custOK()){toast('पहले ग्राहक का नाम और 10 अंक का मोबाइल भरें');return openCust()}
@@ -2584,26 +2586,36 @@ async function shareMeasForm(){
 let REQ=[];
 async function reqLoad(){const sh=LS('db_shop');if(!sh||!sh.ok)return REQ=[];try{REQ=await brpc('butik_list',{p_shop:sh.id,p_key:sh.key})}catch(_){}return REQ}
 function reqBox(){const n=REQ.filter(r=>r.status==='new').length,L=REQ.slice(0,30);if(!REQ.length)return'';
- return `<div class="rqb"><div class="rqh">📥 ऑनलाइन फॉर्म ${n?`<b>${n} नए</b>`:''}</div>${L.map(r=>{const d=r.data||{},st=r.status==='new'?'🆕 नया':r.status==='approved'?'✅ अप्रूव':'❌ रिजेक्ट';return `<button class="rqi ${r.status}" data-rq="${r.id}"><span><b>${esc(d.name||'—')}</b> · ${esc(d.mobile||'')}<small>${esc(d.catName||'')}${d.due?' · 📅 '+esc(fmt(d.due)):''}${r.n?' · 🖼 '+r.n:''}</small></span><em>${st}</em></button>`}).join('')}</div>`}
+ return `<div class="rqb"><div class="rqh">📥 ऑनलाइन फॉर्म ${n?`<b>${n} नए</b>`:''}</div>${L.map(r=>{const d=r.data||{},st=r.status==='new'?'🆕 नया':r.status==='approved'?'✅ अप्रूव':'❌ रिजेक्ट';return `<button class="rqi ${r.status}" data-rq="${r.id}"><span><b>${esc(d.name||'—')}</b> · ${esc(d.mobile||'')}<small>${esc(d.catName||'')}${d.items?' · '+d.items.length+' आइटम':''}${d.total?' · ₹'+d.total:''}${d.due?' · 📅 '+esc(fmt(d.due)):''}${r.n?' · 🖼 '+r.n:''}</small></span><em>${st}</em></button>`}).join('')}</div>`}
 function reqDraw(){const b=$('#oreq');if(b)b.innerHTML=reqBox()}
+function reqItems(d,imgs){const its=(d.items&&d.items.length)?d.items:[{catName:d.catName||'सूट',fields:d.fields||[],vals:d.vals||{},notes:d.notes||'',qty:1,price:BASE}];return its.map((it,i)=>({...it,qty:it.qty||1,price:it.price!=null?it.price:BASE,fields:it.fields||[],vals:it.vals||{},notes:it.notes||'',imgs:(imgs||[]).filter(m=>m.it==null?i===0:m.it===i)}))}
 async function reqOpen(id,after){const sh=LS('db_shop');let R;try{R=await brpc('butik_get',{p_shop:sh.id,p_key:sh.key,p_id:id})}catch(_){return toast('खुल नहीं पाया — इंटरनेट जाँचें')}if(!R)return;
- const d=R.data||{},F=d.fields||[],imgs=R.imgs||[];
+ const d=R.data||{},imgs=R.imgs||[],its=reqItems(d,imgs);
  const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📥 ${esc(d.catName||'नाप फॉर्म')}</h3><p class="sub2">ग्राहक ने खुद भरा — जो बदलना हो बदलिए</p><div class="sc">
  <div class="cfm"><label>नाम<input id="rn" value="${esc(d.name||'')}"></label><label>मोबाइल<input id="rm" inputmode="numeric" maxlength="10" value="${esc(d.mobile||'')}"></label><label>डिलीवरी तारीख<input id="rd" type="date" value="${esc(d.due||'')}"></label><label>एडवांस ₹<input id="ra" inputmode="decimal" value="${esc(d.adv||'')}"></label></div>
  <label class="rl">पता<input id="rad" value="${esc(d.addr||'')}"></label>${d.loc?`<a class="hint" style="display:block;margin:4px 0" target="_blank" href="https://www.google.com/maps?q=${d.loc.lat},${d.loc.lng}">📍 मैप पर लोकेशन देखें</a>`:''}
- <div class="lbl">📏 नाप (इंच)</div><div class="cfm">${F.map(f=>`<label>${esc(f.h)}<input data-rv="${esc(f.id)}" inputmode="decimal" value="${esc((d.vals||{})[f.id]||'')}"></label>`).join('')||'<p class="hint">कोई नाप नहीं</p>'}</div>
- <div class="lbl">📝 नोट</div><textarea id="rno" class="rta">${esc(d.notes||'')}</textarea>
- ${imgs.length?`<div class="lbl">🖼 फोटो (${imgs.length})</div><div class="rim">${imgs.map(i=>`<figure><img src="${i.u}" alt=""><figcaption>${i.k==='fab'?'कपड़ा':'डिज़ाइन'}</figcaption></figure>`).join('')}</div>`:''}
+ ${its.map((it,i)=>`<div class="rqit"><div class="rqt"><b>${esc(it.catName||'सूट')}${it.sub?' · '+esc(it.sub):''}${it.size?' · साइज़ '+esc(it.size):''}</b></div><div class="cfm"><label>नग<input data-q="${i}" inputmode="numeric" value="${it.qty}"></label><label>कीमत ₹ (प्रति नग)<input data-pr="${i}" inputmode="decimal" value="${it.price}"></label></div>
+ <div class="lbl">📏 नाप (इंच)</div><div class="cfm">${it.fields.map(f=>`<label>${esc(f.h)}<input data-rv="${i}:${esc(f.id)}" inputmode="decimal" value="${esc(it.vals[f.id]||'')}"></label>`).join('')||'<p class="hint">कोई नाप नहीं</p>'}</div>
+ <textarea data-nt="${i}" class="rta" placeholder="नोट">${esc(it.notes)}</textarea>${it.imgs.length?`<div class="rim">${it.imgs.map(m=>`<figure><img src="${m.u}" alt=""><figcaption>${m.cap?esc(m.cap):(m.k==='fab'?'कपड़ा':'डिज़ाइन')}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('')}
  ${R.note?`<p class="hint">पिछला नोट: ${esc(R.note)}</p>`:''}</div>
- <div class="sla3"><button class="btn ghost press" id="rX">❌ रिजेक्ट</button><button class="btn ghost press" id="rS">✏ सेव</button><button class="btn press" id="rOk">✅ अप्रूव</button></div>`,{h:'92%'});
- const collect=()=>{const v={};w.querySelectorAll('[data-rv]').forEach(i=>{const x=i.value.trim();if(x)v[i.dataset.rv]=x});return{...d,name:$('#rn',w).value.trim(),mobile:$('#rm',w).value.replace(/\D/g,''),due:$('#rd',w).value,adv:$('#ra',w).value.trim(),addr:$('#rad',w).value.trim(),notes:$('#rno',w).value.trim(),vals:v}};
+ <div class="sla3"><button class="btn ghost press" id="rX">❌ रिजेक्ट</button><button class="btn ghost press" id="rS">✏ सेव</button><button class="btn press" id="rOk">✅ अप्रूव</button></div>`,{h:'94%'});
+ const collect=()=>{const items=its.map((it,i)=>{const v={};w.querySelectorAll('[data-rv^="'+i+':"]').forEach(x=>{const z=x.value.trim();if(z)v[x.dataset.rv.slice(String(i).length+1)]=z});const {imgs:_,...rest}=it;return{...rest,qty:Math.max(1,parseInt($('[data-q="'+i+'"]',w).value)||1),price:+$('[data-pr="'+i+'"]',w).value||0,vals:v,notes:$('[data-nt="'+i+'"]',w).value.trim()}});
+  const o={...d,name:$('#rn',w).value.trim(),mobile:$('#rm',w).value.replace(/\D/g,''),due:$('#rd',w).value,adv:$('#ra',w).value.trim(),addr:$('#rad',w).value.trim(),items};o.total=items.reduce((a,z)=>a+z.price*z.qty,0);delete o.vals;delete o.fields;delete o.notes;return o};
  const save=async(st,note,dd)=>{try{await brpc('butik_set',{p_shop:sh.id,p_key:sh.key,p_id:id,p_status:st,p_note:note||'',p_data:dd})}catch(_){toast('सेव नहीं हुआ — इंटरनेट जाँचें');return false}return true};
  $('#rS',w).onclick=async()=>{if(await save(R.status,R.note,collect())){toast('बदलाव सेव ✓');w.close();await reqLoad();reqDraw();after&&after()}};
  $('#rX',w).onclick=()=>{const n=prompt('रिजेक्ट का कारण (वैकल्पिक)','');if(n===null)return;(async()=>{if(await save('rejected',n,collect())){toast('रिजेक्ट किया');w.close();await reqLoad();reqDraw();after&&after()}})()};
- $('#rOk',w).onclick=async()=>{const dd=collect();if(!dd.name)return toast('नाम खाली है');if(R.status==='approved'&&!confirm('यह पहले अप्रूव हो चुका है। दोबारा ऑर्डर बनाएँ?'))return;const o=orderFromReq(dd,imgs);if(!(await save('approved','ऑर्डर '+o.id+' बन गया है',dd)))return;orders.unshift(o);saveAll();toast('अप्रूव ✓ — ऑर्डर '+o.id+' बन गया');w.close();await reqLoad();try{showOrders()}catch(_){}after&&after()}}
-function orderFromReq(d,imgs){const F=d.fields||[],refs=imgs.filter(i=>i.k!=='fab').map(i=>i.u),fb=imgs.filter(i=>i.k==='fab').map(i=>i.u),cf={};fb.forEach((u,i)=>cf['मेरा कपड़ा '+(i+1)]=u);
- const p={id:'P'+Date.now(),pn:d.catName||'सूट',qty:1,base:BASE,cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},meas:F.map(f=>[f.h,(d.vals||{})[f.id]||'']).filter(m=>m[1]!==''),des:[],add:[],fabs:[],mtr:[],notes:d.notes||'',size:'',refs,cfab:cf,thumb:refs[0]||fb[0]||''};p.no=nextPno();
- const adv=+d.adv||0;return{id:'DB-'+(1001+orders.length),cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},pieces:[p],disc:0,adv,pay:{kind:'half',mode:'cash'},coupon:'',rem:0,stage:0,times:[Date.now()],thumb:p.thumb,fs:'placed',log:[{t:Date.now(),txt:'ऑनलाइन फॉर्म से — दुकानदार ने अप्रूव किया'}]}}
+ $('#rOk',w).onclick=async()=>{const dd=collect();if(!dd.name)return toast('नाम खाली है');if(R.status==='approved'&&!confirm('यह पहले अप्रूव हो चुका है। दोबारा ऑर्डर बनाएँ?'))return;const o=orderFromReq(dd,imgs,id);if(!(await save('approved','ऑर्डर '+o.id+' बन गया है',dd)))return;orders.unshift(o);saveAll();trackSync(o);toast('अप्रूव ✓ — ऑर्डर '+o.id+' बन गया');w.close();await reqLoad();try{showOrders()}catch(_){}after&&after()}}
+function orderFromReq(d,imgs,rid){const its=reqItems(d,imgs),adv=+d.adv||0;
+ const pieces=its.map((it,i)=>{const refs=it.imgs.filter(m=>m.k!=='fab'),fb=it.imgs.filter(m=>m.k==='fab'),cf={};fb.forEach((m,j)=>cf['मेरा कपड़ा '+(j+1)]=m.u);const caps=it.imgs.filter(m=>m.cap).map(m=>(m.k==='fab'?'कपड़ा: ':'डिज़ाइन: ')+m.cap).join(' | ');
+  const p={id:'P'+Date.now()+i,pn:(it.catName||'सूट')+(it.sub?' · '+it.sub:''),qty:it.qty||1,base:+it.price||BASE,cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},meas:it.fields.map(f=>[f.h,it.vals[f.id]||'']).filter(m=>m[1]!==''),des:[],add:[],fabs:[],mtr:Object.keys(cf).map(k=>[k,'']),notes:[it.notes,caps].filter(Boolean).join(' · '),size:it.size||'',refs:refs.map(m=>m.u),cfab:cf,thumb:(refs[0]||fb[0]||{}).u||''};p.no=nextPno();return p});
+ const o={id:'DB-'+(1001+orders.length),cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},pieces,disc:0,adv,pay:{kind:'half',mode:'cash'},coupon:'',rem:0,stage:0,times:[Date.now()],thumb:(pieces[0]||{}).thumb||'',fs:'placed',log:[{t:Date.now(),txt:'ऑनलाइन फॉर्म से — दुकानदार ने अप्रूव किया'}]};if(rid)o.tid=rid;return o}
+/* ---------- order tracking (customer status page + slip QR) ---------- */
+function orderOut(o){const tt=orderTotal(o),t=o.times||[],items=o.pieces.map(p=>({n:p.pn,size:p.size||'',qty:p.qty||1,rate:pieceTotal(p),line:lineTotal(p)}));
+ return{id:o.id,date:t[0]||Date.now(),name:o.cust.name||'',mobile:o.cust.mobile||'',addr:o.cust.addr||'',due:oDue(o),items,disc:+o.disc||0,total:tt,adv:+o.adv||0,rem:Math.max(0,tt-(+o.adv||0)),stage:STIDX[o.fs]!=null?STIDX[o.fs]:0,fsTxt:(FS[o.fs]||[])[1]||'',times:[t[0],t[2],t[3],t[4],t[5],t[6]].map(x=>x||null),shopMobile:(prof&&prof.mobile)||''}}
+const trackURL=o=>FORMURL.replace('f.html?l=','f.html?t=')+o.tid;
+async function trackSync(o){try{const sh=LS('db_shop');if(!sh||!sh.ok||!o.tid)return;const out=orderOut(o),h=JSON.stringify(out);if(o._h===h)return;await brpc('butik_order_sync',{p_shop:sh.id,p_key:sh.key,p_rid:o.tid,p_order:out});o._h=h}catch(_){}}
+async function ensureTid(o){if(o.tid)return o.tid;const sh=await shopAuth(),out=orderOut(o);o.tid=await brpc('butik_order_sync',{p_shop:sh.id,p_key:sh.key,p_rid:null,p_order:out});o._h=JSON.stringify(out);saveAll();return o.tid}
+let _ta=null;window.trackAll=()=>{clearTimeout(_ta);_ta=setTimeout(()=>orders.forEach(o=>o.tid&&trackSync(o)),1500)};
 /* ---------- PROFILE MENU (drawer) ---------- */
 let prof=LS('db_prof')||{name:'Door Butik',owner:'',mobile:'',photo:''},notifOn=LS('db_notif')!==false;
 const profIni=()=>esc((prof.owner||prof.name||'D')[0].toUpperCase());
@@ -2823,7 +2835,8 @@ async function a4Canvas(p,c,kind,ex){kind=kind||'c';ex=ex||{};
   x.strokeStyle='#cdbad0';x.lineWidth=2;x.beginPath();x.moveTo(PAD+28,yy-12);x.lineTo(W-PAD-28,yy-12);x.stroke();yy+=16;x.fillStyle='#5A1157';x.font='800 38px '+PF;x.fillText('कुल रकम',PAD+28,yy);R(nf(tot),W-PAD-28,yy);yy+=52;
   if(ex.adv){x.fillStyle='#16a34a';x.font='700 28px '+PF;x.fillText(ex.mode==='full'?'पूरा भुगतान मिला':ex.mode==='half'?'आधा भुगतान (एडवांस) मिला':'एडवांस मिला',PAD+28,yy);R('− '+nf(ex.adv),W-PAD-28,yy);yy+=52;const rem=Math.max(0,tot-ex.adv);x.fillStyle=rem?'#B91C1C':'#16a34a';x.font='800 32px '+PF;x.fillText(rem?'बाकी':'✓ पूरा भुगतान प्राप्त',PAD+28,yy);R(nf(rem),W-PAD-28,yy)}y+=h+30}
  /* हस्ताक्षर */
- const H0=Math.max(1754,y+190);
+ const H0=Math.max(1754,y+190+(ex.qr&&!T?230:0));
+ if(ex.qr&&!T){x.drawImage(ex.qr,W/2-100,H0-410,200,200);x.fillStyle='#5A1157';x.font='700 22px '+PF;x.textAlign='center';x.fillText('स्कैन करें — ऑर्डर स्टेटस और इनवॉइस',W/2,H0-190);x.textAlign='left'}
  x.strokeStyle='#8b7d8e';x.lineWidth=2;x.beginPath();x.moveTo(PAD,H0-140);x.lineTo(PAD+420,H0-140);x.moveTo(W-PAD-420,H0-140);x.lineTo(W-PAD,H0-140);x.stroke();
  x.fillStyle='#6b5b6e';x.font='500 23px '+PF;x.textAlign='center';x.fillText(T?'टेलर मास्टर':'दुकानदार के हस्ताक्षर',PAD+210,H0-110);x.fillText('ग्राहक के हस्ताक्षर',W-PAD-210,H0-110);
  x.font='500 21px '+PF;x.fillStyle='#a79aab';x.fillText(((prof&&prof.name)||'Door Butik')+' · पर्ची #'+p.no+' · '+new Date().toLocaleDateString('hi-IN'),W/2,H0-50);x.textAlign='left';
@@ -3010,7 +3023,7 @@ function openSlip(i,pObj,cObj,ex){
  let tab='a4c',cache={};
  const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3 style="letter-spacing:0">पर्ची #${p.no} · ${esc(p.pn)}</h3><div class="sgm" id="sgm"><button data-t="a4c" class="on">ग्राहक</button><button data-t="a4t">टेलर</button><button data-t="th">थर्मल</button><button data-t="ed">✏ सुधारें</button></div><div class="sc spv" id="spv"></div><div class="sla3"><button class="btn gold press" id="slP">🖨 PDF</button><button class="btn press" id="slS">💬 WhatsApp</button><button class="slm press" id="slD" aria-label="इमेज डाउनलोड">⬇</button></div>`,{h:'95%',pop:false});
  const ex2=()=>Object.assign({},ex,p.pay&&p.pay.mode?{adv:payAdv(p),mode:p.pay.mode}:{});
- const mk=async t=>t==='th'?thermalCanvas(p,c):a4Canvas(p,c,t==='a4t'?'t':'c',ex2());
+ const mk=async t=>{if(t==='th')return thermalCanvas(p,c);let qr=null;if(ex.o){try{const tid=await Promise.race([ensureTid(ex.o),new Promise(r=>setTimeout(()=>r(null),6000))]);if(tid){await qrReady();qr=qrCanvas(trackURL(ex.o),300,1)}}catch(_){}}return a4Canvas(p,c,t==='a4t'?'t':'c',{...ex2(),qr})};
  const edHTML=()=>{
   const fabOf=nm=>(p.fabs||[]).find(f=>f[0]===nm);
   const mrows=(p.mtr.length?p.mtr:(p.fabs||[]).map(f=>[f[0],''])).map((m,j)=>{const f=fabOf(m[0]),im=(p.cfab&&p.cfab[m[0]])||(f&&f[2]);return `<div class="pvr"><label class="pvi cf">${im?`<img src="${im}" alt="">`:'📷'}<input type="file" accept="image/*" hidden data-cf="${esc(m[0])}"></label><div class="pvt"><b>${esc(m[0])}</b><small>${f?'दुकान का · '+esc(f[1]):'ग्राहक का कपड़ा · 📷 फोटो जोड़ें'}</small></div><label class="pvm"><input data-mt="${j}" inputmode="decimal" value="${esc(m[1])}" placeholder="0"><small>मीटर</small></label></div>`}).join('');
@@ -3867,7 +3880,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-02.4';
+const APP_VER='2026-12-02.5';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
