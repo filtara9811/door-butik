@@ -937,7 +937,7 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .pvf label{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:11px;font-weight:600;color:#5A1157;white-space:nowrap}
 .pvf input{width:64px;text-align:center;border:0;outline:0;font:600 19px 'Noto Sans Devanagari',sans-serif;color:#2f2233;background:none}.pvf input::placeholder{color:#B91C1C;font-size:13px}.pvf small{font-size:10px;color:#94a3b8}
 
-.addbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.addbar .shf{flex:1 1 100%!important;background:#25D366!important;color:#fff!important;border:0!important;font-size:14px!important;padding:13px!important;border-radius:16px!important}.qrw{text-align:center}.qrw canvas{width:210px;height:210px;border:1px solid #e5d5e6;border-radius:14px}.addbar .addrow{flex:1;margin:0!important;padding:11px 4px!important;font-size:12px!important;white-space:nowrap}
+.addbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.addbar .shf{flex:1 1 100%!important;background:#25D366!important;color:#fff!important;border:0!important;font-size:14px!important;padding:13px!important;border-radius:16px!important}.fpm{margin-bottom:10px}.fpr{display:flex;gap:10px;align-items:center;padding:8px 4px;font:600 14px 'Noto Sans Devanagari',sans-serif}.fpr input{width:20px;height:20px;accent-color:#5A1157}.qrw{text-align:center;min-height:210px}.qrw canvas{width:210px;height:210px;border:1px solid #e5d5e6;border-radius:14px}.addbar .addrow{flex:1;margin:0!important;padding:11px 4px!important;font-size:12px!important;white-space:nowrap}
 .ocb{display:flex;gap:8px;margin:6px 0 10px}.ocb .btn{flex:1;text-align:center;margin:0;cursor:pointer}
 .ocr,.grd{flex:1;min-height:0;overflow:auto}.gtb{margin-bottom:8px}.gtb .btn{margin:0;width:100%}
 .ocrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #eee5ee}.ocrow.off{opacity:.4}.ocn{flex:1;min-width:0}.ocn input{width:100%;border:0;border-bottom:1px solid #d9ccdc;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233;padding:2px 0;outline:0}.ocn small{font-size:10.5px;color:#8b7d8e}
@@ -2565,17 +2565,22 @@ const brpc=async(fn,body)=>{const r=await fetch(BKU+'/rest/v1/rpc/'+fn,{method:'
 const hbx=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 async function shopAuth(){let sh=LS('db_shop');if(sh&&sh.id&&sh.key&&sh.ok)return sh;if(!sh||!sh.id||!sh.key){const h=hbx(16);sh={id:h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+hbx(6),key:hbx(24),ok:false}}
  await brpc('butik_register',{p_shop:sh.id,p_key:sh.key,p_name:(prof&&prof.name)||'Door Butik'});sh.ok=true;LS('db_shop',sh);return sh}
-window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name,vals:fv.vals||{}}});return FORMURL+code};
+window.makeFormLink=async function(cat,fv){const sh=await shopAuth(),t=tplOf(cat);const code=await brpc('butik_make_link',{p_shop:sh.id,p_key:sh.key,p_cat:cat,p_cust:{name:fv.name||'',mobile:fv.mobile||'',due:fv.due||'',adv:fv.adv||'',fields:getTplFields(cat,fv),catName:t.name,vals:fv.vals||{},perm:fv.perm||fperm(),cats:TPLS.map(k=>({id:k.id,name:k.name,fields:(k.id===cat?getTplFields(cat,fv):k.fields).map(f=>({id:f.id,h:f.h}))}))}});return FORMURL+code};
+const fperm=()=>Object.assign({edit:false,add:false,del:false,cat:true},LS('db_fperm')||{});
 async function shareMeasForm(){
  if(!custOK()){toast('पहले ग्राहक का नाम और 10 अंक का मोबाइल भरें');return openCust()}
- const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📤 फॉर्म शेयर</h3><p class="sub2">${esc(cust.name)} · ${esc(cust.mobile)}</p><div class="sc"><div class="qrw" id="qrw">⏳ लिंक बन रहा है…</div><p class="hint" style="text-align:center">ग्राहक यह QR स्कैन करे या लिंक खोले — नाप, फोटो भरकर सीधे आपके पास भेजेगा</p><button class="btn press" id="qW" disabled>💬 इसी नंबर पर WhatsApp भेजें</button><button class="btn ghost press" id="qC" disabled style="margin-top:8px">🔗 लिंक कॉपी करें</button></div>`,{h:'78%',pop:false});
- const fv={name:cust.name,mobile:cust.mobile,due:cust.due||'',adv:'',vals:{...vals},lbl:{}};let link='';
- try{link=await formLinkFor(curTplId,fv)}catch(e){$('#qrw',w).textContent='❌ लिंक नहीं बन पाया — इंटरनेट जाँचकर फिर खोलें'+(e.message==='old'?' (ऐप अपडेट करें)':'');return}
- const q=await linkQR(link);$('#qrw',w).innerHTML='';if(q)$('#qrw',w).append(q);else $('#qrw',w).textContent=link;
- const txt=`नमस्ते ${cust.name} जी 🙏\n${(prof&&prof.name)||'Door Butik'} की तरफ़ से आपका नाप-फॉर्म।\n\n👇 यहाँ खोलकर अपनी जानकारी, नाप और फोटो भरें (बाद में बदलाव भी कर सकते हैं):\n${link}`;
- $('#qW',w).disabled=$('#qC',w).disabled=false;
+ const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📤 फॉर्म शेयर</h3><p class="sub2">${esc(cust.name)} · ${esc(cust.mobile)}</p><div class="sc"><div class="fpm" id="fpm"></div><div class="qrw" id="qrw">⏳ लिंक बन रहा है…</div><p class="hint" style="text-align:center">ग्राहक यह QR स्कैन करे या लिंक खोले — नाप, फोटो भरकर सीधे आपके पास भेजेगा</p><button class="btn press" id="qW" disabled>💬 इसी नंबर पर WhatsApp भेजें</button><button class="btn ghost press" id="qC" disabled style="margin-top:8px">🔗 लिंक कॉपी करें</button></div>`,{h:'78%',pop:false});
+ const PM=[['cat','📂 कैटेगरी बदलने दें (सूट/साड़ी/…)'],['edit','✏ नाप का नाम बदलने दें'],['add','＋ नई नाप जोड़ने दें'],['del','🗑 नाप हटाने दें']];let perm=fperm(),link='',txt='';
+ const dp=()=>{$('#fpm',w).innerHTML='<div class="lbl">ग्राहक को क्या करने दें?</div>'+PM.map(([k,t])=>`<label class="fpr"><input type="checkbox" data-p="${k}" ${perm[k]?'checked':''}><span>${t}</span></label>`).join('')};dp();
+ const fv={name:cust.name,mobile:cust.mobile,due:cust.due||'',adv:'',vals:{...vals},lbl:{}};
+ const mk=async()=>{$('#qW',w).disabled=$('#qC',w).disabled=true;$('#qrw',w).textContent='⏳ लिंक बन रहा है…';fv.perm=perm;
+  try{link=await formLinkFor(curTplId,fv)}catch(e){$('#qrw',w).textContent='❌ लिंक नहीं बन पाया — इंटरनेट जाँचकर फिर खोलें'+(e.message==='old'?' (ऐप अपडेट करें)':'');return}
+  const q=await linkQR(link);$('#qrw',w).innerHTML='';if(q)$('#qrw',w).append(q);else $('#qrw',w).textContent=link;
+  txt=`नमस्ते ${cust.name} जी 🙏\n${(prof&&prof.name)||'Door Butik'} की तरफ़ से आपका नाप-फॉर्म।\n\n👇 यहाँ खोलकर अपनी जानकारी, नाप और फोटो भरें (बाद में बदलाव भी कर सकते हैं):\n${link}`;$('#qW',w).disabled=$('#qC',w).disabled=false};
+ w.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.p;if(!k)return;perm[k]=e.target.checked;LS('db_fperm',perm);clearTimeout(w._t);w._t=setTimeout(mk,350)});
+ const txt0=`नमस्ते ${cust.name} जी 🙏\n${(prof&&prof.name)||'Door Butik'} की तरफ़ से आपका नाप-फॉर्म।\n\n👇 यहाँ खोलकर अपनी जानकारी, नाप और फोटो भरें (बाद में बदलाव भी कर सकते हैं):\n${link}`;
  $('#qW',w).onclick=()=>{const m=String(cust.mobile).replace(/\D/g,'').slice(-10);window.open('https://wa.me/91'+m+'?text='+encodeURIComponent(txt),'_blank')};
- $('#qC',w).onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('लिंक कॉपी हो गया ✓')}catch(_){prompt('लिंक कॉपी करें',link)}}}
+ $('#qC',w).onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('लिंक कॉपी हो गया ✓')}catch(_){prompt('लिंक कॉपी करें',link)}};mk()}
 let REQ=[];
 async function reqLoad(){const sh=LS('db_shop');if(!sh||!sh.ok)return REQ=[];try{REQ=await brpc('butik_list',{p_shop:sh.id,p_key:sh.key})}catch(_){}return REQ}
 function reqBox(){const n=REQ.filter(r=>r.status==='new').length,L=REQ.slice(0,30);if(!REQ.length)return'';
@@ -2585,7 +2590,7 @@ async function reqOpen(id,after){const sh=LS('db_shop');let R;try{R=await brpc('
  const d=R.data||{},F=d.fields||[],imgs=R.imgs||[];
  const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>📥 ${esc(d.catName||'नाप फॉर्म')}</h3><p class="sub2">ग्राहक ने खुद भरा — जो बदलना हो बदलिए</p><div class="sc">
  <div class="cfm"><label>नाम<input id="rn" value="${esc(d.name||'')}"></label><label>मोबाइल<input id="rm" inputmode="numeric" maxlength="10" value="${esc(d.mobile||'')}"></label><label>डिलीवरी तारीख<input id="rd" type="date" value="${esc(d.due||'')}"></label><label>एडवांस ₹<input id="ra" inputmode="decimal" value="${esc(d.adv||'')}"></label></div>
- <label class="rl">पता<input id="rad" value="${esc(d.addr||'')}"></label>
+ <label class="rl">पता<input id="rad" value="${esc(d.addr||'')}"></label>${d.loc?`<a class="hint" style="display:block;margin:4px 0" target="_blank" href="https://www.google.com/maps?q=${d.loc.lat},${d.loc.lng}">📍 मैप पर लोकेशन देखें</a>`:''}
  <div class="lbl">📏 नाप (इंच)</div><div class="cfm">${F.map(f=>`<label>${esc(f.h)}<input data-rv="${esc(f.id)}" inputmode="decimal" value="${esc((d.vals||{})[f.id]||'')}"></label>`).join('')||'<p class="hint">कोई नाप नहीं</p>'}</div>
  <div class="lbl">📝 नोट</div><textarea id="rno" class="rta">${esc(d.notes||'')}</textarea>
  ${imgs.length?`<div class="lbl">🖼 फोटो (${imgs.length})</div><div class="rim">${imgs.map(i=>`<figure><img src="${i.u}" alt=""><figcaption>${i.k==='fab'?'कपड़ा':'डिज़ाइन'}</figcaption></figure>`).join('')}</div>`:''}
@@ -2595,7 +2600,7 @@ async function reqOpen(id,after){const sh=LS('db_shop');let R;try{R=await brpc('
  const save=async(st,note,dd)=>{try{await brpc('butik_set',{p_shop:sh.id,p_key:sh.key,p_id:id,p_status:st,p_note:note||'',p_data:dd})}catch(_){toast('सेव नहीं हुआ — इंटरनेट जाँचें');return false}return true};
  $('#rS',w).onclick=async()=>{if(await save(R.status,R.note,collect())){toast('बदलाव सेव ✓');w.close();await reqLoad();reqDraw();after&&after()}};
  $('#rX',w).onclick=()=>{const n=prompt('रिजेक्ट का कारण (वैकल्पिक)','');if(n===null)return;(async()=>{if(await save('rejected',n,collect())){toast('रिजेक्ट किया');w.close();await reqLoad();reqDraw();after&&after()}})()};
- $('#rOk',w).onclick=async()=>{const dd=collect();if(!dd.name)return toast('नाम खाली है');if(R.status==='approved'&&!confirm('यह पहले अप्रूव हो चुका है। दोबारा ऑर्डर बनाएँ?'))return;if(!(await save('approved','',dd)))return;const o=orderFromReq(dd,imgs);orders.unshift(o);saveAll();toast('अप्रूव ✓ — ऑर्डर '+o.id+' बन गया');w.close();await reqLoad();try{showOrders()}catch(_){}after&&after()}}
+ $('#rOk',w).onclick=async()=>{const dd=collect();if(!dd.name)return toast('नाम खाली है');if(R.status==='approved'&&!confirm('यह पहले अप्रूव हो चुका है। दोबारा ऑर्डर बनाएँ?'))return;const o=orderFromReq(dd,imgs);if(!(await save('approved','ऑर्डर '+o.id+' बन गया है',dd)))return;orders.unshift(o);saveAll();toast('अप्रूव ✓ — ऑर्डर '+o.id+' बन गया');w.close();await reqLoad();try{showOrders()}catch(_){}after&&after()}}
 function orderFromReq(d,imgs){const F=d.fields||[],refs=imgs.filter(i=>i.k!=='fab').map(i=>i.u),fb=imgs.filter(i=>i.k==='fab').map(i=>i.u),cf={};fb.forEach((u,i)=>cf['मेरा कपड़ा '+(i+1)]=u);
  const p={id:'P'+Date.now(),pn:d.catName||'सूट',qty:1,base:BASE,cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},meas:F.map(f=>[f.h,(d.vals||{})[f.id]||'']).filter(m=>m[1]!==''),des:[],add:[],fabs:[],mtr:[],notes:d.notes||'',size:'',refs,cfab:cf,thumb:refs[0]||fb[0]||''};p.no=nextPno();
  const adv=+d.adv||0;return{id:'DB-'+(1001+orders.length),cust:{name:d.name,mobile:d.mobile,due:d.due,addr:d.addr},pieces:[p],disc:0,adv,pay:{kind:'half',mode:'cash'},coupon:'',rem:0,stage:0,times:[Date.now()],thumb:p.thumb,fs:'placed',log:[{t:Date.now(),txt:'ऑनलाइन फॉर्म से — दुकानदार ने अप्रूव किया'}]}}
@@ -3862,7 +3867,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-02.3';
+const APP_VER='2026-12-02.4';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
