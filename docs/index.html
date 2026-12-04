@@ -1141,6 +1141,16 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .gq.gmulti .gdd{order:1}.gq.gmulti .gbx{order:2}.gq.gmulti .gplus{order:3}
 .pnb{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f0e8f1;background:transparent;padding:12px 4px;font:600 15px 'Noto Sans Devanagari',sans-serif;color:#5A1157}
 .gpx{margin-top:8px}.gpxb{width:100%;border:1.5px dashed #cdbad0;background:#faf6fb;border-radius:14px;padding:10px;font:700 13px 'Noto Sans Devanagari',sans-serif;color:#5A1157}
+
+.gq{padding:3px 2px!important;gap:8px!important}.gq .gb{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;height:auto!important}
+.gq .gbx input[data-g]{height:38px!important;padding:2px 4px!important;font-size:16px!important;border-radius:11px!important}.gq .gcap{height:12px!important;line-height:12px!important}
+.gq .gimg{width:30px!important;height:30px!important}.gq .gln{padding:5px 2px!important}.gq .gplus{width:26px;height:26px}.gq .gb:only-child{width:78px}.gq .gxx{top:12px}
+.gtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#f3eef4;border-radius:14px 14px 0 0;padding:6px 6px 0;margin:0 0 8px;flex:none}
+.gtab{flex:0 0 auto;display:flex;align-items:center;gap:6px;max-width:150px;padding:6px 10px;border:0;border-radius:11px 11px 0 0;background:transparent;font-family:'Noto Sans Devanagari',sans-serif;color:#5A1157}.gtab.on{background:#fff;box-shadow:0 -1px 4px rgba(0,0,0,.08)}.gtab img{width:24px;height:24px;border-radius:7px;object-fit:cover;background:#e9dfea;flex:none}.gtab b{font:700 12px 'Noto Sans Devanagari',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtab.gtadd{font:800 18px sans-serif;padding:4px 12px}
+.gpr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.gps{position:relative;flex:none}.gps img{width:52px;height:52px;border-radius:12px;object-fit:cover;display:block}.gps i{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#c0392b;color:#fff;font:800 10px/18px sans-serif;text-align:center;font-style:normal}.gpa{flex:none;width:52px;height:52px;border:1.5px dashed #cdbad0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;color:#5A1157;background:#faf6fb}.gpa small{font-size:7.5px;font-weight:700}
+.gsv{display:flex;gap:10px}.gsv .btn{margin:0;flex:1}.gsv .ghost{flex:0 0 38%}
+#seli .pill{position:relative}#seli .xcs{position:absolute;right:64px;top:50%;transform:translateY(-50%);margin:0;flex-wrap:nowrap}#seli .xc{min-width:38px;padding:2px 8px;font-size:13px}
+.szm{display:flex;gap:6px;justify-content:center;margin:-2px 0 8px}.szm button{border:1.5px solid #e6dde8;background:#fff;border-radius:16px;padding:4px 16px;font:700 12px 'Noto Sans Devanagari',sans-serif;color:#5A1157}.szm button.on{background:#5A1157;color:#fff;border-color:#5A1157}.szc{text-align:center;color:#8b7d8e;font-size:11px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -3029,8 +3039,8 @@ function jpegToPdf(bytes,w,h,pw,ph){
  const xr=off;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
  push(enc(t+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`));return new Blob(parts,{type:'application/pdf'})}
 const cvBlob=(cv,t,q)=>new Promise(r=>cv.toBlob(r,t||'image/png',q));
-async function cvPdf(cv,thermal){const jb=await cvBlob(cv,'image/jpeg',.92),bytes=new Uint8Array(await jb.arrayBuffer());
- return thermal?jpegToPdf(bytes,cv.width,cv.height,226.77,226.77*cv.height/cv.width):jpegToPdf(bytes,cv.width,cv.height,595.28,841.89)}
+async function cvPdf(cv,thermal,pg){const jb=await cvBlob(cv,'image/jpeg',.92),bytes=new Uint8Array(await jb.arrayBuffer());
+ return thermal?jpegToPdf(bytes,cv.width,cv.height,226.77,226.77*cv.height/cv.width):(pg==='a5'?jpegToPdf(bytes,cv.width,cv.height,419.53,595.28):jpegToPdf(bytes,cv.width,cv.height,595.28,841.89))}
 
 /* ===== v36: एक्सेल ग्रिड + फोटो से OCR ===== */
 const DEVN='०१२३४५६७८९',FR={'½':.5,'¼':.25,'¾':.75,'⅓':.33,'⅔':.67,'⅛':.125};
@@ -3165,7 +3175,7 @@ function openOcr(){let mode=LS('db_tpl_last')?'tp':'any';
  $('#ocK',o).onclick=()=>{const n=applyMeas(list);o.close();toast(n+' नाप भर दीं')};
  o._test=l=>{list=l;draw()};window._ocrSheet=o}
 function openGrid(){
- const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>⊞ सारी नाप एक साथ</h3><p class="sub2">एक्सेल की तरह — ऊपर से नीचे भरते जाइए, कीबोर्ड के "अगला" से अगली लाइन पर जाएँगे। खाली छोड़ना हो तो खाली छोड़ दें, ✕ के लिए "x" लिखें।</p><div class="gtb"><button class="btn press" id="gOcr">📷 फोटो से भरें</button></div><div class="grd" id="grd"></div><div class="gpx"><button id="gPh" class="gpxb">🖼 प्रोडक्ट फोटो जोड़ें <b id="gPc"></b></button></div><div class="gadd"><input id="gNn" placeholder="नया बॉक्स — नाम लिखें (जैसे हाफ लेंथ)" autocomplete="off"><button id="gNa">＋ बॉक्स</button></div><button class="btn gold press" id="gOk">✓ हो गया</button>`,{h:'94%',pop:false});
+ const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>⊞ सारी नाप एक साथ</h3><p class="sub2">एक्सेल की तरह — ऊपर से नीचे भरते जाइए, कीबोर्ड के "अगला" से अगली लाइन पर जाएँगे। खाली छोड़ना हो तो खाली छोड़ दें, ✕ के लिए "x" लिखें।</p><div class="gtabs" id="gtabs"></div><div class="gtb"><button class="btn press" id="gOcr">📷 फोटो से भरें</button></div><div class="grd" id="grd"></div><div class="gpx"><div class="gpr" id="gpr"></div></div><div class="gadd"><input id="gNn" placeholder="नया बॉक्स — नाम लिखें (जैसे हाफ लेंथ)" autocomplete="off"><button id="gNa">＋ बॉक्स</button></div><div class="gsv"><button class="btn ghost press" id="gSv">💾 सेव</button><button class="btn gold press" id="gOk">✓ हो गया</button></div>`,{h:'94%',pop:false});
  const g=$('#grd',o);const gdraw=()=>{g.innerHTML=steps.map((st,i)=>{const im=metaOf(st.h).img||(st.gd&&st.gd.img)||'',cp=st.cap||{};return `<div class="gq ${(st.xn||0)?'gmulti':''}" data-r="${st.id}"><button class="gimg" data-gi="${st.id}" aria-label="फोटो लगाएँ">${im?`<img src="${im}" alt="">`:'🖼'}</button><input class="gln" data-gl="${st.id}" value="${esc(st.h)}" enterkeyhint="next" autocomplete="off" aria-label="नाप का नाम"><button class="gdd" data-gn="${st.id}" aria-label="बने हुए नाम चुनें">⌄</button><div class="gbx">${[st.id].concat(Array.from({length:st.xn||0},(_,k)=>st.id+'~'+(k+1))).map((kid,j,A)=>`<div class="gb" ${j?`data-ex="${kid}"`:''}><input class="gcap" data-gc="${kid}" value="${esc(cp[j]||'')}" placeholder="टेक्स्ट" autocomplete="off" maxlength="14"><input data-g="${kid}" inputmode="decimal" enterkeyhint="${i===steps.length-1&&j===A.length-1?'done':'next'}" value="${vals[kid]==='✕'?'x':esc(vals[kid]||'')}" placeholder="—">${j?`<i class="gxx" data-gd="${kid}">✕</i>`:''}</div>`).join('')}</div><button class="gplus" data-gp="${st.id}" aria-label="बराबर में एक और बॉक्स">＋</button></div>`}).join('');
  const ins=[...g.querySelectorAll('input')];
  ins.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ins[i+1]||el).focus();if(!ins[i+1])el.blur()}}))};gdraw();
@@ -3180,15 +3190,23 @@ function openGrid(){
   if((b=e.target.closest('[data-gd]'))){rmBox(b.dataset.gd);return}
   if((b=e.target.closest('[data-gn]'))){const st=steps.find(x=>x.id===b.dataset.gn);if(st)pickNm(st);return}
   if((b=e.target.closest('[data-gp]'))){const st=steps.find(x=>x.id===b.dataset.gp);if(!st)return;if((st.xn||0)>=3)return toast('एक नाप में ज़्यादा से ज़्यादा 4 बॉक्स');st.xn=(st.xn||0)+1;gdraw();buildRows();const bi=g.querySelector('[data-g="'+st.id+'~'+st.xn+'"]');if(bi)bi.focus()}});
- $('#gNa',o).onclick=gAdd;{const up=()=>{$('#gPc',o).textContent=imgs.length?'('+imgs.length+')':''};up();$('#gPh',o).onclick=()=>{openRef();const t=setInterval(()=>{if(!document.querySelector('.rgrid')){clearInterval(t);up()}},400)}}$('#gNn',o).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAdd()}};
+ $('#gNa',o).onclick=gAdd;const tabsDraw=()=>{const T=$('#gtabs',o);if(!T)return;T.innerHTML=looks.map((l,i)=>`<button class="gtab ${i===curLook?'on':''}" data-lt="${i}"><img src="${l.thumb||''}" alt=""><b>${esc(l.name)}</b></button>`).join('')+'<button class="gtab gtadd" data-lt="+" aria-label="नया प्रोडक्ट">＋</button>'};
+ const phDraw=()=>{$('#gpr',o).innerHTML=imgs.map((m,i)=>`<span class="gps"><img src="${m}" alt=""><i data-pd="${i}">✕</i></span>`).join('')+'<label class="gpa">🖼<small>प्रोडक्ट फोटो</small><input type="file" accept="image/*" multiple hidden id="gpf"></label>'};
+ const syncThumb=()=>{const l=looks[curLook];if(l&&imgs.length)l.thumb=imgs[0];try{paintTray()}catch(_){}tabsDraw()};
+ const swTab=fn=>{saveCur();fn();loadLook(looks[curLook]);applyLook(looks[curLook]);buildRows();try{paintTray()}catch(_){}gdraw();phDraw();tabsDraw()};
+ $('#gtabs',o).onclick=e=>{const b=e.target.closest('[data-lt]');if(!b)return;const v=b.dataset.lt;if(v==='+'){const n0=looks.length;saveCur();addLook(true);if(looks.length===n0)return toast('पहले मॉडल चुनिए');applyLook(looks[curLook]);loadLook(looks[curLook]);buildRows();try{paintTray()}catch(_){}gdraw();phDraw();tabsDraw();toast('नया प्रोडक्ट जुड़ा — उसकी नाप भरिए');return}const i=+v;if(i===curLook)return;swTab(()=>{curLook=i});toast(looks[i].name+' की नाप')};
+ o.addEventListener('change',async e=>{if(e.target.id!=='gpf')return;for(const f of e.target.files)imgs.push(await readSmall(f));phDraw();syncThumb();toast('फोटो जुड़ गई ✓')});
+ o.addEventListener('click',e=>{const d=e.target.closest('[data-pd]');if(d){imgs.splice(+d.dataset.pd,1);phDraw();syncThumb()}});
+ $('#gSv',o).onclick=()=>{saveCur();tabsDraw();toast('सेव हो गया ✓ — '+((looks[curLook]||{}).name||'')+(looks.length>1?' ('+looks.length+' प्रोडक्ट)':''))};
+ tabsDraw();phDraw();$('#gNn',o).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAdd()}};
  g.addEventListener('input',e=>{const el=e.target,id=el.dataset.g;if(!id)return;let v=el.value.trim();if(/^[xX✕]$/.test(v)){vals[id]='✕';return}v=toAsc(v).replace(/,/g,'.');const n=numOf(v);if(v===''){delete vals[id]}else if(/^\d+(\.\d*)?$/.test(v))vals[id]=v;refresh()});
- $('#gOk',o).onclick=()=>{o.close();refresh()};$('#gOcr',o).onclick=()=>{o.close();setTimeout(openOcr,250)};
+ $('#gOk',o).onclick=()=>{saveCur();o.close();refresh()};$('#gOcr',o).onclick=()=>{o.close();setTimeout(openOcr,250)};
  const f=[...g.querySelectorAll('input')].find(x=>!x.value);if(f)setTimeout(()=>f.focus(),350)}
 const payAdv=p=>{const t=(typeof pieceTotal==='function'?pieceTotal(p):0)*(p.qty||1),m=p.pay&&p.pay.mode;return m==='full'?t:m==='half'?Math.round(t/2):m==='custom'?Math.min(t,+p.pay.adv||0):0};
 function openSlip(i,pObj,cObj,ex){
  const p=pObj||cart[i];if(!p)return;const c=cObj||p.cust||cust||{};if(!p.mtr)p.mtr=[];ensurePno(p);saveAll();ex=ex||{};
- let tab='a4c',cache={};
- const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3 style="letter-spacing:0">पर्ची #${p.no} · ${esc(p.pn)}</h3><div class="sgm" id="sgm"><button data-t="a4c" class="on">ग्राहक</button><button data-t="a4t">टेलर</button><button data-t="th">थर्मल</button><button data-t="ed">✏ सुधारें</button></div><div class="sc spv" id="spv"></div><div class="sla3"><button class="btn gold press" id="slP">🖨 PDF</button><button class="btn press" id="slS">💬 WhatsApp</button><button class="slm press" id="slD" aria-label="इमेज डाउनलोड">⬇</button></div>`,{h:'95%',pop:false});
+ let tab='a4c',cache={},sz='a4';const scaled=(cv,z)=>{if(z!=='a5')return cv;const c=document.createElement('canvas');c.width=Math.round(cv.width*.7071);c.height=Math.round(cv.height*.7071);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,c.width,c.height);return c};
+ const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3 style="letter-spacing:0">पर्ची #${p.no} · ${esc(p.pn)}</h3><div class="sgm" id="sgm"><button data-t="a4c" class="on">ग्राहक</button><button data-t="a4t">टेलर</button><button data-t="th">थर्मल</button><button data-t="ed">✏ सुधारें</button></div><div class="szm" id="szm"><button data-z="a4" class="on">A4 · 210×297</button><button data-z="a5">A5 · 148×210</button></div><div class="sc spv" id="spv"></div><div class="sla3"><button class="btn gold press" id="slP">🖨 PDF</button><button class="btn press" id="slS">💬 WhatsApp</button><button class="slm press" id="slD" aria-label="इमेज डाउनलोड">⬇</button></div>`,{h:'95%',pop:false});
  const ex2=()=>Object.assign({},ex,p.pay&&p.pay.mode?{adv:payAdv(p),mode:p.pay.mode}:{});
  const mk=async t=>{if(t==='th')return thermalCanvas(p,c);let qr=null;if(ex.o){try{const tid=await Promise.race([ensureTid(ex.o),new Promise(r=>setTimeout(()=>r(null),6000))]);if(tid){await qrReady();qr=qrCanvas(trackURL(ex.o),300,1)}}catch(_){}}return a4Canvas(p,c,t==='a4t'?'t':'c',{...ex2(),qr})};
  const edHTML=()=>{
@@ -3205,9 +3223,10 @@ function openSlip(i,pObj,cObj,ex){
  const show=async t=>{tab=t;o.querySelectorAll('#sgm button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const box=$('#spv',o);
   if(t==='ed'){box.innerHTML=edHTML();cache={};return}
   box.innerHTML='<div class="spin2">पर्ची बन रही है…</div>';
-  try{if(!cache[t])cache[t]=await mk(t);if(tab!==t)return;box.innerHTML=`<div class="${t==='th'?'thw':'a4w'}"><img src="${cache[t].toDataURL('image/jpeg',.9)}" alt="पर्ची"></div>`}catch(e){box.innerHTML='<div class="spin2">पर्ची नहीं बन पाई — '+esc(e.message||'')+'</div>'}};
+  try{if(!cache[t])cache[t]=await mk(t);if(tab!==t)return;const z=t==='th'?'a4':sz,sc=scaled(cache[t],z);$('#szm',o).style.display=t==='th'?'none':'flex';box.innerHTML=`<div class="${t==='th'?'thw':'a4w'}" ${z==='a5'?'style="width:70.7%;margin:0 auto"':''}><img src="${sc.toDataURL('image/jpeg',.9)}" alt="पर्ची"></div>${t==='th'?'':`<div class="szc">${z==='a5'?'A5 साइज़ — A4 से आधा':'A4 साइज़ — पूरा पन्ना'}</div>`}`}catch(e){box.innerHTML='<div class="spin2">पर्ची नहीं बन पाई — '+esc(e.message||'')+'</div>'}};
  show('a4c');
  o.querySelector('#sgm').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+ $('#szm',o).onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;sz=b.dataset.z;o.querySelectorAll('#szm button').forEach(x=>x.classList.toggle('on',x===b));show(tab==='ed'?'a4c':tab)};
  const payUp=()=>{const em=o.querySelector('#payem');if(!em)return;const tt=pieceTotal(p)*(p.qty||1),a=payAdv(p);em.textContent=p.pay&&p.pay.mode?'एडवांस ₹'+a+' · बाकी ₹'+Math.max(0,tt-a):'';if(ex.o&&ex.o.pieces.length===1){ex.o.adv=a}saveAll()};
  o.addEventListener('input',e=>{const t=e.target,j=t.dataset.sm,k=t.dataset.mt,ce=t.dataset.ce;
   if(ce){const v=t.value;if(ce==='name')c.name=v;else if(ce==='mobile'){c.mobile=v.replace(/\D/g,'');t.value=c.mobile}else if(ce==='addr')c.addr=v;else if(ce==='size')p.size=v;else if(ce==='notes')p.notes=v;else if(ce==='qty'){p.qty=Math.max(1,+v.replace(/\D/g,'')||1);payUp()}else if(ce==='base'){p.base=+v.replace(/\D/g,'')||0;payUp()}saveAll();return}
@@ -3222,9 +3241,9 @@ function openSlip(i,pObj,cObj,ex){
   if(t.closest('#cdue')){openCal({val:c.due,rem:ex.o?ex.o.rem:undefined,title:'डिलीवरी की तारीख',onPick:(d,r)=>{c.due=d;if(r!=null&&ex.o)ex.o.rem=r;saveAll();const b=o.querySelector('#cdue');if(b)b.textContent='📅 डिलीवरी: '+fmt(d)}});return}
   if(t.dataset.rx!==undefined){p.refs.splice(+t.dataset.rx,1);saveAll();show('ed')}
   if(t.dataset.addm){const nm=(p.mtr.length||(p.fabs||[]).length)?'दूसरा कपड़ा':(p.pn||'कपड़ा');if(!p.mtr.length&&p.fabs)p.fabs.forEach(f=>p.mtr.push([f[0],'']));p.mtr.push([nm,'']);saveAll();show('ed')}});
- const cur=async()=>{const t=tab==='ed'?'a4c':tab;if(!cache[t])cache[t]=await mk(t);return[cache[t],t==='th',t]};
- $('#slP',o).onclick=async()=>{try{const[cv,th,t]=await cur(),b=await cvPdf(cv,th);saveBlobOut(b,'parchi-'+p.no+'-'+(t==='a4t'?'tailor':t==='th'?'thermal':'customer')+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};
- $('#slD',o).onclick=async()=>{const[cv]=await cur(),b=await cvBlob(cv);b?saveBlobOut(b,'parchi-'+p.no+'.png'):toast('इमेज नहीं बन पाई')};
+ const cur=async()=>{const t=tab==='ed'?'a4c':tab;if(!cache[t])cache[t]=await mk(t);const z=t==='th'?'a4':sz;return[scaled(cache[t],z),t==='th',t,z]};
+ $('#slP',o).onclick=async()=>{try{const[cv,th,t,z]=await cur(),b=await cvPdf(cv,th,z);saveBlobOut(b,'parchi-'+p.no+'-'+(t==='a4t'?'tailor':t==='th'?'thermal':'customer')+(th?'':'-'+z)+'.pdf')}catch(e){toast('PDF नहीं बन पाया')}};
+ $('#slD',o).onclick=async()=>{const[cv,,,z]=await cur(),b=await cvBlob(cv);b?saveBlobOut(b,'parchi-'+p.no+'-'+z+'.png'):toast('इमेज नहीं बन पाई')};
  $('#slS',o).onclick=async()=>{if(tab==='a4t'||tab==='ed'){await show('a4c')}const cv=cache.a4c||(cache.a4c=await mk('a4c')),b=await cvBlob(cv);if(!b)return;const fn='parchi-'+p.no+'.png',txt=`${(prof&&prof.name)||'Door Butik'} — पर्ची #${p.no}\n${c.name||''} · ${p.pn}\nकुल ₹${pieceTotal(p)*(p.qty||1)} · डिलीवरी ${fmt(c.due)}`;
   if(await nativeOut(b,fn))return;try{const f=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f],text:txt})){await navigator.share({files:[f],text:txt,title:'पर्ची #'+p.no});return}}catch(e){if(e&&e.name==='AbortError')return}
   saveBlobOut(b,fn);const m=String(c.mobile||'').replace(/\D/g,'');window.open('https://wa.me/'+(m.length===10?'91'+m:m)+'?text='+encodeURIComponent(txt),'_blank')};
@@ -4047,7 +4066,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.1';
+const APP_VER='2026-12-05.2';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
