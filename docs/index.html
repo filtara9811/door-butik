@@ -1275,6 +1275,27 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kq{margin:16px 0 8px;font:700 14px 'Noto Sans Devanagari',sans-serif;color:#6b5b6e}.kop2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kop{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid #e6d9a8;border-radius:20px;background:#fff8e3;padding:14px 8px;font-family:'Noto Sans Devanagari',sans-serif;color:#3a2a00;box-shadow:0 4px 12px rgba(229,167,18,.18)}.kop i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#f7c850,#e5a712);font-size:24px;font-weight:800;color:#2a1a00;box-shadow:0 4px 8px rgba(229,167,18,.35)}.kop b{font-size:16px}.kop small{font-size:11px;color:#8a7a8d}
 .kop.kopn{background:#f8eef8;border-color:#e3c9e2;box-shadow:0 4px 12px rgba(90,17,87,.14)}.kop.kopn i{background:linear-gradient(180deg,#8a2e86,#5A1157);color:#fff;box-shadow:0 4px 8px rgba(90,17,87,.35)}.kop.bz{opacity:.6;pointer-events:none}
+
+/* v14 — chrome tabs, small sliding banners, glass edit controls */
+.ktabs{background:#f1e6d2!important;box-shadow:none!important;border-radius:0!important;padding:8px 8px 0!important;gap:2px!important;margin-bottom:12px!important;align-items:flex-end}
+.ktab{border-radius:16px 16px 0 0!important;padding:8px 6px 8px!important;min-width:70px!important}.ktab.on{background:#FFFDF7!important;box-shadow:none!important;color:#5A1157}
+.kbw{margin-bottom:14px}.kbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}.kbs::-webkit-scrollbar{display:none}
+.kbs .kban{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box;min-height:92px!important;padding:14px 20px!important;margin:0!important;border-radius:20px!important;color:#fff}.kbs .kban h2{font-size:18px!important;line-height:1.35;color:inherit}.kbs .kban p{margin:3px 0 8px!important;font-size:11.5px!important;color:inherit;opacity:.9}.kbs .kban button{padding:6px 14px!important;font-size:12px!important}.kbs .kbe{font-size:46px!important}
+.kbd{display:flex;justify-content:center;gap:5px;margin-top:7px}.kbd i{width:6px;height:6px;border-radius:3px;background:#dcd0de;transition:.25s}.kbd i.on{width:18px;background:#5A1157}
+.kmr{position:relative;display:flex;align-items:center;gap:8px;height:54px;border-radius:30px;background:#fff;border:1.5px solid #e6d9e8;padding:0 8px;margin-top:8px;box-shadow:0 2px 8px rgba(90,17,87,.06)}.kmr:focus-within{border-color:#FFB800}
+.kmi,.kmp{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#f3e9f4;display:grid;place-items:center;font-size:21px}.kmi img{width:24px;height:24px;object-fit:contain}
+.kmi u,.kmp u{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#5A1157;color:#FFB800;font:700 8px/16px sans-serif;text-align:center;text-decoration:none}.kmp u{font-size:12px;color:#fff;line-height:15px}
+.kmd{flex:1;position:relative;display:flex;align-items:baseline;justify-content:center;gap:4px;height:100%;padding-top:2px}.kmd em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:600 11px/15px 'Noto Sans Devanagari',sans-serif;font-style:normal;color:#5A1157;white-space:nowrap;display:flex;align-items:center;gap:5px}.kmd em i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#f1e7f2;text-align:center;line-height:16px;font-size:12px}
+.kmd input{width:90px;align-self:center;border:0;background:transparent;text-align:center;font:600 22px 'Noto Sans Devanagari',sans-serif;color:#2f2233;outline:0}.kmd input::placeholder{color:#cbbfce;font-weight:500}.kmd small{align-self:center;font-size:10px;color:#94a3b8}
+.kml{gap:0!important}
+/* edit tray: sirf kapda — zoom/ghumao model ke upar glass */
+#tray .chips2 .chip[data-i]{display:none}
+#tray .chips2{position:absolute;left:0;right:0;bottom:calc(100% + 10px);padding:0 12px}
+#tray .chips2 .chip{background:rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.75)!important;color:#3a1738!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#tray .zm{position:absolute;right:12px;display:flex;align-items:center;gap:6px;margin:0;padding:4px 10px;border-radius:26px;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#tray .zm>span{display:none}#tray .zm:has(#zo)::before{content:"🔍"}#tray .zm:has(#ro)::before{content:"🔄"}
+#tray .zm:has(#zo){bottom:calc(100% + 58px)}#tray .zm:has(#ro){bottom:calc(100% + 108px)}#tray .zm.mvr{display:none}
+#tray .zm input[type=range]{width:96px}#tray .zm b{min-width:38px;font-size:11px;color:#3a1738}
 </style>
 </head>
 <body>
@@ -3081,13 +3102,14 @@ function openCatalog(cb,onCancel,opts){
   $('#kcbody',o).innerHTML=`${host?'':`<div class="khh"><button class="khb press" data-close aria-label="वापस">←</button><div class="kht"><b>${cust.name?esc(cust.name)+' के लिए':'प्रोडक्ट चुनें'}</b><small>⚡ मॉडल चुनिए, नाप अगली स्क्रीन पर</small></div>${opts.multi?`<button class="khcart press" id="khcart">🛒<em>${added}</em></button>`:''}</div>`}
   ${hero.length&&!host?`<div class="khero" id="khero">${hero.map(m=>`<div class="khs"><div class="khi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}</div><h2 data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</h2><p>${esc(catName(m.cat))} · सिलाई</p><div class="khp">₹${m.bprice||BASE}</div><button class="khc press" data-add="${m.id}" data-s2="${m.__s2?1:''}">🛒 ADD TO CART</button></div>`).join('')}</div><div class="khd" id="khd">${hero.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
   <div class="ktabs" id="ktabs">${mains.map(x=>`<button class="ktab ${grp===x[0]?'on':''} ${x[3]?'':'k0'}" data-g="${x[0]}"><span class="kti">${K3D[x[0]]||x[1]}</span><b>${esc(x[2])}</b></button>`).join('')}</div>
-  <div class="kban" style="background:linear-gradient(135deg,#6a4fc0,#9a82e0);color:#fff"><div><h2 style="color:#fff">Door Butik — अपनी पसंद का डिज़ाइन</h2><p style="color:#eadfff">⚡ चुनिए, नाप भरिए, बस!</p><button class="press" id="kshop">देखें ›</button></div><span class="kbe">✂️</span></div>
+  <div class="kbw"><div class="kbs" id="kbs"><div class="kban" style="background:linear-gradient(135deg,#6a4fc0,#9a82e0)"><div><h2>Door Butik — अपनी पसंद का डिज़ाइन</h2><p>⚡ चुनिए, नाप भरिए, बस!</p><button class="press" id="kshop">देखें ›</button></div><span class="kbe">✂️</span></div><div class="kban" style="background:linear-gradient(135deg,#5A1157,#a0319a)"><div><h2>तीन सिलाई पैकेज</h2><p>बेसिक · प्रीमियम · एडवांस — अपने बजट से चुनिए</p></div><span class="kbe">🧵</span></div><div class="kban" style="background:linear-gradient(135deg,#e5a712,#ffd35c);color:#3a2a00"><div><h2 style="color:#3a2a00">नाप एक बार, पर्ची तैयार</h2><p style="color:#5a4300">ग्राहक की नाप सेव — अगली बार दोबारा नहीं</p></div><span class="kbe">📏</span></div></div><div class="kbd" id="kbd"><i class="on"></i><i></i><i></i></div></div>
   <div class="khsr"><span>🔍</span><input id="kcq" placeholder="खोजें ‘${esc((it[0]||{}).name||'अनारकली गाउन')}’" value="${esc(q)}" autocomplete="off"></div>
   <div class="ksubs">${[['all','सभी','✨',it2.length]].concat(catsN).map(c=>{const m=it2.find(x=>x.cat===c[0]&&x.photo);return `<button class="ksc ${cat===c[0]?'on':''} ${c[3]?'':'k0'}" data-k="${c[0]}"><span>${c[0]!=='all'&&m?`<u style="background-image:url(${m.photo})"></u>`:`<i>${c[2]}</i>`}<em>${c[3]}</em></span><small>${c[1]}</small></button>`}).join('')}</div>
   <h3 class="krh" id="krh">Recommended For You 🔥</h3><p class="krs">${it.length} डिज़ाइन — ＋ Add दबाइए · फोटो दबाकर पूरी डिटेल देखिए</p>
   <div class="kgrid">${it.length?it.map(m=>`<div class="kpc"><div class="kpi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}<button class="kadd2 press" data-add="${m.id}" data-s2="${m.__s2?1:''}"><i>＋</i>Add</button></div><b data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</b><span class="kpl">सिलाई ₹${m.bprice||BASE}</span><small class="kfd">नाप सेव · पर्ची तैयार</small></div>`).join(''):'<p class="qde">कोई मॉडल नहीं मिला</p>'}</div>
   <button class="kq0 press" id="kq0">📏 सिर्फ नाप वाला प्रोडक्ट (बिना मॉडल)</button>`;
   o.querySelectorAll('img[data-s2]').forEach(async im=>{const m=s2().find(x=>x.i==im.dataset.s2);if(m){await m.lazy();im.src=m.photo}});
+  {const B=$('#kbs',o);if(B){const D=[...$('#kbd',o).children];B.onscroll=()=>{const i=Math.round(B.scrollLeft/B.clientWidth);D.forEach((d,j)=>d.classList.toggle('on',j===i))};clearInterval(o._tb);let n=0;o._tb=setInterval(()=>{if(!document.body.contains(B)){clearInterval(o._tb);return}if(B._t&&Date.now()-B._t<6000)return;n=(Math.round(B.scrollLeft/B.clientWidth)+1)%3;B.scrollTo({left:n*B.clientWidth,behavior:'smooth'})},3200);B.addEventListener('touchstart',()=>B._t=Date.now(),{passive:true})}}
   const H=$('#khero',o);if(H){const D=[...$('#khd',o).children];H.onscroll=()=>{const i=Math.round(H.scrollLeft/H.clientWidth);D.forEach((d,j)=>d.classList.toggle('on',j===i))};clearInterval(tm);let n=0;if(hero.length>1)tm=setInterval(()=>{if(!document.body.contains(H)||H._t&&Date.now()-H._t<6000)return;n=(Math.round(H.scrollLeft/H.clientWidth)+1)%hero.length;H.scrollTo({left:n*H.clientWidth,behavior:'smooth'})},3500);H.addEventListener('touchstart',()=>H._t=Date.now(),{passive:true})}
   const qi=$('#kcq',o);qi.oninput=e=>{q=e.target.value.trim();const t=$('#kcbody',o).scrollTop;draw();const n=$('#kcq',o);n.focus();n.setSelectionRange(n.value.length,n.value.length);$('#kcbody',o).scrollTop=t}};
  const find=(id,s)=>(s?s2():allModels()).find(x=>x.id===id)||findModel(id);
@@ -3109,7 +3131,7 @@ function openCatalog(cb,onCancel,opts){
   $('#kpn',w).onclick=e=>{e.currentTarget.classList.add('bz');doAdd(m,w,'fill')}};
  const detail=m=>{const tp=tplOf(m.tpl||tplFor(m.cat).id),pn=(m.pn||PN0||[]).filter(Boolean),gl=(GRPS.find(x=>x[0]===gOf(m))||[0,'',m.__s2?'सिस्टम 2':''])[2];
   const d=DV[m.id]=DV[m.id]||{tier:0,v:{}},T=tiers(m);
-  const fl=tp.fields.map(f=>f.head?`<h5 class="kmh">${esc(f.h)}</h5>`:`<label class="kmr"><span class="kmi">${ico(f.i)}</span><b>${esc(f.h)}</b><input inputmode="decimal" autocomplete="off" placeholder="00.0" data-f="${esc(f.id)}" value="${esc(d.v[f.id]||'')}"></label>`).join('');
+  const fl=tp.fields.map(f=>f.head?`<h5 class="kmh">${esc(f.h)}</h5>`:`<label class="kmr"><span class="kmi">${ico(f.i)}<u>▶</u></span><span class="kmd"><em>${esc(f.h)}<i>＋</i></em><input inputmode="decimal" autocomplete="off" placeholder="00.0" data-f="${esc(f.id)}" value="${esc(d.v[f.id]||'')}"><small>inch</small></span><span class="kmp">🎨<u>＋</u></span></label>`).join('');
   const w=sheet(`<div class="kdt"><div class="kdh"><button class="khb press" data-close aria-label="वापस">←</button><b>प्रोडक्ट की डिटेल</b></div><div class="kdb"><div class="kdi">${imgOf(m)}</div><div class="kdn"><h2>${esc(m.name)}</h2><div class="kdc"><span>${esc(catName(m.cat))}</span><span>${esc(gl)}</span><span>${esc(tp.name)} नाप</span></div></div>
   <div class="kds"><h4>⭐ सिलाई का पैकेज चुनिए</h4><div class="ktr" id="ktr">${T.map((t,i)=>`<button class="ktp ${i===(d.tier||0)?'on':''}" data-t="${i}"><b>${t[0]}</b><em>₹${t[2]}</em><small>${t[1]}</small></button>`).join('')}</div></div>
   <div class="kds"><h4>🎨 रंग व कपड़ा</h4><button class="kfb press" id="kde"><span>✏️</span><b>कपड़ा पहनाएँ · रंग बदलें</b><i>›</i></button></div>
@@ -3121,7 +3143,7 @@ function openCatalog(cb,onCancel,opts){
   w.querySelectorAll('.kmr input').forEach(i=>i.oninput=()=>{d.v[i.dataset.f]=i.value.trim()});
   w.querySelectorAll('.ktp').forEach(b=>b.onclick=()=>{d.tier=+b.dataset.t;w.querySelectorAll('.ktp').forEach(x=>x.classList.toggle('on',x===b));$('#kdp',w).textContent='₹'+T[d.tier][2]});
   $('#kda',w).onclick=()=>popup(m);
-  $('#kde',w).onclick=async()=>{if(m.lazy)await m.lazy();w.close();o.close();if($('#seli'))closeDrop();await setModel(m,true);toast(m.name+' — कपड़े का हिस्सा दबाकर एडिट कीजिए')}};
+  $('#kde',w).onclick=async()=>{if(m.lazy)await m.lazy();w.close();o.close();if($('#seli'))closeDrop();await setModel(m,true);try{closeTray()}catch(_){}try{const hs=$('#hscr');hs&&hs.scrollTo({top:0})}catch(_){}toast(m.name+' — कपड़े का हिस्सा दबाकर एडिट कीजिए')}};
  draw();try{loadSys().then(()=>{if(!picked&&document.body.contains(o)&&!q)draw()})}catch(_){}
  o.onclick=e=>{if(o._pd){return}const g=e.target.closest('[data-g]');if(g){grp=g.dataset.g;return draw()}const k=e.target.closest('[data-k]');if(k){cat=k.dataset.k;return draw()}
   if(e.target.closest('[data-close]'))return o.close();
@@ -4337,7 +4359,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.13';
+const APP_VER='2026-12-05.14';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
