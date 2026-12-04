@@ -1246,6 +1246,18 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kds{margin-top:16px}.kds h4{margin:0 0 8px;font-size:14px;color:#8a5a00}.kdp{margin:0;font-size:13px;color:#6b5b6e;line-height:1.5}
 .kdfo{display:flex;flex-direction:row;gap:10px;padding:10px 14px 16px;border-top:1px solid #f0e8d8;background:#FFFDF7}.kdfo .khc{flex:1;width:auto;margin:0;height:50px;padding:0 6px;font-size:15px}
 .ksc.k0{opacity:.55}.ksc.k0 em{font-size:9px;padding:0 4px;width:auto}.khp small{font-size:12px;color:#9a8a9d;font-weight:600}
+
+/* v10: home = one scrolling page (hero, then catalog) */
+.hscr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#FFFFF8}
+.hscr>.stage{flex:none;height:calc(100% - 86px)}
+.home>.nav{position:absolute;left:6px;right:6px;bottom:12px;margin:0;z-index:7;transition:transform .35s cubic-bezier(.16,1,.3,1)}.home>.nav.nhide{transform:translateY(160%)}
+.hscr #stg,.hscr #stg *{touch-action:pan-y}
+.home:has(.tray.open) .hscr #stg,.home:has(.tray.open) .hscr #stg *{touch-action:none}
+.hcat{padding:0 14px;background:#FFFDF7;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(90,17,87,.08);min-height:200px}.hsp{height:96px;background:#FFFDF7}
+.kemb .kcbody{overflow:visible!important;padding:8px 0 0!important}.hcat .kcf{height:auto}
+.ktabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#f6eedd;padding:8px 8px 0;margin:0 -14px 14px;position:sticky;top:0;z-index:5}.kcbody>.ktabs{margin:0 -14px 14px}
+.ktabs .ktab{flex:1 0 auto;min-width:76px}.ktab.k0{opacity:.5}
+.home.mopen .hscr{position:relative;inset:auto;flex:none;height:35%;overflow:hidden}.home.mopen .hscr>.stage{height:100%}.home.mopen .hcat,.home.mopen .hsp{display:none}
 </style>
 </head>
 <body>
@@ -1568,23 +1580,18 @@ function initSwipe(){
 /* होम स्क्रीन: ऊपर की ओर स्वाइप/स्क्रॉल → नीचे से पूरा कैटलॉग */
 function homeCatCb(){return async m=>{saveCur();if(m.__tpl){const l=newLookObj();l.tpl=m.__tpl.id;l.em=m.__tpl.em;l.name=m.__tpl.name;l.f.steps=stepsFromTpl(m.__tpl);looks.push(l);curLook=looks.length-1;loadLook(l);try{homeNavRefresh()}catch(_){}return}
  if(m.lazy)await m.lazy();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);try{homeNavRefresh()}catch(_){}}}
-function openHomeCat(){if(document.querySelector('.ov .kcf'))return null;return openCatalog(homeCatCb(),null,{multi:true,onDone:goForm})}
-function initHomeUp(){const st=$('#stg');if(!st)return;let x0=0,y0=0,t0=0,on=false,o=null,SH=null,Hh=0;
- st.addEventListener('pointerdown',e=>{if(e.target.closest('button,.hb,.plus3,.catfab,input'))return;if($('#tray.open')||$('#bgp.open')||$('#qd.open'))return;on=true;o=null;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
- st.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;
-  if(!o&&dy<-14&&Math.abs(dy)>Math.abs(dx)*1.4){o=openCatalog(homeCatCb(),null,{multi:true,onDone:goForm,drag:true});try{st.setPointerCapture(e.pointerId)}catch(_){}SH=o.querySelector('.sh');Hh=ph.clientHeight||window.innerHeight;SH.style.animation='none';SH.style.transition='none';SH.style.transform=`translateY(${Hh}px)`;try{swAbort&&swAbort()}catch(_){}}
-  if(o)SH.style.transform=`translateY(${Math.max(0,Hh+dy)}px)`},true);
- const up=e=>{if(!on)return;on=false;if(!o)return;const dy=e.clientY-y0,fast=Date.now()-t0<400&&dy<-50;try{swBlock=Date.now()+500}catch(_){}
-  SH.style.transition='transform .3s cubic-bezier(.16,1,.3,1)';if(-dy>Hh*.18||fast){SH.style.transform='translateY(0)';const q=o;setTimeout(()=>{q.querySelector('.sh').style.transition='';q.classList.remove('kdrag')},320)}else{SH.style.transform=`translateY(${Hh}px)`;const q=o;setTimeout(()=>q.close(),280)}o=null};
- st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',up,true);
- st.addEventListener('wheel',e=>{if(e.deltaY>25)openHomeCat()},{passive:true});
- const h=$('#hint2');if(h)h.textContent='ऊपर स्वाइप करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
+function openHomeCat(){const sc=$('#hscr');if(sc)sc.scrollTo({top:Math.max(0,($('#stg').offsetHeight||300)-6),behavior:'smooth'})}
+function initHomeUp(){const sc=$('#hscr'),nav=$('.home .nav'),hc=$('#hcat');if(!sc||!nav)return;let last=0;
+ sc.addEventListener('scroll',()=>{const t=sc.scrollTop,d=t-last;if(t<24){nav.classList.remove('nhide');last=t;return}if(Math.abs(d)<5)return;nav.classList.toggle('nhide',d>0);last=t},{passive:true});
+ if(hc)openCatalog(homeCatCb(),null,{multi:true,onDone:goForm,host:hc});
+ const h=$('#hint2');if(h)h.textContent='ऊपर स्क्रॉल करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
 function renderHome(){
  ph.innerHTML=`<div class="page home">
- <div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
+ <div class="hscr" id="hscr"><div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
   <button class="swa l press" id="swl" aria-label="पिछला प्रोडक्ट">‹</button><button class="swa r press" id="swr" aria-label="अगला प्रोडक्ट">›</button><div class="swi" id="swi"></div>
   <button class="catfab qdb press" id="catfab" aria-label="मॉडल और कैटेगरी"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
   <div class="hint2" id="hint2">कपड़े का हिस्सा दबाइए · बैकग्राउंड दबाकर बदलिए</div></div>
+ <div class="hcat" id="hcat"></div><div class="hsp"></div></div>
  ${navHTML()}<div class="tray" id="tray"><div class="th"><span id="hintTxt"></span><button class="tx" id="tx" aria-label="बंद करें">⌄</button></div><div class="chips2" id="chips"></div>
  <div class="zm"><span>🔍 कपड़े का ज़ूम</span><button id="zo" class="zb" aria-label="ज़ूम आउट">−</button><input type="range" id="zr" min="10" max="400" value="100" aria-label="कपड़े का ज़ूम"><button id="zi" class="zb" aria-label="ज़ूम इन">+</button><b id="zv">100%</b></div>
  <div class="zm"><span>🔄 घुमाएँ</span><button id="ro" class="zb" aria-label="बाएँ घुमाएँ">⟲</button><input type="range" id="rr" min="-180" max="180" value="0" aria-label="कपड़ा घुमाएँ"><button id="ri" class="zb" aria-label="दाएँ घुमाएँ">⟳</button><b id="rv">0°</b></div>
@@ -3028,11 +3035,12 @@ function addCustomer(){if(!custOK()){toast('पहले इस ग्राह�
  openCust({add:true})}
 async function mkLookFromModel(m){if(m.lazy)await m.lazy();saveCur();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);buildRows();paintTray();const L=$('#seli .list');L&&L.scrollTo({top:0});return l}
 function openCatalog(cb,onCancel,opts){
- opts=opts||{};let picked=0,grp='all',cat='all',q='',tm=null,added=0;
- const o=sheet(`<div class="kcf"><div class="kcbody" id="kcbody"></div></div>`,{h:'100%',r:'0px',bg:'#FFFDF7',pop:false});
- o.querySelector('.sh').classList.add('kfull');if(opts.drag)o.classList.add('kdrag');
- const SH=o.querySelector('.sh');
- const c0=o.close;o.close=()=>{clearInterval(tm);c0();if(!picked&&onCancel)onCancel()};$('.bd',o).onclick=o.close;
+ opts=opts||{};let picked=0,grp=null,cat='all',q='',tm=null,added=0;const host=opts.host;
+ let o,SH=null;
+ if(host){o=host;o.innerHTML='<div class="kcf kemb"><div class="kcbody" id="kcbody"></div></div>';o.close=()=>{}}
+ else{o=sheet(`<div class="kcf"><div class="kcbody" id="kcbody"></div></div>`,{h:'100%',r:'0px',bg:'#FFFDF7',pop:false});
+ o.querySelector('.sh').classList.add('kfull');SH=o.querySelector('.sh');
+ const c0=o.close;o.close=()=>{clearInterval(tm);c0();if(!picked&&onCancel)onCancel()};$('.bd',o).onclick=o.close}
  const s2=()=>{try{return s2List()}catch(_){return[]}};
  const pool=()=>allModels().filter(m=>!m.sys).concat(s2().map(m=>({...m,__s2:1})));
  const gOf=m=>m.__s2?'s2':grpOfM(m);
@@ -3040,19 +3048,18 @@ function openCatalog(cb,onCancel,opts){
  const imgOf=m=>`<img alt="" ${m.photo?`src="${m.photo}"`:`data-s2="${m.i}"`}>`;
  const GM=[['girls','👩','फीमेल'],['men','👨','मेल'],['kids','🧒','किड्स'],['home','🏠','होम'],['s2','✨','सिस्टम 2']];
  const draw=()=>{
-  const all=pool(),it=items(),hero=it.slice(0,6),cg=CATS.find(c=>c[0]===cat);
+  const all=pool(),cg=CATS.find(c=>c[0]===cat);
   const inCat=l=>cat==='all'?l:l.filter(m=>m.cat===cat);
-  const mains=[['all','✨','सभी',inCat(all).length]].concat(GM.map(x=>[x[0],x[1],x[2],inCat(all).filter(m=>gOf(m)===x[0]).length])).filter(x=>x[3]||x[0]!=='s2');
-  const catsN=CATS.map(c=>[c[0],c[1],c[2],all.filter(m=>m.cat===c[0]&&(grp==='all'||gOf(m)===grp)).length]);
-  $('#kcbody',o).innerHTML=`<div class="khh"><button class="khb press" data-close aria-label="वापस">←</button><div class="kht"><b>${cust.name?esc(cust.name)+' के लिए':'प्रोडक्ट चुनें'}</b><small>⚡ मॉडल चुनिए, नाप अगली स्क्रीन पर</small></div>${opts.multi?`<button class="khcart press" id="khcart">🛒<em>${added}</em></button>`:''}</div>
-  ${hero.length?`<div class="khero" id="khero">${hero.map(m=>`<div class="khs"><div class="khi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}</div><h2 data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</h2><p>${esc(catName(m.cat))} · सिलाई</p><div class="khp">₹${m.bprice||BASE}</div><button class="khc press" data-add="${m.id}" data-s2="${m.__s2?1:''}">🛒 ADD TO CART</button></div>`).join('')}</div><div class="khd" id="khd">${hero.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
-  <div class="khch"><span>✂️ नाप सेव</span><span>⚡ तुरंत शुरू</span><span>🧵 ${all.length} डिज़ाइन</span></div>
-  <div class="khsr"><span>🔍</span><input id="kcq" placeholder="खोजें ‘${esc((hero[0]||{}).name||'अनारकली गाउन')}’" value="${esc(q)}" autocomplete="off"></div>
+  const mains=GM.map(x=>[x[0],x[1],x[2],all.filter(m=>gOf(m)===x[0]).length]).filter(x=>x[3]||x[0]!=='s2');
+  if(grp===null||!mains.some(x=>x[0]===grp))grp=(mains.find(x=>x[3])||mains[0]||['all'])[0];
+  const it2=all.filter(m=>gOf(m)===grp),it=items(),hero=it.slice(0,6);
+  const catsN=CATS.map(c=>[c[0],c[1],c[2],it2.filter(m=>m.cat===c[0]).length]);
+  $('#kcbody',o).innerHTML=`${host?'':`<div class="khh"><button class="khb press" data-close aria-label="वापस">←</button><div class="kht"><b>${cust.name?esc(cust.name)+' के लिए':'प्रोडक्ट चुनें'}</b><small>⚡ मॉडल चुनिए, नाप अगली स्क्रीन पर</small></div>${opts.multi?`<button class="khcart press" id="khcart">🛒<em>${added}</em></button>`:''}</div>`}
+  ${hero.length&&!host?`<div class="khero" id="khero">${hero.map(m=>`<div class="khs"><div class="khi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}</div><h2 data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</h2><p>${esc(catName(m.cat))} · सिलाई</p><div class="khp">₹${m.bprice||BASE}</div><button class="khc press" data-add="${m.id}" data-s2="${m.__s2?1:''}">🛒 ADD TO CART</button></div>`).join('')}</div><div class="khd" id="khd">${hero.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+  <div class="ktabs" id="ktabs">${mains.map(x=>`<button class="ktab ${grp===x[0]?'on':''} ${x[3]?'':'k0'}" data-g="${x[0]}"><span class="kti em">${x[1]}</span><b>${esc(x[2])}</b></button>`).join('')}</div>
   <div class="kban" style="background:linear-gradient(135deg,#6a4fc0,#9a82e0);color:#fff"><div><h2 style="color:#fff">Door Butik — अपनी पसंद का डिज़ाइन</h2><p style="color:#eadfff">⚡ चुनिए, नाप भरिए, बस!</p><button class="press" id="kshop">देखें ›</button></div><span class="kbe">✂️</span></div>
-  <div class="khq"><h3>किसके लिए? 😊</h3><small>मुख्य कैटेगरी</small></div>
-  <div class="ksubs">${mains.map(x=>`<button class="ksc ${grp===x[0]?'on':''} ${x[3]?'':'k0'}" data-g="${x[0]}"><span><i>${x[1]}</i><em>${x[3]||'जल्द'}</em></span><small>${esc(x[2])}</small></button>`).join('')}</div>
-  <div class="khq" style="margin-top:2px"><h3 style="font-size:16px">क्या सिलवाना है?</h3><small>सब-कैटेगरी</small></div>
-  <div class="kfl"><button class="kfc ${cat==='all'?'on':''}" data-k="all">⚙ सभी</button>${catsN.filter(c=>c[3]).map(c=>`<button class="kfc ${cat===c[0]?'on':''}" data-k="${c[0]}">${c[2]} ${esc(c[1])} (${c[3]})</button>`).join('')}</div>
+  <div class="khsr"><span>🔍</span><input id="kcq" placeholder="खोजें ‘${esc((it[0]||{}).name||'अनारकली गाउन')}’" value="${esc(q)}" autocomplete="off"></div>
+  <div class="ksubs">${[['all','सभी','✨',it2.length]].concat(catsN).map(c=>{const m=it2.find(x=>x.cat===c[0]&&x.photo);return `<button class="ksc ${cat===c[0]?'on':''} ${c[3]?'':'k0'}" data-k="${c[0]}"><span>${c[0]!=='all'&&m?`<u style="background-image:url(${m.photo})"></u>`:`<i>${c[2]}</i>`}<em>${c[3]}</em></span><small>${c[1]}</small></button>`}).join('')}</div>
   <h3 class="krh" id="krh">Recommended For You 🔥</h3><p class="krs">${it.length} डिज़ाइन — ＋ Add दबाइए · फोटो दबाकर पूरी डिटेल देखिए</p>
   <div class="kgrid">${it.length?it.map(m=>`<div class="kpc"><div class="kpi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}<button class="kadd2 press" data-add="${m.id}" data-s2="${m.__s2?1:''}"><i>＋</i>Add</button></div><b data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</b><span class="kpl">सिलाई ₹${m.bprice||BASE}</span><small class="kfd">नाप सेव · पर्ची तैयार</small></div>`).join(''):'<p class="qde">कोई मॉडल नहीं मिला</p>'}</div>
   <button class="kq0 press" id="kq0">📏 सिर्फ नाप वाला प्रोडक्ट (बिना मॉडल)</button>`;
@@ -3086,7 +3093,7 @@ function openCatalog(cb,onCancel,opts){
   const p=e.target.closest('[data-add]');if(p){const m=find(p.dataset.add,p.dataset.s2);if(m)popup(m);return}
   const d=e.target.closest('[data-dt]');if(d){const m=find(d.dataset.dt,d.dataset.s2);if(m)detail(m)}};
  /* नीचे खींचकर बंद */
- {const B=$('#kcbody',o);let y0=0,pull=false,dy=0;B.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;pull=false;dy=0},{passive:true});
+ if(SH){const B=$('#kcbody',o);let y0=0,pull=false,dy=0;B.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;pull=false;dy=0},{passive:true});
   B.addEventListener('touchmove',e=>{dy=e.touches[0].clientY-y0;if(B.scrollTop<=0&&dy>8){pull=true;SH.style.animation='none';SH.style.transition='none';SH.style.transform=`translateY(${dy*.9}px)`;e.preventDefault()}else if(pull&&dy<=8){pull=false;SH.style.transform=''}},{passive:false});
   B.addEventListener('touchend',()=>{if(!pull)return;o._pd=1;setTimeout(()=>o._pd=0,300);SH.style.transition='transform .25s';if(dy>150){SH.style.transform='translateY(100%)';setTimeout(()=>o.close(),200)}else SH.style.transform='translateY(0)'})}
  return o}
@@ -4292,7 +4299,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.11';
+const APP_VER='2026-12-05.12';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
