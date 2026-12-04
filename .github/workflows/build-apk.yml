@@ -42,7 +42,8 @@ jobs:
               "@capacitor/android": "^6.2.0",
               "@capacitor/filesystem": "^6.0.0",
               "@capacitor/share": "^6.0.0",
-              "@capacitor/local-notifications": "^6.0.0"
+              "@capacitor/local-notifications": "^6.0.0",
+              "@capacitor/status-bar": "^6.0.0"
             }
           }
           JSON
@@ -63,7 +64,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
       - name: Aira native (offline Hindi voice + floating bubble)
         run: |

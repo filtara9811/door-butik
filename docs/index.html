@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<meta name="theme-color" content="#FFFDF7">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Door Butik</title>
@@ -1337,6 +1338,39 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kdfz input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:#fff;border:5px solid #5A1157;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .kdfw{display:flex;gap:12px;overflow-x:auto;padding:6px 14px 4px;scrollbar-width:none}.kdfw::-webkit-scrollbar{display:none}
 .kdfw .sw{flex:none;width:54px;height:54px;border:3px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.28)}.kdfw .sw.on{border-color:#FFB800;transform:scale(1.12);box-shadow:0 7px 18px rgba(0,0,0,.32),0 0 0 4px rgba(255,184,0,.45)}
+
+/* v17 — scrollable fabrics, pulse, sticky +, plain zoom line, flush nav, location, shadow, dark */
+.home:has(.tray.open) .hscr #stg .fabs,.home:has(.tray.open) .hscr #stg .fabs *{touch-action:pan-x!important}
+#tray #galb,#bgp label.up{order:99;position:sticky;right:10px;margin-left:auto;z-index:3;width:44px!important;height:44px!important;font-size:22px!important;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+@keyframes swpulse{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.34),0 0 0 3px rgba(255,184,0,.6),0 0 0 0 rgba(255,184,0,.55)}50%{box-shadow:0 10px 24px rgba(0,0,0,.36),0 0 0 4px rgba(255,200,40,.9),0 0 0 12px rgba(255,184,0,0)}}
+#tray .fabs .sw.on,#bgp .fabs .sw.on,.kdfw .sw.on{transform:scale(1.18)!important;animation:swpulse 1.6s ease-in-out infinite;z-index:2;border-color:#FFC933!important}
+#tray .zm:has(#zo),.kdfz{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+#tray #zr::-webkit-slider-runnable-track,.kdfz input::-webkit-slider-runnable-track{background:rgba(120,120,125,.5)!important;box-shadow:none!important}
+#tray #zr::-moz-range-track{background:rgba(120,120,125,.5)!important}
+#tray #zr::-webkit-slider-thumb,.kdfz input::-webkit-slider-thumb{border-color:#8a8a90!important}
+#stg:has(#tray.open) .wrap,#stg:has(#bgp.open) .wrap{transform:translateY(-14px) scale(.88);transform-origin:50% 0}
+.wrap{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.home .catfab{display:none!important}
+.home>.nav{left:0!important;right:0!important;bottom:0!important;height:66px!important;border-radius:0!important;padding:0 44px!important;box-shadow:0 -4px 18px rgba(74,14,72,.25)!important}
+.hscr>.stage{height:calc(100% - 66px)!important}.hsp{height:72px!important}
+#stg #tray,#stg #bgp{bottom:12px!important}
+.wrap::after{content:'';position:absolute;left:14%;right:14%;bottom:.5%;height:4.5%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,15,40,.3),rgba(40,15,40,0) 70%);filter:blur(5px);pointer-events:none}
+.kdi::after{content:'';position:absolute;left:16%;right:16%;bottom:2%;height:3.5%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,15,40,.22),rgba(40,15,40,0) 70%);filter:blur(4px);pointer-events:none}
+.hloc{position:absolute;top:12px;left:12px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:62%;padding:6px 12px 6px 10px;border-radius:16px;border:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(90,17,87,.12);font-family:'Noto Sans Devanagari',sans-serif;text-align:left}
+.hloc b{font-size:13px;color:#2a1a2c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hloc small{font-size:10.5px;color:#7a2a78;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rmchip{position:absolute;z-index:9;border:0;border-radius:18px;padding:10px 16px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#b3261e;font:800 13px 'Noto Sans Devanagari',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28);animation:rmpop .25s}
+@keyframes rmpop{from{transform:scale(.7);opacity:0}}
+#airaFab{top:60px;bottom:auto;right:14px}
+/* dark mode for new screens */
+html[data-theme=dark] .home,html[data-theme=dark] .hscr,html[data-theme=dark] .hsp,html[data-theme=dark] .hcat,html[data-theme=dark] .stage,html[data-theme=dark] .kcf,html[data-theme=dark] .sh.kfull,html[data-theme=dark] .kdt,html[data-theme=dark] .kdh,html[data-theme=dark] .kdb,html[data-theme=dark] .kdfo,html[data-theme=dark] .kcbody{background:#17101a!important;color:#f3ecf5}
+html[data-theme=dark] .ktabs{background:#241a28!important}html[data-theme=dark] .ktab{color:#b3a6b8}html[data-theme=dark] .ktab.on{background:#17101a!important;color:#FFD66B}
+html[data-theme=dark] .krh,html[data-theme=dark] .kpc b,html[data-theme=dark] .kdn h2,html[data-theme=dark] .ksc small,html[data-theme=dark] .kdh b,html[data-theme=dark] .kdt2 b,html[data-theme=dark] .kdn,html[data-theme=dark] .kmd input,html[data-theme=dark] .kmr b,html[data-theme=dark] .khh b{color:#f3ecf5!important}
+html[data-theme=dark] .krs,html[data-theme=dark] .kpl,html[data-theme=dark] .kfd,html[data-theme=dark] .kdt2 small{color:#b3a6b8!important}
+html[data-theme=dark] .khsr,html[data-theme=dark] .ksc span,html[data-theme=dark] .ktp,html[data-theme=dark] .kfb,html[data-theme=dark] .kmr,html[data-theme=dark] .kdc span,html[data-theme=dark] .kop{background:#241a28!important;border-color:#3a2d40!important;color:#f3ecf5}
+html[data-theme=dark] .khsr input{background:transparent!important;color:#f3ecf5!important}
+html[data-theme=dark] .kmd em{background:#241a28!important;color:#FFD66B}html[data-theme=dark] .ktp em{color:#FFD66B}html[data-theme=dark] .ktp.on{background:#3a2d20!important}
+html[data-theme=dark] .hloc{background:rgba(36,26,40,.6)}html[data-theme=dark] .hloc b{color:#f3ecf5}html[data-theme=dark] .hloc small{color:#FFD66B}
+html[data-theme=dark] .moreb,html[data-theme=dark] .mm{background:rgba(36,26,40,.92)!important}html[data-theme=dark] .mm button{color:#f3ecf5}
 </style>
 </head>
 <body>
@@ -1615,7 +1649,14 @@ function goForm(){if(pendingNew){pendingNew=false;addLook(true)}else if(!looks.l
 let swBusy=false,swBlock=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function relatedModels(){if(curModel.sys)return s2List();const gm=allModels().filter(m=>grpOfM(m)===grpOfM(curModel));return gm.filter(m=>m.cat===curModel.cat).concat(gm.filter(m=>m.cat!==curModel.cat))}
-function paintSwi(){paintSys();paintPbar();const s=$('#swi');if(!s)return;const l=relatedModels(),i=Math.max(0,l.findIndex(m=>m.id===curModel.id));
+function paintHloc(){const b=$('#hlocT'),sm=$('#hlocS');if(!b||!sm)return;let l=null;try{l=LS('db_loc')}catch(_){}b.textContent='📍 '+(l&&l.n?l.n:'लोकेशन चुनें')+' ⌄';sm.textContent='🧵 '+(curModel&&curModel.name?curModel.name:'')+' · सिलाई ₹'+((curModel&&curModel.bprice)||BASE)}
+function getLoc(){const save=n=>{try{LS('db_loc',{n})}catch(_){}paintHloc();toast('📍 '+n)};
+ const manual=()=>{const o=sheet(`<h3>आपका इलाका</h3><p class="sub">GPS नहीं मिला — इलाका/शहर लिख दीजिए</p><div class="sc"><div class="field"><p>इलाका / शहर</p><input id="hli" placeholder="जैसे: सदर बाज़ार, दिल्ली" value="${esc(((()=>{try{return(LS('db_loc')||{}).n}catch(_){return''}})())||'')}"></div></div><button class="btn gold press" id="hok">सेव करें</button>`,{h:'46%'});$('#hok',o).onclick=()=>{const v=$('#hli',o).value.trim();if(!v)return toast('इलाका लिखें');save(v);o.close()}};
+ if(!navigator.geolocation)return manual();toast('📍 लोकेशन ढूँढ रहे हैं…');
+ navigator.geolocation.getCurrentPosition(async p=>{try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=hi&lat=${p.coords.latitude}&lon=${p.coords.longitude}`),j=await r.json(),a=j.address||{};
+   const n=[a.suburb||a.neighbourhood||a.city_district||a.village||a.town,a.city||a.state_district||a.county].filter(Boolean).join(', ')||(j.display_name||'').split(',').slice(0,2).join(',');if(!n)throw 0;save(n)}catch(_){manual()}},()=>manual(),{enableHighAccuracy:true,timeout:9000,maximumAge:60000})}
+function initHloc(){const st=$('#stg');if(!st||$('#hloc'))return;const d=document.createElement('button');d.id='hloc';d.className='hloc press';d.innerHTML='<b id="hlocT"></b><small id="hlocS"></small>';d.onclick=getLoc;st.append(d);paintHloc()}
+function paintSwi(){paintSys();paintPbar();try{paintHloc()}catch(_){}const s=$('#swi');if(!s)return;const l=relatedModels(),i=Math.max(0,l.findIndex(m=>m.id===curModel.id));
  s.innerHTML=`<b>${esc(curModel.name)}</b><span class="sdots">${l.slice(0,10).map((m,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><small>${i+1}/${l.length} · ${esc(catName(curModel.cat))}</small>`}
 async function swipeTo(dir,fromDx){
  if(swBusy)return;const w=$('.wrap');if(!w)return;const l=relatedModels();
@@ -1645,10 +1686,12 @@ function initFabGest(st){
 function initModelGest(){const st=$('#stg');if(!st)return;
  const P=new Map();let mode='',lp=0,o={sx0:0,sy0:0};
  const apply=()=>{const w=$('.wrap');if(w){w.style.scale=MV.s;w.style.translate=MV.x+'px '+MV.y+'px'}};window.mvApply=apply;apply();
- const ok=e=>!trayOpen()&&!e.target.closest('button,.hb,.plus3,.catfab,.tray,.moreb,.mm');
- st.addEventListener('pointerdown',e=>{if(!ok(e))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(P.size===2){clearTimeout(lp);mode='pinch';fabG.mode='mv';swAbort();const[a,b]=[...P.values()];o={d:Math.max(8,Math.hypot(a.x-b.x,a.y-b.y)),s:MV.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,x:MV.x,y:MV.y}}
-  else if(P.size===1){mode='';clearTimeout(lp);o={sx0:e.clientX,sy0:e.clientY};lp=setTimeout(()=>{if(P.size===1&&!fabG.mode){mode='move';fabG.mode='mv';swAbort();o={sx0:o.sx0,sy0:o.sy0,sx:o.sx0,sy:o.sy0,x:MV.x,y:MV.y};try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}st.classList.add('mvg')}},420)}});
+ const ok=e=>!e.target.closest('button,.hb,.plus3,.catfab,.tray,.moreb,.mm,.rmchip')&&!(trayOpen()&&fabHit(e));
+ const partAt=(x,y)=>{try{if(!cv||!mk)return -1;const r=cv.getBoundingClientRect(),px=Math.floor((x-r.left)/r.width*W),py=Math.floor((y-r.top)/r.height*H);if(px<0||py<0||px>=W||py>=H)return -1;const k=(py*W+px)*4;let b=-1,v=40;for(let i=0;i<3;i++)if(mk[k+i]>v){v=mk[k+i];b=i}return b}catch(_){return -1}};
+ const chip=(x,y)=>{const old=$('#rmchip');old&&old.remove();const r=st.getBoundingClientRect(),c=document.createElement('button');c.id='rmchip';c.className='rmchip press';c.innerHTML='🗑 दुपट्टा हटाएँ';c.style.left=Math.max(8,Math.min(r.width-150,x-r.left-70))+'px';c.style.top=Math.max(8,y-r.top-64)+'px';c.onclick=()=>{hid[2]=true;render();mark();c.remove();toast('दुपट्टा हट गया — ⋯ मेनू से वापस लगा सकते हैं')};st.append(c);setTimeout(()=>c.remove(),4500)};
+ st.addEventListener('pointerdown',e=>{const rc=$('#rmchip');if(rc&&!e.target.closest('#rmchip'))rc.remove();if(!ok(e))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(P.size===2){clearTimeout(lp);if(trayOpen()&&fab[sel])return;mode='pinch';fabG.mode='mv';swAbort();const[a,b]=[...P.values()];o={d:Math.max(8,Math.hypot(a.x-b.x,a.y-b.y)),s:MV.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,x:MV.x,y:MV.y}}
+  else if(P.size===1){mode='';clearTimeout(lp);o={sx0:e.clientX,sy0:e.clientY};const cx0=e.clientX,cy0=e.clientY;lp=setTimeout(()=>{if(P.size===1&&!fabG.mode){if(partAt(cx0,cy0)===2&&!hid[2]){chip(cx0,cy0);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}return}mode='move';fabG.mode='mv';swAbort();o={sx0:o.sx0,sy0:o.sy0,sx:o.sx0,sy:o.sy0,x:MV.x,y:MV.y};try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}st.classList.add('mvg')}},420)}});
  st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(mode==='pinch'&&P.size>=2){const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);MV.s=clampN(o.s*d/o.d,.5,2.6);MV.x=o.x+((a.x+b.x)/2-o.mx);MV.y=o.y+((a.y+b.y)/2-o.my);apply();swBlock=Date.now()+400}
   else if(mode==='move'){MV.x=o.x+e.clientX-o.sx;MV.y=o.y+e.clientY-o.sy;apply();swBlock=Date.now()+400}
@@ -1678,10 +1721,10 @@ function openHomeCat(){const sc=$('#hscr');if(sc)sc.scrollTo({top:Math.max(0,($(
 function initHomeUp(){const sc=$('#hscr'),nav=$('.home .nav'),hc=$('#hcat');if(!sc||!nav)return;let last=0;
  sc.addEventListener('scroll',()=>{const t=sc.scrollTop,d=t-last;if(t<24){nav.classList.remove('nhide');last=t;return}if(Math.abs(d)<5)return;nav.classList.toggle('nhide',d>0);last=t},{passive:true});
  if(hc)openCatalog(homeCatCb(),null,{multi:true,onDone:goForm,host:hc});
- const h=$('#hint2');if(h)h.textContent='ऊपर स्क्रॉल करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
+ const h=$('#hint2');if(h)h.textContent='ऊपर स्क्रॉल करें — सारे प्रोडक्ट · कपड़े का हिस्सा दबाइए'}
 function renderHome(){
  ph.innerHTML=`<div class="page home">
- <div class="hscr" id="hscr"><div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button><button data-m="mvreset"><b>🔍</b>मॉडल का साइज़ / जगह रीसेट</button><button data-m="sys"><b>◧</b>सिस्टम बदलें</button><button data-m="cart"><b>🛍</b>बास्केट <span id="mmc"></span></button><button data-m="gear"><b>⚙️</b>वेंडर पैनल / फ़िल्टर</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
+ <div class="hscr" id="hscr"><div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button><button data-m="theme"><b>🌗</b>डार्क / लाइट मोड</button><button data-m="mvreset"><b>🔍</b>मॉडल का साइज़ / जगह रीसेट</button><button data-m="sys"><b>◧</b>सिस्टम बदलें</button><button data-m="cart"><b>🛍</b>बास्केट <span id="mmc"></span></button><button data-m="gear"><b>⚙️</b>वेंडर पैनल / फ़िल्टर</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
   <button class="swa l press" id="swl" aria-label="पिछला प्रोडक्ट">‹</button><button class="swa r press" id="swr" aria-label="अगला प्रोडक्ट">›</button><div class="swi" id="swi"></div>
   <button class="catfab qdb press" id="catfab" aria-label="मॉडल और कैटेगरी"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
   <div class="hint2" id="hint2">कपड़े का हिस्सा दबाइए · बैकग्राउंड दबाकर बदलिए</div></div>
@@ -1692,7 +1735,7 @@ function renderHome(){
  <div class="zm mvr"><span>✥ खिसकाएँ</span><div class="dp" id="dp"><button class="zb" data-m="l" aria-label="बाएँ">←</button><button class="zb" data-m="u" aria-label="ऊपर">↑</button><button class="zb" data-m="d" aria-label="नीचे">↓</button><button class="zb" data-m="r" aria-label="दाएँ">→</button></div><small>या मॉडल पर खींचें · दो उँगली से ज़ूम / घुमाएँ</small></div>
  <div class="fabs" id="fabs"><button class="sw up press" id="galb" title="कैमरा / गैलरी से कपड़ा">＋</button></div></div>
  <div class="tray" id="bgp"><div class="th"><span id="bgt">🖼 बैकग्राउंड बदलें</span><button class="tx" id="bgx" aria-label="बंद करें">⌄</button></div><div class="fabs" id="bgs"></div><p class="bgn">रंग, ग्रेडिएंट या अपनी फोटो चुनिए · कपड़े और मॉडल जैसे हैं वैसे रहेंगे</p></div></div>`;
- initSwipe();try{$('#stg').append($('#tray'),$('#bgp'))}catch(_){}initModelGest();initHomeUp();$('.bkb').onclick=showCart;$('#gear').onclick=()=>openVendor('ord');$('#plus3').onclick=addLook;$('#tx').onclick=closeTray;$('#stg').onclick=e=>{if(e.target.id==='stg'||e.target.classList.contains('wrap'))closeTray()};
+ initSwipe();try{$('#stg').append($('#tray'),$('#bgp'))}catch(_){}initModelGest();initHloc();initHomeUp();$('.bkb').onclick=showCart;$('#gear').onclick=()=>openVendor('ord');$('#plus3').onclick=addLook;$('#tx').onclick=closeTray;$('#stg').onclick=e=>{if(e.target.id==='stg'||e.target.classList.contains('wrap'))closeTray()};
  $('#catfab').onclick=openHomeCat;qdInit();$('#moreb').onclick=toggleMore;$('#mm').onclick=moreMenu;initPlusDrag();$('#sysb').onclick=()=>openSystems();
  document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)({order:()=>showOrders(),nap:goForm,menu:openMenu})[b.dataset.n]()};
  ready=ready||boot(curModel.photo,curModel.mask);
@@ -4007,7 +4050,7 @@ function toggleMore(){const m=$('#mm');if(!m)return;{const c=$('#mmc');if(c)c.te
 function moreMenu(e){const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;$('#mm').classList.remove('open');
  if(k==='save')return saveImg();if(k==='share')return shareImg();
  if(k==='bg')return openBg();
- if(k==='mvreset'){MV={s:1,x:0,y:0};window.mvApply&&window.mvApply();return toast('मॉडल अपनी जगह पर आ गया')}if(k==='sys')return openSystems();if(k==='cart')return showCart();if(k==='gear')return openVendor('ord');
+ if(k==='theme'){theme=theme==='dark'?'light':'dark';LS('db_theme',theme);applyTheme();return toast(theme==='dark'?'डार्क मोड':'लाइट मोड')}if(k==='mvreset'){MV={s:1,x:0,y:0};window.mvApply&&window.mvApply();return toast('मॉडल अपनी जगह पर आ गया')}if(k==='sys')return openSystems();if(k==='cart')return showCart();if(k==='gear')return openVendor('ord');
  if(k==='clean'){const on=!(hid[2]&&hidS);hid[2]=on;hidS=on;render();mark();toast(on?'दुपट्टा और स्टैंड हट गए':'वापस लग गए')}}
 function initPlusDrag(){const b=$('#plus3'),s=$('#stg');if(!b||!s)return;
  try{const p=LS('db_plus3');if(p){b.style.right='auto';b.style.left=Math.min(p.x,s.clientWidth-60)+'px';b.style.top=Math.min(p.y,s.clientHeight-60)+'px'}}catch(e){}
@@ -4430,14 +4473,14 @@ function applyLang(){
   _tobs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','title']})}
  _tbusy=true;trNode(document.body);_tbusy=false;
 }
-function applyTheme(){document.documentElement.dataset.theme=theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#17101a':'#5A1157'}
+function applyTheme(){document.documentElement.dataset.theme=theme;const c=theme==='dark'?'#17101a':'#FFFDF7';let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=c;try{const SB=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.StatusBar;if(SB){SB.setBackgroundColor({color:c});SB.setStyle({style:theme==='dark'?'DARK':'LIGHT'})}}catch(_){}}
 const L=(hi,en)=>lang==='en'?en:hi;
 applyTheme();
 
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.16';
+const APP_VER='2026-12-05.17';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
