@@ -1553,6 +1553,15 @@ function initSwipe(){
   else{const w=$('.wrap');if(w){w.style.transition='transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s';w.style.transform='';w.style.opacity='1'}}};
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);st.addEventListener('pointerleave',end);
 }
+/* होम स्क्रीन: ऊपर की ओर स्वाइप/स्क्रॉल → नीचे से पूरा कैटलॉग */
+function openHomeCat(){if($('.kfull')||document.querySelector('.ov .kcf'))return;openCatalog(async m=>{if(m.__tpl){saveCur();const l=newLookObj();l.tpl=m.__tpl.id;l.em=m.__tpl.em;l.name=m.__tpl.name;l.f.steps=stepsFromTpl(m.__tpl);looks.push(l);curLook=looks.length-1;loadLook(l);goForm();return}
+ if(m.lazy)await m.lazy();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);goForm();toast(m.name+' जुड़ गया — नाप भरिए')})}
+function initHomeUp(){const st=$('#stg');if(!st)return;let x0=0,y0=0,t0=0,on=false;
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('button,.hb,.plus3,.catfab,input'))return;if($('#tray.open')||$('#bgp.open')||$('#qd.open'))return;on=true;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
+ const up=e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;if(dy<-70&&Math.abs(dx)<Math.abs(dy)*.6&&Date.now()-t0<900)openHomeCat()};
+ st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',()=>{on=false},true);
+ st.addEventListener('wheel',e=>{if(e.deltaY>25)openHomeCat()},{passive:true});
+ const h=$('#hint2');if(h)h.textContent='ऊपर स्वाइप करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
 function renderHome(){
  ph.innerHTML=`<div class="page home">
  <div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
@@ -1565,7 +1574,7 @@ function renderHome(){
  <div class="zm mvr"><span>✥ खिसकाएँ</span><div class="dp" id="dp"><button class="zb" data-m="l" aria-label="बाएँ">←</button><button class="zb" data-m="u" aria-label="ऊपर">↑</button><button class="zb" data-m="d" aria-label="नीचे">↓</button><button class="zb" data-m="r" aria-label="दाएँ">→</button></div><small>या मॉडल पर खींचें · दो उँगली से ज़ूम / घुमाएँ</small></div>
  <div class="fabs" id="fabs"><button class="sw up press" id="galb" title="कैमरा / गैलरी से कपड़ा">＋</button></div></div>
  <div class="tray" id="bgp"><div class="th"><span id="bgt">🖼 बैकग्राउंड बदलें</span><button class="tx" id="bgx" aria-label="बंद करें">⌄</button></div><div class="fabs" id="bgs"></div><p class="bgn">रंग, ग्रेडिएंट या अपनी फोटो चुनिए · कपड़े और मॉडल जैसे हैं वैसे रहेंगे</p></div></div>`;
- initSwipe();$('.bkb').onclick=showCart;$('#gear').onclick=()=>openVendor('ord');$('#plus3').onclick=addLook;$('#tx').onclick=closeTray;$('#stg').onclick=e=>{if(e.target.id==='stg'||e.target.classList.contains('wrap'))closeTray()};
+ initSwipe();initHomeUp();$('.bkb').onclick=showCart;$('#gear').onclick=()=>openVendor('ord');$('#plus3').onclick=addLook;$('#tx').onclick=closeTray;$('#stg').onclick=e=>{if(e.target.id==='stg'||e.target.classList.contains('wrap'))closeTray()};
  $('#catfab').onclick=toggleQd;qdInit();$('#moreb').onclick=toggleMore;$('#mm').onclick=moreMenu;initPlusDrag();$('#sysb').onclick=()=>openSystems();
  document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)({order:()=>showOrders(),nap:goForm,menu:openMenu})[b.dataset.n]()};
  ready=ready||boot(curModel.photo,curModel.mask);
@@ -4240,7 +4249,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.9';
+const APP_VER='2026-12-05.10';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
