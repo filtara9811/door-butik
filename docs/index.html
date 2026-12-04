@@ -1183,6 +1183,14 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 #seli .bsw{display:none!important}#seli .bbar:not(.bmin) .bin{flex:0 1 auto;max-width:34%}#seli .bbar:not(.bmin) .bth{width:34px}#seli .bbar:not(.bmin) .bth img{width:30px;height:36px;margin-left:-12px}#seli .bbar .bin small{display:none}
 .kbs{flex:1;display:flex;gap:5px;justify-content:flex-end;min-width:0}.kbs button{height:30px;padding:0 9px;border-radius:15px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font:700 11px 'Noto Sans Devanagari',sans-serif;white-space:nowrap}.kbs button.gold{background:#FFB800;color:#4a1448;border-color:#FFB800}
 .bbar.bmin .kbs{display:none}
+
+/* v5: smart customer sheet */
+.kfr{display:flex;align-items:center;gap:8px}.kfr input{flex:1;min-width:0}.kmic{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #e3d7e5;background:#fff;display:grid;place-items:center}.kmic.rec{background:#fde8e8;border-color:#e57373;animation:kp 1s infinite}@keyframes kp{50%{transform:scale(1.12)}}
+.ksug{display:flex;flex-direction:column;gap:6px;margin:-4px 0 8px}.ksug>small{font:600 11px 'Noto Sans Devanagari',sans-serif;color:#9a8a9d}.ksnew{color:#9a6b00!important}
+.ksg{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #eadfec;border-radius:14px;background:#faf7fb;text-align:left;font-family:'Noto Sans Devanagari',sans-serif}.ksa{flex:none;width:34px;height:34px;border-radius:50%;background:#5A1157 center/cover;color:#fff;display:grid;place-items:center;font-weight:800}.ksn{display:flex;flex-direction:column;min-width:0}.ksn b{font-size:14px;color:#2a1a2c}.ksn small{font-size:11px;color:#7a6a7d}
+.kfold{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;margin:2px 0;border:0;border-top:1px solid #f0e8f1;background:transparent;font:600 13px 'Noto Sans Devanagari',sans-serif;color:#7a6a7d}.kfold b{color:#5A1157}.kfold i{font-style:normal;transition:.2s;color:#b9a2bd}.kfold.open i{transform:rotate(180deg)}
+.kkinds{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.kkinds button{padding:7px 14px;border-radius:16px;border:1px solid #e3d7e5;background:#fff;color:#5A1157;font:600 12px 'Noto Sans Devanagari',sans-serif}.kkinds button.on{background:#5A1157;color:#fff;border-color:#5A1157}
+.kmore[hidden],.kkinds[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2420,15 +2428,19 @@ function addToCart(go){
 const REL=['स्वयं','पत्नी','पति','बेटी','बेटा','माँ','पिता','बहन','अन्य'];
 let custs=LS('db_custs')||[],custCb=null;
 function openCust(){
- const today=new Date().toISOString().slice(0,10);let sel=cust.id||null,photo=cust.photo||'',rel=cust.rel||'';
- const o=sheet(`<h3>ग्राहक की जानकारी</h3><p class="sub">पहले से सेव ग्राहक चुनें या नया जोड़ें</p><div class="sc">
+ const today=new Date().toISOString().slice(0,10);let sel=cust.id||null,photo=cust.photo||'',rel=cust.rel||'',kind=cust.kind||'ग्राहक';
+ const o=sheet(`<h3>ग्राहक की जानकारी</h3><p class="sub">नाम या मोबाइल लिखिए — सुझाव अपने-आप नीचे आएँगे</p><div class="sc">
  <div class="pcs" id="pcs"></div><div class="note3" id="h3"></div>
- <label class="pfp"><span id="pp">📷</span><small>ग्राहक की फोटो (वैकल्पिक)</small><input type="file" accept="image/*" hidden id="pf0"></label>
- <div class="field"><p>नाम</p><input id="cn" placeholder="ग्राहक का नाम"></div>
- <div class="field"><p>मोबाइल नंबर</p><input id="cm" inputmode="numeric" maxlength="10" placeholder="10 अंक"></div>
+ <div class="field kf"><p>नाम</p><div class="kfr"><input id="cn" placeholder="नाम लिखें या बोलें" autocomplete="off"><button class="kmic press" data-mic="cn" aria-label="बोलकर लिखें">${MIC(22)}</button></div></div>
+ <div class="field kf"><p>मोबाइल नंबर</p><div class="kfr"><input id="cm" inputmode="numeric" maxlength="10" placeholder="10 अंक" autocomplete="off"><button class="kmic press" data-mic="cm" aria-label="बोलकर लिखें">${MIC(22)}</button></div></div>
+ <div class="ksug" id="ksug"></div>
+ <button class="kfold press" id="kkb"><span>श्रेणी: <b id="kkv">ग्राहक</b></span><i>⌄</i></button><div class="kkinds" id="kkinds" hidden></div>
+ <button class="kfold press" id="kmb"><span>फोटो · पता · संबंध · डिलीवरी</span><i>⌄</i></button>
+ <div class="kmore" id="kmore" hidden>
+ <label class="pfp"><span id="pp">📷</span><small>फोटो (वैकल्पिक)</small><input type="file" accept="image/*" hidden id="pf0"></label>
  <div class="field"><p>पता (पिकअप / डिलीवरी के लिए)</p><input id="ca" placeholder="घर / दुकान का पता"></div>
- <div class="lbl">कैटेगरी / संबंध</div><div class="rels" id="rels"></div>
- <div class="field" id="cdw" style="cursor:pointer"><p>डिलीवरी की तारीख (वैकल्पिक)</p><div class="cdv ph" id="cdv">तारीख चुनें…</div><input id="cd" type="hidden"></div></div>
+ <div class="lbl">संबंध</div><div class="rels" id="rels"></div>
+ <div class="field" id="cdw" style="cursor:pointer"><p>डिलीवरी की तारीख (वैकल्पिक)</p><div class="cdv ph" id="cdv">तारीख चुनें…</div><input id="cd" type="hidden"></div></div></div>
  <div class="two"><button class="btn ghost press" id="fm" style="display:none">＋ नया फैमिली मेंबर</button><button class="btn press" id="ok">SAVE</button></div>`,{h:'90%'});
  const F=(id)=>$('#'+id,o);
  let remv=cust.rem==null?1:cust.rem;
@@ -2441,7 +2453,7 @@ function openCust(){
  let cust0={name:cust.name||'',mobile:cust.mobile||'',due:cust.due||'',addr:cust.addr||''};fill();
  if(sel)F('h3').textContent='✓ सेव जानकारी — बदलकर SAVE करेंगे तो यही अपडेट होगी';
  F('pcs').onclick=e=>{const b=e.target.closest('.pcd');if(!b)return;const c=custs.find(x=>x.id===b.dataset.id);
-  if(c){sel=c.id;photo=c.photo||'';rel=c.rel||'';cust0={name:c.name,mobile:c.mobile,due:F('cd').value,addr:c.addr||''};F('h3').textContent='✓ सेव जानकारी भरी गई — बदलकर SAVE = अपडेट · या नीचे "नया फैमिली मेंबर" दबाइए'}
+  if(c){sel=c.id;photo=c.photo||'';rel=c.rel||'';kind=c.kind||'ग्राहक';try{drawKinds()}catch(_){}cust0={name:c.name,mobile:c.mobile,due:F('cd').value,addr:c.addr||''};F('h3').textContent='✓ सेव जानकारी भरी गई — बदलकर SAVE = अपडेट · या नीचे "नया फैमिली मेंबर" दबाइए'}
   else{sel=null;photo='';rel='';cust0={name:'',mobile:'',due:F('cd').value};F('h3').textContent=''}fill()};
  F('fm').onclick=()=>{cust0={name:'',mobile:F('cm').value,due:F('cd').value,addr:F('ca').value};sel=null;photo='';rel='';F('h3').textContent='इसी मोबाइल पर नया सदस्य — नाम और संबंध भरिए';fill();F('cn').focus()};
  F('rels').onclick=e=>{
@@ -2453,9 +2465,33 @@ function openCust(){
  F('cm').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
  o.querySelector('.sh .sc').addEventListener('click',e=>{if(e.target.closest('.pcd'))return});
  F('pf0').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{const im=await imgLoad(r.result),c=document.createElement('canvas');c.width=c.height=96;const sc=Math.max(96/im.width,96/im.height);c.getContext('2d').drawImage(im,(96-im.width*sc)/2,(96-im.height*sc)/2,im.width*sc,im.height*sc);photo=c.toDataURL('image/jpeg',.8);F('pp').style.backgroundImage=`url(${photo})`;F('pp').textContent=''};r.readAsDataURL(f)};
+ const KINDS=['ग्राहक','सप्लायर','दुकानदार','कारीगर','स्टाफ'];
+ const allKinds=()=>KINDS.concat(LS('db_kinds')||[]);
+ const drawKinds=()=>{F('kkv').textContent=kind;F('kkinds').innerHTML=allKinds().map(k=>`<button data-k="${esc(k)}" class="${k===kind?'on':''}">${esc(k)}</button>`).join('')+'<button data-kn="1" class="rnew">＋ नई</button>'};drawKinds();
+ F('kkb').onclick=()=>{F('kkinds').hidden=!F('kkinds').hidden;F('kkb').classList.toggle('open',!F('kkinds').hidden)};
+ F('kmb').onclick=()=>{F('kmore').hidden=!F('kmore').hidden;F('kmb').classList.toggle('open',!F('kmore').hidden)};
+ if(cust.addr||cust.photo||cust.due){F('kmore').hidden=false;F('kmb').classList.add('open')}
+ F('kkinds').onclick=e=>{if(e.target.closest('[data-kn]')){F('kkinds').innerHTML='<input id="knc" class="rnc" placeholder="जैसे: दर्जी, रिश्तेदार" autocomplete="off"><button data-ka="1" class="rok">जोड़ें</button>';F('knc').focus();return}
+  if(e.target.closest('[data-ka]')){const n=F('knc').value.trim();if(n){const L=LS('db_kinds')||[];if(!allKinds().includes(n)){L.push(n);LS('db_kinds',L)}kind=n}drawKinds();return}
+  const b=e.target.closest('[data-k]');if(b){kind=b.dataset.k;drawKinds();F('kkinds').hidden=true;F('kkb').classList.remove('open')}};
+ const pool=()=>{const m=new Map();custs.forEach(c=>m.set(c.id,c));try{orders.forEach(od=>{const c=od.cust;if(c&&c.mobile&&!custs.some(x=>x.mobile===c.mobile&&x.name===c.name))m.set('o'+c.mobile+c.name,{id:null,name:c.name||'',mobile:c.mobile,kind:'ग्राहक'})})}catch(_){}return[...m.values()]};
+ const sugDraw=()=>{const q=F('cn').value.trim(),d=F('cm').value;const box=F('ksug');if(!q&&d.length<2){box.innerHTML='';return}
+  const nq=_nz(q);const L=pool().filter(c=>(!sel||c.id!==sel)&&((q&&_nz(c.name).includes(nq))||(d.length>=2&&String(c.mobile).includes(d)))).slice(0,5);
+  box.innerHTML=L.length?`<small>सुझाव</small>`+L.map((c,i)=>`<button class="ksg press" data-si="${i}"><span class="ksa" style="${c.photo?`background-image:url(${c.photo})`:''}">${c.photo?'':esc((c.name||'?')[0].toUpperCase())}</span><span class="ksn"><b>${esc(c.name)}</b><small>📱 ${esc(c.mobile)}${c.kind?' · '+esc(c.kind):''}${c.rel&&c.rel!=='स्वयं'?' · '+esc(c.rel):''}</small></span></button>`).join(''):(q&&d.length<10?'<small class="ksnew">✨ नया नाम — मोबाइल भरकर SAVE कीजिए</small>':'');
+  box._L=L};
+ F('ksug').onclick=e=>{const b=e.target.closest('[data-si]');if(!b)return;const c=F('ksug')._L[+b.dataset.si];if(!c)return;sel=c.id;photo=c.photo||'';rel=c.rel||'';kind=c.kind||'ग्राहक';cust0={name:c.name,mobile:c.mobile,due:F('cd').value,addr:c.addr||''};F('h3').textContent=sel?'✓ सेव जानकारी भरी गई':'';fill();drawKinds();F('ksug').innerHTML=''};
+ F('cn').addEventListener('input',sugDraw);F('cm').addEventListener('input',sugDraw);
+ const wd=t=>{let out='';String(t).split(/[\s,-]+/).forEach(w=>{const a=toAsc(w);if(/^\d+$/.test(a))out+=a;else{const v=NUMW[_nz(w)]??NUMW[w.toLowerCase()];if(v!=null&&v<10)out+=v}});return out};
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(!b)return;const id=b.dataset.mic,R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R)return toast('कीबोर्ड का 🎤 माइक दबाकर बोलिए');
+  if(b._r){try{b._r.stop()}catch(_){}return}
+  const r=new R();r.lang='hi-IN';r.interimResults=false;b._r=r;b.classList.add('rec');
+  r.onresult=ev=>{const t=ev.results[0][0].transcript.trim();if(id==='cm'){F('cm').value=(wd(t)||toAsc(t).replace(/\D/g,'')).slice(0,10)}else F('cn').value=t;sugDraw()};
+  r.onerror=()=>toast('सुन नहीं पाया — दोबारा बोलिए');r.onend=()=>{b._r=null;b.classList.remove('rec')};
+  try{r.start()}catch(_){b._r=null;b.classList.remove('rec')}});
  F('ok').onclick=()=>{const n=F('cn').value.trim(),m=F('cm').value;
   if(!n)return toast('ग्राहक का नाम लिखें');if(!/^\d{10}$/.test(m))return toast('10 अंक का मोबाइल नंबर लिखें');
-  const rec={id:sel||'u'+Date.now(),name:n,mobile:m,photo,rel:rel||'स्वयं',addr:F('ca').value.trim()},i=custs.findIndex(x=>x.id===rec.id);i>=0?custs[i]=rec:custs.push(rec);LS('db_custs',custs);
+  const rec={id:sel||'u'+Date.now(),name:n,mobile:m,photo,rel:rel||'स्वयं',kind,addr:F('ca').value.trim()},i=custs.findIndex(x=>x.id===rec.id);i>=0?custs[i]=rec:custs.push(rec);LS('db_custs',custs);
   cust={...rec,due:F('cd').value,rem:remv};paintProfile();o.close();toast(i>=0?'ग्राहक की जानकारी अपडेट ✓':'नया ग्राहक सेव ✓');if(custCb){const f=custCb;custCb=null;f()}else setTimeout(()=>openAcct(rec.mobile,rec.name),350)}}
 
 
@@ -4115,7 +4151,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.4';
+const APP_VER='2026-12-05.5';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
