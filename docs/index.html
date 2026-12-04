@@ -4184,9 +4184,9 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.6';
+const APP_VER='2026-12-05.7';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
- o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
+ o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VER||window._updShown===j.v)return;window._updShown=j.v;showUpd(j)}).catch(()=>{})}
 setTimeout(()=>{const b=document.getElementById('boot');if(b){b.style.transition='opacity .3s';b.style.opacity=0;setTimeout(()=>b.remove(),320)}},300);
