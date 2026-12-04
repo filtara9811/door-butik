@@ -1296,6 +1296,27 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 #tray .zm>span{display:none}#tray .zm:has(#zo)::before{content:"🔍"}#tray .zm:has(#ro)::before{content:"🔄"}
 #tray .zm:has(#zo){bottom:calc(100% + 58px)}#tray .zm:has(#ro){bottom:calc(100% + 108px)}#tray .zm.mvr{display:none}
 #tray .zm input[type=range]{width:96px}#tray .zm b{min-width:38px;font-size:11px;color:#3a1738}
+
+/* v15 — ⋯ menu corner, transparent fabric tray, glass zoom line, floating mic */
+.home .hb,.home .sysb{display:none!important}
+.home .moreb{top:16px;bottom:auto;right:14px;width:32px;height:32px;background:rgba(255,255,255,.7)}
+.home .mm{top:54px;bottom:auto;right:12px;transform-origin:top right}
+#airaFab.drg button{transform:scale(1.12);box-shadow:0 10px 26px rgba(90,17,87,.5)}
+#tray#tray{background:transparent!important;box-shadow:none!important;border-radius:0;padding:0}
+#tray .chips2,#tray #hintTxt,#tray .zm:has(#ro),#tray .zm.mvr{display:none!important}
+#tray .th{position:static;padding:0;height:0}
+#tray #tx{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:50px;height:22px;border-radius:14px 14px 0 0;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#5A1157;font-size:15px;line-height:20px;box-shadow:0 -2px 8px rgba(0,0,0,.1)}
+#tray .zm:has(#zo){position:absolute;left:26px;right:26px;bottom:calc(100% + 28px);height:30px;padding:0 10px;border-radius:16px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#tray .zm:has(#zo)::before,#tray .zm:has(#zo)>span,#tray .zm:has(#zo) .zb,#tray .zm:has(#zo) b{display:none!important}
+#tray #zr{width:100%;height:26px;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+#tray #zr::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:rgba(255,255,255,.85);box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+#tray #zr::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
+#tray #zr::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:#fff;border:5px solid #5A1157;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#tray #zr::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid #5A1157;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#tray .fabs{padding:12px 16px 8px;gap:14px}
+#tray .fabs .sw{width:62px;height:62px;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.32),0 0 0 1px rgba(90,17,87,.12)}
+#tray .fabs .sw.up{background:rgba(255,255,255,.85);border:2px dashed #5A1157}
+#tray .fabs .sw.on{border-color:#FFB800;transform:scale(1.12);box-shadow:0 8px 20px rgba(0,0,0,.36),0 0 0 4px rgba(255,184,0,.45)}
 </style>
 </head>
 <body>
@@ -1625,7 +1646,7 @@ function initHomeUp(){const sc=$('#hscr'),nav=$('.home .nav'),hc=$('#hcat');if(!
  const h=$('#hint2');if(h)h.textContent='ऊपर स्क्रॉल करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
 function renderHome(){
  ph.innerHTML=`<div class="page home">
- <div class="hscr" id="hscr"><div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
+ <div class="hscr" id="hscr"><div class="stage" id="stg"><div class="wrap"><canvas id="c"></canvas><canvas id="f"></canvas></div><div class="hb"><span class="hlogo"></span><span class="hbr"><button class="gear press" id="gear" aria-label="वेंडर पैनल"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>${basketBtn()}</span></div><button class="sysb press" id="sysb" aria-label="सिस्टम चुनें"><i>◧</i><span id="sysn">सिस्टम 1</span></button><button class="moreb press" id="moreb" aria-label="और विकल्प"><i></i><i></i><i></i></button><div class="mm" id="mm"><button data-m="save"><b>⬇</b>गैलरी में सेव करें</button><button data-m="share"><b>📤</b>शेयर करें (WhatsApp आदि)</button><button data-m="clean"><b>🧹</b>दुपट्टा + स्टैंड हटाएँ / लगाएँ</button><button data-m="bg"><b>🖼</b>बैकग्राउंड बदलें</button><button data-m="sys"><b>◧</b>सिस्टम बदलें</button><button data-m="cart"><b>🛍</b>बास्केट <span id="mmc"></span></button><button data-m="gear"><b>⚙️</b>वेंडर पैनल / फ़िल्टर</button></div><button class="plus3 press" id="plus3" aria-label="इस लुक को जोड़ें"><b>＋</b><small>जोड़ें</small></button>
   <button class="swa l press" id="swl" aria-label="पिछला प्रोडक्ट">‹</button><button class="swa r press" id="swr" aria-label="अगला प्रोडक्ट">›</button><div class="swi" id="swi"></div>
   <button class="catfab qdb press" id="catfab" aria-label="मॉडल और कैटेगरी"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
   <div class="hint2" id="hint2">कपड़े का हिस्सा दबाइए · बैकग्राउंड दबाकर बदलिए</div></div>
@@ -2200,7 +2221,15 @@ function airaFabSync(){
  let f=$('#airaFab');
  const show=!!$('.home')&&!$('#seli');
  if(!f){f=document.createElement('div');f.id='airaFab';f.innerHTML='<span id="airaTip"></span><button class="press" id="airaFb" aria-label="बोलकर काम करें">'+MIC(26)+'</button>';ph.append(f);
-  $('#airaFb').onclick=()=>A.on?airaStop():airaStart();
+  $('#airaFb').onclick=()=>{if(f._mv){f._mv=0;return}A.on?airaStop():airaStart()};
+  try{const p=LS('db_micpos');if(p){f.style.right='auto';f.style.bottom='auto';f.style.left=p.x+'px';f.style.top=p.y+'px'}}catch(_){}
+  {const b=$('#airaFb');let d=null;b.style.touchAction='none';
+   b.addEventListener('pointerdown',e=>{const r=f.getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left,t:r.top,mv:false};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+   b.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.mv&&Math.hypot(dx,dy)<9)return;d.mv=true;f._mv=1;const pr=ph.getBoundingClientRect();
+    let x=d.l+dx-pr.left,y=d.t+dy-pr.top;x=Math.max(4,Math.min(pr.width-f.offsetWidth-4,x));y=Math.max(4,Math.min(pr.height-f.offsetHeight-4,y));
+    f.style.right='auto';f.style.bottom='auto';f.style.left=x+'px';f.style.top=y+'px';f.classList.add('drg')});
+   const up=()=>{if(!d)return;if(d.mv){try{LS('db_micpos',{x:parseFloat(f.style.left),y:parseFloat(f.style.top)})}catch(_){}setTimeout(()=>{f._mv=0},60)}f.classList.remove('drg');d=null};
+   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)}
   let lp;$('#airaFb').addEventListener('touchstart',()=>{lp=setTimeout(airaSettings,650)},{passive:true});['touchend','touchmove','touchcancel'].forEach(ev=>$('#airaFb').addEventListener(ev,()=>clearTimeout(lp),{passive:true}))}
  f.style.display=show?'flex':'none';$('#airaFb').classList.toggle('on',!!A.on);
  const tip=$('#airaTip');if(tip&&!A.on)tip.textContent=''}
@@ -3926,10 +3955,11 @@ async function shareImg(){const c=composeOut(1);c.toBlob(async b=>{if(!b)return;
  if(await nativeOut(b,'door-butik-'+Date.now()+'.png'))return;
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Door Butik',text:'Door Butik — मेरा चुना हुआ लुक'});return}}catch(e){if(e&&e.name==='AbortError')return}
  toast('शेयर के लिए इमेज खुल रही है — सेव करके WhatsApp में भेजिए');saveImg()},'image/png')}
-function toggleMore(){const m=$('#mm');if(!m)return;m.classList.toggle('open')}
+function toggleMore(){const m=$('#mm');if(!m)return;{const c=$('#mmc');if(c)c.textContent=cart.length?'('+cart.length+')':''}m.classList.toggle('open')}
 function moreMenu(e){const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;$('#mm').classList.remove('open');
  if(k==='save')return saveImg();if(k==='share')return shareImg();
  if(k==='bg')return openBg();
+ if(k==='sys')return openSystems();if(k==='cart')return showCart();if(k==='gear')return openVendor('ord');
  if(k==='clean'){const on=!(hid[2]&&hidS);hid[2]=on;hidS=on;render();mark();toast(on?'दुपट्टा और स्टैंड हट गए':'वापस लग गए')}}
 function initPlusDrag(){const b=$('#plus3'),s=$('#stg');if(!b||!s)return;
  try{const p=LS('db_plus3');if(p){b.style.right='auto';b.style.left=Math.min(p.x,s.clientWidth-60)+'px';b.style.top=Math.min(p.y,s.clientHeight-60)+'px'}}catch(e){}
@@ -4359,7 +4389,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.14';
+const APP_VER='2026-12-05.15';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
