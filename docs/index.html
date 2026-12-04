@@ -1129,6 +1129,8 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .gq .gimg{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px dashed #cdbad0;background:#faf6fb;font-size:15px;overflow:hidden;padding:0;display:grid;place-items:center}.gq .gimg img{width:100%;height:100%;object-fit:cover}
 .gq .gplus{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#f1ecf2;color:#5A1157;font:800 17px/1 sans-serif;padding:0}
 .gq .gx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#fbeaea;color:#c0392b;font:800 13px/1 sans-serif;padding:0}
+.gq .gbx{display:flex;gap:6px;flex:none}.gq .gbx input{width:62px}.gq .gbx input:only-child{width:90px}.gq em{font-size:11px}
+.gq.gmulti{flex-wrap:wrap;row-gap:6px}.gq.gmulti .gln{flex:1 1 calc(100% - 50px)}.gq.gmulti .gbx{flex:1 1 0;min-width:0}.gq.gmulti .gbx input{flex:1 1 0;width:auto;min-width:0}.gq.gmulti em{display:none}
 </style>
 </head>
 <body>
@@ -2111,6 +2113,7 @@ function refresh(){
   const inp=$('input',r);inp.disabled=!u;if(inp.value!==v)inp.value=v;
   const d=$('.disp',r);
   if(v==='✕'){d.className='disp na';d.innerHTML='✕ <small>नहीं चाहिए</small>'}else if(!v){d.className='disp empty';d.textContent='00.0'}else{const p=v.split('.');d.className='disp';d.innerHTML=p[0]+(v.includes('.')?`<small>.${p[1]||'0'}</small>`:'')}
+  {const st0=steps[i],ex=Array.from({length:st0.xn||0},(_,k)=>vals[id+'~'+(k+1)]).filter(Boolean);const old=d.querySelector('.xs');old&&old.remove();if(ex.length&&v&&v!=='✕'){const x=document.createElement('small');x.className='xs';x.textContent=' / '+ex.join(' / ');d.append(x)}}
   $('.dot',r).innerHTML=!u?'<i>🔒</i>':!v?'<i class="clk">🕒</i>':'<span class="tick">✓</span>';
   $('.ic.l span',r).innerHTML=ico(steps[i].i);{const R=$('.ic.r',r);if(R){R.querySelector('span').innerHTML=ico(designs[id]?designs[id][2]:'🎨');R.querySelector('u').textContent=designs[id]?'✓':'＋';R.classList.toggle('has',!!designs[id])}}
  });
@@ -2343,7 +2346,7 @@ function addToCart(go){
  if(filled()<steps.length)return toast(`${steps.length-filled()} नाप बाकी हैं`);
  if(!custOK()){toast('पहले ग्राहक की जानकारी भरें');return openCust()}
  const lk=looks[curLook];
- const it={id:'P'+Date.now(),pn:lk?lk.name:'सूट '+(cart.length+1),qty:1,base:(curModel&&curModel.bprice)||BASE,cust:{...cust},meas:steps.map(s=>[s.h,num(vals[s.id])]),des:steps.filter(s=>designs[s.id]).map(s=>[s.h,designs[s.id][0],designs[s.id][1]]),add:ADD.filter(a=>addons[a[0]]).map(a=>[a[1],a[2],addons[a[0]],a[3],typeof a[5]==='string'&&a[5].length<60000?a[5]:'']),fabs:PARTS.map((p,i)=>{if(!fabNames[i])return null;let sw='';try{const t=TILES.find(t=>t.name===fabNames[i]);if(t)sw=tinyOf(t)}catch(_){}return[p,fabNames[i],sw]}).filter(Boolean),mtr:estMeters(),notes,size:curSize,refs:imgs.slice(),thumb:lk?lk.thumb:thumb()};
+ const it={id:'P'+Date.now(),pn:lk?lk.name:'सूट '+(cart.length+1),qty:1,base:(curModel&&curModel.bprice)||BASE,cust:{...cust},meas:steps.map(s=>[s.h,[num(vals[s.id])].concat(Array.from({length:s.xn||0},(_,k)=>num(vals[s.id+'~'+(k+1)]))).filter(x=>x!==''&&x!=null&&x!==0).join(' / ')||num(vals[s.id])]),des:steps.filter(s=>designs[s.id]).map(s=>[s.h,designs[s.id][0],designs[s.id][1]]),add:ADD.filter(a=>addons[a[0]]).map(a=>[a[1],a[2],addons[a[0]],a[3],typeof a[5]==='string'&&a[5].length<60000?a[5]:'']),fabs:PARTS.map((p,i)=>{if(!fabNames[i])return null;let sw='';try{const t=TILES.find(t=>t.name===fabNames[i]);if(t)sw=tinyOf(t)}catch(_){}return[p,fabNames[i],sw]}).filter(Boolean),mtr:estMeters(),notes,size:curSize,refs:imgs.slice(),thumb:lk?lk.thumb:thumb()};
  it.no=nextPno();cart.push(it);saveAll();
  fly(it.thumb,()=>{
   if(lk){looks.splice(curLook,1);curLook=Math.max(0,Math.min(curLook,looks.length-1))}
@@ -3152,13 +3155,14 @@ function openOcr(){let mode=LS('db_tpl_last')?'tp':'any';
  o._test=l=>{list=l;draw()};window._ocrSheet=o}
 function openGrid(){
  const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>⊞ सारी नाप एक साथ</h3><p class="sub2">एक्सेल की तरह — ऊपर से नीचे भरते जाइए, कीबोर्ड के "अगला" से अगली लाइन पर जाएँगे। खाली छोड़ना हो तो खाली छोड़ दें, ✕ के लिए "x" लिखें।</p><div class="gtb"><button class="btn press" id="gOcr">📷 फोटो से भरें</button></div><div class="grd" id="grd"></div><div class="gadd"><input id="gNn" placeholder="नया बॉक्स — नाम लिखें (जैसे हाफ लेंथ)" autocomplete="off"><button id="gNa">＋ बॉक्स</button></div><button class="btn gold press" id="gOk">✓ हो गया</button>`,{h:'94%',pop:false});
- const g=$('#grd',o);const gdraw=()=>{g.innerHTML=steps.map((st,i)=>{const im=metaOf(st.h).img||(st.gd&&st.gd.img)||'';return `<div class="gq"><button class="gimg" data-gi="${st.id}" aria-label="फोटो लगाएँ">${im?`<img src="${im}" alt="">`:'🖼'}</button><input class="gln" data-gl="${st.id}" value="${esc(st.h)}" enterkeyhint="next" autocomplete="off" aria-label="नाप का नाम"><input data-g="${st.id}" inputmode="decimal" enterkeyhint="${i===steps.length-1?'done':'next'}" value="${vals[st.id]==='✕'?'x':esc(vals[st.id]||'')}" placeholder="—"><em>inch</em><button class="gplus" data-gp="${st.id}" aria-label="एक और कार्ड">＋</button></div>`}).join('');
+ const g=$('#grd',o);const gdraw=()=>{g.innerHTML=steps.map((st,i)=>{const im=metaOf(st.h).img||(st.gd&&st.gd.img)||'';return `<div class="gq ${(st.xn||0)?'gmulti':''}"><button class="gimg" data-gi="${st.id}" aria-label="फोटो लगाएँ">${im?`<img src="${im}" alt="">`:'🖼'}</button><input class="gln" data-gl="${st.id}" value="${esc(st.h)}" enterkeyhint="next" autocomplete="off" aria-label="नाप का नाम"><div class="gbx">${[st.id].concat(Array.from({length:st.xn||0},(_,k)=>st.id+'~'+(k+1))).map((kid,j,A)=>`<input data-g="${kid}" inputmode="decimal" enterkeyhint="${i===steps.length-1&&j===A.length-1?'done':'next'}" value="${vals[kid]==='✕'?'x':esc(vals[kid]||'')}" placeholder="—">`).join('')}</div>${(st.xn||0)?`<button class="gx" data-gm="${st.id}" aria-label="आख़िरी बॉक्स हटाएँ">−</button>`:''}<button class="gplus" data-gp="${st.id}" aria-label="बराबर में एक और बॉक्स">＋</button></div>`}).join('');
  const ins=[...g.querySelectorAll('input')];
  ins.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ins[i+1]||el).focus();if(!ins[i+1])el.blur()}}))};gdraw();
  const gAdd=()=>{const n=$('#gNn',o).value.trim();if(!n)return toast('बॉक्स का नाम लिखें');if(steps.some(x=>x.h.toLowerCase()===n.toLowerCase()))return toast(n+' पहले से है');const m=metaOf(n);steps.push({id:'c'+Date.now()+Math.floor(Math.random()*99),h:n,i:m.ic||iconFor(n)});bankSave(n);$('#gNn',o).value='';gdraw();buildRows();toast(n+' जुड़ गई ✓');const ii=[...g.querySelectorAll('input')];ii[ii.length-1]&&ii[ii.length-1].focus()};
  g.addEventListener('change',e=>{const el=e.target,id=el.dataset.gl;if(!id)return;const st=steps.find(x=>x.id===id);if(!st)return;const n=el.value.trim();if(!n){el.value=st.h;return}if(n===st.h)return;if(steps.some(x=>x!==st&&x.h.toLowerCase()===n.toLowerCase())){toast(n+' पहले से है');el.value=st.h;return}st.h=n;bankSave(n);buildRows();toast('नाम बदल गया ✓')});
  g.addEventListener('click',e=>{let b;if((b=e.target.closest('[data-gi]'))){const st=steps.find(x=>x.id===b.dataset.gi);if(!st)return;pickFile(u=>{metaSave(st.h,{img:u});st.gd={...(st.gd||{}),img:u};gdraw();buildRows();toast('फोटो लग गई ✓')});return}
-  if((b=e.target.closest('[data-gp]'))){const ai=steps.findIndex(x=>x.id===b.dataset.gp);if(ai<0)return;let k=2,n='नई नाप';while(steps.some(x=>x.h===n))n='नई नाप '+(k++);const id='c'+Date.now()+Math.floor(Math.random()*99);steps.splice(ai+1,0,{id,h:n,i:'📏'});gdraw();buildRows();const li=g.querySelector('[data-gl="'+id+'"]');if(li){li.focus();li.select()}}});
+  if((b=e.target.closest('[data-gm]'))){const st=steps.find(x=>x.id===b.dataset.gm);if(st&&st.xn){delete vals[st.id+'~'+st.xn];st.xn--;gdraw();buildRows()}return}
+  if((b=e.target.closest('[data-gp]'))){const st=steps.find(x=>x.id===b.dataset.gp);if(!st)return;if((st.xn||0)>=3)return toast('एक नाप में ज़्यादा से ज़्यादा 4 बॉक्स');st.xn=(st.xn||0)+1;gdraw();buildRows();const bi=g.querySelector('[data-g="'+st.id+'~'+st.xn+'"]');if(bi)bi.focus()}});
  $('#gNa',o).onclick=gAdd;$('#gNn',o).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAdd()}};
  g.addEventListener('input',e=>{const el=e.target,id=el.dataset.g;if(!id)return;let v=el.value.trim();if(/^[xX✕]$/.test(v)){vals[id]='✕';return}v=toAsc(v).replace(/,/g,'.');const n=numOf(v);if(v===''){delete vals[id]}else if(/^\d+(\.\d*)?$/.test(v))vals[id]=v;refresh()});
  $('#gOk',o).onclick=()=>{o.close();refresh()};$('#gOcr',o).onclick=()=>{o.close();setTimeout(openOcr,250)};
@@ -4026,7 +4030,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-04.3';
+const APP_VER='2026-12-04.4';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
