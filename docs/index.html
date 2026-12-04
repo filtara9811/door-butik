@@ -1234,6 +1234,18 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kadd2{display:flex;align-items:center;justify-content:center;gap:8px;width:68%!important;border:1.5px solid #cfc3f0!important;border-radius:24px!important;color:#2a1a3d!important;font:800 16px 'Noto Sans Devanagari',sans-serif}.kadd2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#6a4fc0;color:#fff;display:grid;place-items:center;font-size:16px}
 .kfd{color:#6b6b6b;font-size:12px}
 .kpp{display:flex;gap:14px;align-items:center;margin-top:8px}.kppi{flex:none;width:42%;aspect-ratio:3/4;border-radius:18px;background:#faf3e6;overflow:hidden}.kppi img{width:100%;height:100%;object-fit:cover;object-position:top}.kppt{min-width:0}.kppt h3{text-align:left!important;padding:0!important;font-size:18px}.kppt p{margin:4px 0;color:#8a7a8d;font-size:13px}.kppt small{color:#9a8a9d;font-size:11px}
+
+/* v9 */
+.ov.kdrag,.ov.kdrag *{pointer-events:none!important}.ov.kdrag .bd{background:rgba(0,0,0,.0);backdrop-filter:none}.ov.kdrag .sh{box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.khcart{margin-left:auto;display:flex;align-items:center;gap:4px;border:0;background:#fff6dc;border-radius:20px;padding:6px 12px;font-size:16px}.khcart em{font:800 13px sans-serif;font-style:normal;color:#8a5a00}
+.kok2{text-align:center;padding:14px 0 4px}.kok2 i{display:grid;place-items:center;margin:0 auto 8px;width:56px;height:56px;border-radius:50%;background:#e6f7ea;color:#1b8a3a;font-style:normal;font-size:30px}.kok2 h3{margin:0;font:800 18px 'Noto Sans Devanagari',sans-serif}.kok2 p{margin:4px 0;color:#8a7a8d;font-size:13px}
+.kdo{display:flex;gap:10px;margin-top:14px}.kdo .khc{flex:1;width:auto;margin:0;padding:0 8px;font-size:15px}.khc.alt{background:#fff;border:1.5px solid #d29a10;box-shadow:none;color:#8a5a00}
+.kdt{display:flex;flex-direction:column;height:100%;font-family:'Noto Sans Devanagari',sans-serif}.kdh{display:flex;align-items:center;gap:8px;padding:10px 8px 6px}.kdh b{font-size:17px;font-weight:800}
+.kdb{flex:1;min-height:0;overflow-y:auto;padding:0 16px 16px}.kdi{width:100%;aspect-ratio:3/4;max-height:420px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff,#efe6dc 80%)}.kdi img{width:100%;height:100%;object-fit:contain}
+.kdn h2{margin:12px 0 6px;font:800 22px 'Noto Sans Devanagari',sans-serif}.kdc{display:flex;flex-wrap:wrap;gap:6px}.kdc span{padding:6px 12px;border-radius:16px;background:#fff;border:1px solid #ece2cf;font-size:12px;font-weight:600;color:#3a2a3d}
+.kds{margin-top:16px}.kds h4{margin:0 0 8px;font-size:14px;color:#8a5a00}.kdp{margin:0;font-size:13px;color:#6b5b6e;line-height:1.5}
+.kdfo{display:flex;flex-direction:row;gap:10px;padding:10px 14px 16px;border-top:1px solid #f0e8d8;background:#FFFDF7}.kdfo .khc{flex:1;width:auto;margin:0;height:50px;padding:0 6px;font-size:15px}
+.ksc.k0{opacity:.55}.ksc.k0 em{font-size:9px;padding:0 4px;width:auto}.khp small{font-size:12px;color:#9a8a9d;font-weight:600}
 </style>
 </head>
 <body>
@@ -1554,12 +1566,17 @@ function initSwipe(){
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);st.addEventListener('pointerleave',end);
 }
 /* होम स्क्रीन: ऊपर की ओर स्वाइप/स्क्रॉल → नीचे से पूरा कैटलॉग */
-function openHomeCat(){if($('.kfull')||document.querySelector('.ov .kcf'))return;openCatalog(async m=>{if(m.__tpl){saveCur();const l=newLookObj();l.tpl=m.__tpl.id;l.em=m.__tpl.em;l.name=m.__tpl.name;l.f.steps=stepsFromTpl(m.__tpl);looks.push(l);curLook=looks.length-1;loadLook(l);goForm();return}
- if(m.lazy)await m.lazy();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);goForm();toast(m.name+' जुड़ गया — नाप भरिए')})}
-function initHomeUp(){const st=$('#stg');if(!st)return;let x0=0,y0=0,t0=0,on=false;
- st.addEventListener('pointerdown',e=>{if(e.target.closest('button,.hb,.plus3,.catfab,input'))return;if($('#tray.open')||$('#bgp.open')||$('#qd.open'))return;on=true;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
- const up=e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;if(dy<-70&&Math.abs(dx)<Math.abs(dy)*.6&&Date.now()-t0<900)openHomeCat()};
- st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',()=>{on=false},true);
+function homeCatCb(){return async m=>{saveCur();if(m.__tpl){const l=newLookObj();l.tpl=m.__tpl.id;l.em=m.__tpl.em;l.name=m.__tpl.name;l.f.steps=stepsFromTpl(m.__tpl);looks.push(l);curLook=looks.length-1;loadLook(l);try{homeNavRefresh()}catch(_){}return}
+ if(m.lazy)await m.lazy();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);try{homeNavRefresh()}catch(_){}}}
+function openHomeCat(){if(document.querySelector('.ov .kcf'))return null;return openCatalog(homeCatCb(),null,{multi:true,onDone:goForm})}
+function initHomeUp(){const st=$('#stg');if(!st)return;let x0=0,y0=0,t0=0,on=false,o=null,SH=null,Hh=0;
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('button,.hb,.plus3,.catfab,input'))return;if($('#tray.open')||$('#bgp.open')||$('#qd.open'))return;on=true;o=null;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
+ st.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;
+  if(!o&&dy<-14&&Math.abs(dy)>Math.abs(dx)*1.4){o=openCatalog(homeCatCb(),null,{multi:true,onDone:goForm,drag:true});try{st.setPointerCapture(e.pointerId)}catch(_){}SH=o.querySelector('.sh');Hh=ph.clientHeight||window.innerHeight;SH.style.animation='none';SH.style.transition='none';SH.style.transform=`translateY(${Hh}px)`;try{swAbort&&swAbort()}catch(_){}}
+  if(o)SH.style.transform=`translateY(${Math.max(0,Hh+dy)}px)`},true);
+ const up=e=>{if(!on)return;on=false;if(!o)return;const dy=e.clientY-y0,fast=Date.now()-t0<400&&dy<-50;try{swBlock=Date.now()+500}catch(_){}
+  SH.style.transition='transform .3s cubic-bezier(.16,1,.3,1)';if(-dy>Hh*.18||fast){SH.style.transform='translateY(0)';const q=o;setTimeout(()=>{q.querySelector('.sh').style.transition='';q.classList.remove('kdrag')},320)}else{SH.style.transform=`translateY(${Hh}px)`;const q=o;setTimeout(()=>q.close(),280)}o=null};
+ st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',up,true);
  st.addEventListener('wheel',e=>{if(e.deltaY>25)openHomeCat()},{passive:true});
  const h=$('#hint2');if(h)h.textContent='ऊपर स्वाइप करें — सारे प्रोडक्ट ⌃ · कपड़े का हिस्सा दबाइए'}
 function renderHome(){
@@ -1575,7 +1592,7 @@ function renderHome(){
  <div class="fabs" id="fabs"><button class="sw up press" id="galb" title="कैमरा / गैलरी से कपड़ा">＋</button></div></div>
  <div class="tray" id="bgp"><div class="th"><span id="bgt">🖼 बैकग्राउंड बदलें</span><button class="tx" id="bgx" aria-label="बंद करें">⌄</button></div><div class="fabs" id="bgs"></div><p class="bgn">रंग, ग्रेडिएंट या अपनी फोटो चुनिए · कपड़े और मॉडल जैसे हैं वैसे रहेंगे</p></div></div>`;
  initSwipe();initHomeUp();$('.bkb').onclick=showCart;$('#gear').onclick=()=>openVendor('ord');$('#plus3').onclick=addLook;$('#tx').onclick=closeTray;$('#stg').onclick=e=>{if(e.target.id==='stg'||e.target.classList.contains('wrap'))closeTray()};
- $('#catfab').onclick=toggleQd;qdInit();$('#moreb').onclick=toggleMore;$('#mm').onclick=moreMenu;initPlusDrag();$('#sysb').onclick=()=>openSystems();
+ $('#catfab').onclick=openHomeCat;qdInit();$('#moreb').onclick=toggleMore;$('#mm').onclick=moreMenu;initPlusDrag();$('#sysb').onclick=()=>openSystems();
  document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)({order:()=>showOrders(),nap:goForm,menu:openMenu})[b.dataset.n]()};
  ready=ready||boot(curModel.photo,curModel.mask);
  ready.then(()=>{if(!$('#c'))return;fitWrap();cv=$('#c');cv.width=W;cv.height=H;$('#f').width=W;$('#f').height=H;cx=cv.getContext('2d',{willReadFrequently:true});render();
@@ -3010,43 +3027,69 @@ function addCustomer(){if(!custOK()){toast('पहले इस ग्राह�
  const prev={...cust};custCb=()=>{custCb=null;const fresh={...cust};openCatalog(async m=>{await mkLookFromModel(m);paintTray();toast(fresh.name+' जुड़ गए — उनकी नाप भरिए')},()=>{cust=prev;paintTray()})};
  openCust({add:true})}
 async function mkLookFromModel(m){if(m.lazy)await m.lazy();saveCur();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);buildRows();paintTray();const L=$('#seli .list');L&&L.scrollTo({top:0});return l}
-function openCatalog(cb,onCancel){
- let picked=0,grp='all',cat='all',q='',tm=null;
+function openCatalog(cb,onCancel,opts){
+ opts=opts||{};let picked=0,grp='all',cat='all',q='',tm=null,added=0;
  const o=sheet(`<div class="kcf"><div class="kcbody" id="kcbody"></div></div>`,{h:'100%',r:'0px',bg:'#FFFDF7',pop:false});
- o.querySelector('.sh').classList.add('kfull');
+ o.querySelector('.sh').classList.add('kfull');if(opts.drag)o.classList.add('kdrag');
+ const SH=o.querySelector('.sh');
  const c0=o.close;o.close=()=>{clearInterval(tm);c0();if(!picked&&onCancel)onCancel()};$('.bd',o).onclick=o.close;
  const s2=()=>{try{return s2List()}catch(_){return[]}};
  const pool=()=>allModels().filter(m=>!m.sys).concat(s2().map(m=>({...m,__s2:1})));
  const gOf=m=>m.__s2?'s2':grpOfM(m);
  const items=()=>{let l=pool();if(cat!=='all')l=l.filter(m=>m.cat===cat);if(grp!=='all')l=l.filter(m=>gOf(m)===grp);if(q){const nq=_nz(q);l=l.filter(m=>_nz(m.name).includes(nq))}return l};
  const imgOf=m=>`<img alt="" ${m.photo?`src="${m.photo}"`:`data-s2="${m.i}"`}>`;
+ const GM=[['girls','👩','फीमेल'],['men','👨','मेल'],['kids','🧒','किड्स'],['home','🏠','होम'],['s2','✨','सिस्टम 2']];
  const draw=()=>{
   const all=pool(),it=items(),hero=it.slice(0,6),cg=CATS.find(c=>c[0]===cat);
-  const cc=k=>all.filter(m=>k==='all'||m.cat===k).length;
-  const subs=GRPS.map(x=>[x[0],x[1],x[2].replace(/ वियर$/,'')]).concat(s2().length?[['s2','✨','सिस्टम 2']]:[]).map(x=>({id:x[0],em:x[1],n:x[2],c:all.filter(m=>(cat==='all'||m.cat===cat)&&gOf(m)===x[0]).length})).filter(x=>x.c);
-  $('#kcbody',o).innerHTML=`<div class="khh"><button class="khb press" data-close aria-label="वापस">←</button><div class="kht"><b>${cust.name?esc(cust.name)+' के लिए':'प्रोडक्ट चुनें'}</b><small>⚡ मॉडल चुनिए, नाप अगली स्क्रीन पर</small></div></div>
-  ${hero.length?`<div class="khero" id="khero">${hero.map(m=>`<div class="khs"><div class="khi">${imgOf(m)}</div><h2>${esc(m.name)}</h2><p>${esc(catName(m.cat))} · सिलाई</p><div class="khp">₹${m.bprice||BASE}</div><button class="khc press" data-add="${m.id}" data-s2="${m.__s2?1:''}">🛒 ADD TO CART</button></div>`).join('')}</div><div class="khd" id="khd">${hero.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+  const inCat=l=>cat==='all'?l:l.filter(m=>m.cat===cat);
+  const mains=[['all','✨','सभी',inCat(all).length]].concat(GM.map(x=>[x[0],x[1],x[2],inCat(all).filter(m=>gOf(m)===x[0]).length])).filter(x=>x[3]||x[0]!=='s2');
+  const catsN=CATS.map(c=>[c[0],c[1],c[2],all.filter(m=>m.cat===c[0]&&(grp==='all'||gOf(m)===grp)).length]);
+  $('#kcbody',o).innerHTML=`<div class="khh"><button class="khb press" data-close aria-label="वापस">←</button><div class="kht"><b>${cust.name?esc(cust.name)+' के लिए':'प्रोडक्ट चुनें'}</b><small>⚡ मॉडल चुनिए, नाप अगली स्क्रीन पर</small></div>${opts.multi?`<button class="khcart press" id="khcart">🛒<em>${added}</em></button>`:''}</div>
+  ${hero.length?`<div class="khero" id="khero">${hero.map(m=>`<div class="khs"><div class="khi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}</div><h2 data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</h2><p>${esc(catName(m.cat))} · सिलाई</p><div class="khp">₹${m.bprice||BASE}</div><button class="khc press" data-add="${m.id}" data-s2="${m.__s2?1:''}">🛒 ADD TO CART</button></div>`).join('')}</div><div class="khd" id="khd">${hero.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
   <div class="khch"><span>✂️ नाप सेव</span><span>⚡ तुरंत शुरू</span><span>🧵 ${all.length} डिज़ाइन</span></div>
   <div class="khsr"><span>🔍</span><input id="kcq" placeholder="खोजें ‘${esc((hero[0]||{}).name||'अनारकली गाउन')}’" value="${esc(q)}" autocomplete="off"></div>
   <div class="kban" style="background:linear-gradient(135deg,#6a4fc0,#9a82e0);color:#fff"><div><h2 style="color:#fff">Door Butik — अपनी पसंद का डिज़ाइन</h2><p style="color:#eadfff">⚡ चुनिए, नाप भरिए, बस!</p><button class="press" id="kshop">देखें ›</button></div><span class="kbe">✂️</span></div>
-  <div class="khq"><h3>आपको क्या चाहिए? 😊</h3><small>श्रेणी चुनें</small></div>
-  <div class="ksubs">${[['all','सभी','✨']].concat(CATS.map(c=>[c[0],c[1],c[2]])).map(c=>{const m=all.find(x=>x.cat===c[0]&&x.photo);return `<button class="ksc ${cat===c[0]?'on':''}" data-k="${c[0]}"><span>${c[0]!=='all'&&m?`<u style="background-image:url(${m.photo})"></u>`:`<i>${c[2]}</i>`}<em>${cc(c[0])}</em></span><small>${c[1]}</small></button>`}).join('')}</div>
-  <div class="kfl"><button class="kfc ${grp==='all'?'on':''}" data-g="all">⚙ सभी</button>${subs.map(x=>`<button class="kfc ${grp===x.id?'on':''}" data-g="${x.id}">${x.em} ${esc(x.n)} (${x.c})</button>`).join('')}</div>
-  <h3 class="krh" id="krh">Recommended For You 🔥</h3><p class="krs">${it.length} डिज़ाइन — ＋ Add दबाइए</p>
-  <div class="kgrid">${it.length?it.map(m=>`<div class="kpc"><div class="kpi">${imgOf(m)}<button class="kadd2 press" data-add="${m.id}" data-s2="${m.__s2?1:''}"><i>＋</i>Add</button></div><b>${esc(m.name)}</b><span class="kpl">सिलाई ₹${m.bprice||BASE}</span><small class="kfd">नाप सेव · पर्ची तैयार</small></div>`).join(''):'<p class="qde">कोई मॉडल नहीं मिला</p>'}</div>
+  <div class="khq"><h3>किसके लिए? 😊</h3><small>मुख्य कैटेगरी</small></div>
+  <div class="ksubs">${mains.map(x=>`<button class="ksc ${grp===x[0]?'on':''} ${x[3]?'':'k0'}" data-g="${x[0]}"><span><i>${x[1]}</i><em>${x[3]||'जल्द'}</em></span><small>${esc(x[2])}</small></button>`).join('')}</div>
+  <div class="khq" style="margin-top:2px"><h3 style="font-size:16px">क्या सिलवाना है?</h3><small>सब-कैटेगरी</small></div>
+  <div class="kfl"><button class="kfc ${cat==='all'?'on':''}" data-k="all">⚙ सभी</button>${catsN.filter(c=>c[3]).map(c=>`<button class="kfc ${cat===c[0]?'on':''}" data-k="${c[0]}">${c[2]} ${esc(c[1])} (${c[3]})</button>`).join('')}</div>
+  <h3 class="krh" id="krh">Recommended For You 🔥</h3><p class="krs">${it.length} डिज़ाइन — ＋ Add दबाइए · फोटो दबाकर पूरी डिटेल देखिए</p>
+  <div class="kgrid">${it.length?it.map(m=>`<div class="kpc"><div class="kpi" data-dt="${m.id}" data-s2="${m.__s2?1:''}">${imgOf(m)}<button class="kadd2 press" data-add="${m.id}" data-s2="${m.__s2?1:''}"><i>＋</i>Add</button></div><b data-dt="${m.id}" data-s2="${m.__s2?1:''}">${esc(m.name)}</b><span class="kpl">सिलाई ₹${m.bprice||BASE}</span><small class="kfd">नाप सेव · पर्ची तैयार</small></div>`).join(''):'<p class="qde">कोई मॉडल नहीं मिला</p>'}</div>
   <button class="kq0 press" id="kq0">📏 सिर्फ नाप वाला प्रोडक्ट (बिना मॉडल)</button>`;
   o.querySelectorAll('img[data-s2]').forEach(async im=>{const m=s2().find(x=>x.i==im.dataset.s2);if(m){await m.lazy();im.src=m.photo}});
   const H=$('#khero',o);if(H){const D=[...$('#khd',o).children];H.onscroll=()=>{const i=Math.round(H.scrollLeft/H.clientWidth);D.forEach((d,j)=>d.classList.toggle('on',j===i))};clearInterval(tm);let n=0;if(hero.length>1)tm=setInterval(()=>{if(!document.body.contains(H)||H._t&&Date.now()-H._t<6000)return;n=(Math.round(H.scrollLeft/H.clientWidth)+1)%hero.length;H.scrollTo({left:n*H.clientWidth,behavior:'smooth'})},3500);H.addEventListener('touchstart',()=>H._t=Date.now(),{passive:true})}
   const qi=$('#kcq',o);qi.oninput=e=>{q=e.target.value.trim();const t=$('#kcbody',o).scrollTop;draw();const n=$('#kcq',o);n.focus();n.setSelectionRange(n.value.length,n.value.length);$('#kcbody',o).scrollTop=t}};
+ const find=(id,s)=>(s?s2():allModels()).find(x=>x.id===id)||findModel(id);
+ const doAdd=async(m,w)=>{picked=1;await cb(m);added++;const c=$('#khcart em',o);if(c)c.textContent=added;
+  if(opts.multi){w.querySelector('.kpp').outerHTML=`<div class="kok2"><i>✓</i><h3>${esc(m.name)} जुड़ गया</h3><p>अब नाप भरें या और प्रोडक्ट जोड़ें</p></div>`;const b=$('#kok',w);b.outerHTML='<div class="kdo"><button class="khc press alt" id="kmore">＋ और जोड़ें</button><button class="khc press" id="kfill">📏 नाप भरें</button></div>';$('#kmore',w).onclick=()=>w.close();$('#kfill',w).onclick=()=>{w.close();o.close();opts.onDone&&opts.onDone()}}
+  else{w.close();o.close()}};
  const popup=m=>{const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><div class="kpp"><div class="kppi">${imgOf(m)}</div><div class="kppt"><h3 style="letter-spacing:0;margin:0">${esc(m.name)}</h3><p>${esc(catName(m.cat))} · ${cust.name?esc(cust.name):'ग्राहक'} के लिए</p><div class="khp">₹${m.bprice||BASE}</div><small>सिलाई का भाव · डिज़ाइन व कपड़ा नाप के बाद जोड़ सकते हैं</small></div></div><button class="khc press" id="kok" style="margin:16px 0 0;width:100%">🛒 ADD TO CART</button>`,{h:'58%',pop:true});
   w.querySelectorAll('img[data-s2]').forEach(async im=>{await m.lazy();im.src=m.photo});
-  $('#kok',w).onclick=async e=>{e.target.textContent='✓ जुड़ गया';picked=1;setTimeout(async()=>{w.close();o.close();await cb(m)},450)}};
+  $('#kok',w).onclick=e=>{e.target.textContent='✓ जुड़ रहा है…';doAdd(m,w)}};
+ const detail=m=>{const tp=tplOf(m.tpl||tplFor(m.cat).id),pn=(m.pn||PN0||[]).filter(Boolean),gl=(GRPS.find(x=>x[0]===gOf(m))||[0,'',m.__s2?'सिस्टम 2':''])[2];
+  const w=sheet(`<div class="kdt"><div class="kdh"><button class="khb press" data-close aria-label="वापस">←</button><b>प्रोडक्ट की डिटेल</b></div><div class="kdb"><div class="kdi">${imgOf(m)}</div><div class="kdn"><h2>${esc(m.name)}</h2><div class="kdc"><span>${esc(catName(m.cat))}</span><span>${esc(gl)}</span><span>${esc(tp.name)} नाप</span></div><div class="khp" style="text-align:left">₹${m.bprice||BASE}<small> सिलाई</small></div></div>
+  <div class="kds"><h4>👗 इसमें शामिल हिस्से</h4><div class="kdc">${pn.map(x=>`<span>${esc(x)}</span>`).join('')||'<span>—</span>'}</div></div>
+  <div class="kds"><h4>📏 नाप के बॉक्स (${tp.fields.length})</h4><div class="kdc">${tp.fields.map(f=>`<span>${esc(f.h)}</span>`).join('')}</div></div>
+  <div class="kds"><h4>🧵 एक्स्ट्रा सामान (ज़रूरत हो तो)</h4><div class="kdc">${ADD.filter(a=>a[0][0]!=='c').map(a=>`<span>${esc(a[1])}${+a[3]?' ₹'+a[3]:''}</span>`).join('')}</div></div>
+  <div class="kds"><h4>✏️ बदलाव</h4><p class="kdp">कपड़ा पहनाना, रंग/बैकग्राउंड बदलना, ज़ूम और घुमाना — "एडिट" दबाकर होम की मॉडल स्क्रीन पर कीजिए।</p></div></div>
+  <div class="kdfo"><button class="khc press alt" id="kde">✏️ एडिट करें</button><button class="khc press" id="kda">🛒 ADD TO CART</button></div></div>`,{h:'100%',r:'0px',bg:'#FFFDF7',pop:false});
+  w.querySelector('.sh').classList.add('kfull');w.querySelectorAll('img[data-s2]').forEach(async im=>{await m.lazy();im.src=m.photo});
+  $('.bd',w).onclick=w.close;w.querySelectorAll('[data-close]').forEach(b=>b.onclick=w.close);
+  $('#kda',w).onclick=()=>{w.close();popup(m)};
+  $('#kde',w).onclick=async()=>{if(m.lazy)await m.lazy();w.close();o.close();if($('#seli'))closeDrop();await setModel(m,true);toast(m.name+' — कपड़े का हिस्सा दबाकर एडिट कीजिए')}};
  draw();try{loadSys().then(()=>{if(!picked&&document.body.contains(o)&&!q)draw()})}catch(_){}
- o.onclick=e=>{const g=e.target.closest('[data-g]');if(g){grp=g.dataset.g;return draw()}const k=e.target.closest('[data-k]');if(k){cat=k.dataset.k;grp='all';return draw()}
+ o.onclick=e=>{if(o._pd){return}const g=e.target.closest('[data-g]');if(g){grp=g.dataset.g;return draw()}const k=e.target.closest('[data-k]');if(k){cat=k.dataset.k;return draw()}
   if(e.target.closest('[data-close]'))return o.close();
+  if(e.target.closest('#khcart')){if(added&&opts.onDone){o.close();opts.onDone()}return}
   if(e.target.closest('#kshop')){const r=$('#krh',o);r&&r.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('#kq0')){picked=1;o.close();return pickCat(tp=>{cb({__tpl:tp})})}
-  const p=e.target.closest('[data-add]');if(!p)return;const m=(p.dataset.s2?s2():allModels()).find(x=>x.id===p.dataset.add)||findModel(p.dataset.add);if(m)popup(m)}}
+  const p=e.target.closest('[data-add]');if(p){const m=find(p.dataset.add,p.dataset.s2);if(m)popup(m);return}
+  const d=e.target.closest('[data-dt]');if(d){const m=find(d.dataset.dt,d.dataset.s2);if(m)detail(m)}};
+ /* नीचे खींचकर बंद */
+ {const B=$('#kcbody',o);let y0=0,pull=false,dy=0;B.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;pull=false;dy=0},{passive:true});
+  B.addEventListener('touchmove',e=>{dy=e.touches[0].clientY-y0;if(B.scrollTop<=0&&dy>8){pull=true;SH.style.animation='none';SH.style.transition='none';SH.style.transform=`translateY(${dy*.9}px)`;e.preventDefault()}else if(pull&&dy<=8){pull=false;SH.style.transform=''}},{passive:false});
+  B.addEventListener('touchend',()=>{if(!pull)return;o._pd=1;setTimeout(()=>o._pd=0,300);SH.style.transition='transform .25s';if(dy>150){SH.style.transform='translateY(100%)';setTimeout(()=>o.close(),200)}else SH.style.transform='translateY(0)'})}
+ return o}
 function startProduct(cb){openCatalog(async m=>{if(m.__tpl){mkLookFrom(m.__tpl);buildRows();paintTray();return}await mkLookFromModel(m);cb&&cb()})}
 function newLookTab(){startProduct(()=>toast('नया प्रोडक्ट जुड़ा — उसकी नाप भरिए'))}
 function removeLookTab(i){if(looks.length<2)return;const rc=looks.splice(i,1)[0].cid;if(i<curLook)curLook--;else if(curLook>looks.length-1)curLook=looks.length-1;fixCurCust(rc);loadLook(looks[curLook]);applyLook(looks[curLook]);buildRows();paintTray();toast('प्रोडक्ट हटा दिया')}
@@ -4249,7 +4292,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.10';
+const APP_VER='2026-12-05.11';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
