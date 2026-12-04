@@ -1191,6 +1191,15 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kfold{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;margin:2px 0;border:0;border-top:1px solid #f0e8f1;background:transparent;font:600 13px 'Noto Sans Devanagari',sans-serif;color:#7a6a7d}.kfold b{color:#5A1157}.kfold i{font-style:normal;transition:.2s;color:#b9a2bd}.kfold.open i{transform:rotate(180deg)}
 .kkinds{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.kkinds button{padding:7px 14px;border-radius:16px;border:1px solid #e3d7e5;background:#fff;color:#5A1157;font:600 12px 'Noto Sans Devanagari',sans-serif}.kkinds button.on{background:#5A1157;color:#fff;border-color:#5A1157}
 .kmore[hidden],.kkinds[hidden]{display:none!important}
+
+/* v6: multi-customer + catalog */
+.kcs{flex:1 1 100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}.kcs[hidden]{display:none}
+.kcu{flex:none;position:relative;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:22px;border:1.5px solid #e3d7e5;background:#fff;font-family:'Noto Sans Devanagari',sans-serif;color:#2a1a2c}.kcu.on{border-color:#5A1157;background:#f6eef6}.kuv{width:30px;height:30px;border-radius:50%;background:#5A1157 center/cover;color:#fff;display:grid;place-items:center;font:800 13px sans-serif}.kcu b{font-size:12px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kcu em{font:700 10px sans-serif;font-style:normal;background:#FFB800;color:#4a1448;border-radius:9px;padding:1px 6px}
+.kcu.kadd .kuv{background:#EDE7EE;color:#5A1157;font-size:17px}.kcu.kadd{border-style:dashed}
+.kplus{font:700 11px 'Noto Sans Devanagari',sans-serif;font-style:normal;color:#5A1157;border:1px dashed #b9a2bd;border-radius:14px;padding:5px 10px;white-space:nowrap}
+.kqc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 4px 8px;flex:none}.kqc button{flex:none}
+.kqg{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.kqp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid #eadfec;border-radius:16px;background:#fff;font-family:'Noto Sans Devanagari',sans-serif;color:#2a1a2c}.kqi{width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#f6f1f7}.kqi img{width:100%;height:100%;object-fit:cover;object-position:top}.kqp small{font:700 12px 'Noto Sans Devanagari',sans-serif;padding-bottom:4px}
+.kq0{margin:8px 0 2px;padding:10px;border:1px dashed #b9a2bd;border-radius:14px;background:#faf7fb;color:#5A1157;font:700 12px 'Noto Sans Devanagari',sans-serif;flex:none}
 </style>
 </head>
 <body>
@@ -1560,7 +1569,7 @@ function showForm(){
  mountDrop(`<div class="page" id="seli">
  <div class="mh"><button class="mdx press" id="mdx" aria-label="नाप बंद करें">⌄</button><button class="airab press" id="airab" aria-label="बोलकर नाप भरें">${MIC(19)}</button><button class="airag press" id="airag" aria-label="आवाज़ सेटिंग">⚙</button><h2>नाप</h2><span id="pct" hidden></span><div class="mline"><i id="fill"></i></div></div>
  <div class="airas" id="airas"><b id="airat">🎙 आयरा सुन रही है…</b><small id="airah"></small></div>
- <div class="chips3 ptabs" id="ptabs"><button class="kcust press" id="pf" aria-label="ग्राहक"></button><div class="ptl" id="ptl"></div><button class="pchip press" id="pc" aria-label="प्रोडक्ट बदलें" hidden></button></div>
+ <div class="chips3 ptabs" id="ptabs"><div class="kcs" id="kcs" hidden></div><button class="kcust press" id="pf" aria-label="ग्राहक"></button><div class="ptl" id="ptl"></div><button class="pchip press" id="pc" aria-label="प्रोडक्ट बदलें" hidden></button></div>
  <div class="list"><div class="inner"><div class="tl"><div class="vline" id="vl"></div></div><div id="rows"></div>
   <div class="amrow"><button id="addc" class="amb press">नाप जोड़ें <b>＋</b></button></div><p class="lphint">किसी नाप को लंबा दबाइए — नाम बदलें या हटाएँ</p>
   <div class="tray3" id="tray3">
@@ -1575,7 +1584,7 @@ function showForm(){
  $('#rows').oninput=e=>{const id=e.target.closest('.row').dataset.id;vals[id]=e.target.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');refresh()};
  $('#pf').onclick=openCust;$('#pc').onclick=openLooks;$('#ptl').onclick=e=>{const x=e.target.closest('[data-px]');if(x){e.stopPropagation();return removeLookTab(+x.dataset.px)}const b=e.target.closest('[data-pt]');if(!b)return;b.dataset.pt==='+'?newLookTab():switchLook(+b.dataset.pt)};$('#addc').onclick=openAdd;$('#clip').onclick=openAttach;$('#nt').onclick=openMedia;$('#mic').onclick=openMedia;
  $('#tray3').onclick=e=>{const t=e.target.closest('.tp');if(!t)return;({tm:openMat,ts:openSize,tr:openRef})[t.id]()};
- $('#fc').onclick=()=>addToCart();$('#kCt').onclick=()=>addToCart();$('#kDr').onclick=saveDraft;$('#kSv').onclick=()=>{saveCur();try{saveAll()}catch(_){}toast('सेव हो गया ✓ — '+((looks[curLook]||{}).name||''))};$('#kAdd').onclick=()=>pickCat(tp=>{mkLookFrom(tp);buildRows();paintTray();toast(tp.name+' जुड़ गया')});$('#pf').addEventListener('click',e=>{if(e.target.closest('[data-dr]')){e.stopImmediatePropagation();openDrafts()}},true);$('#bn').onclick=buyNow;$('#ocf').onclick=()=>openOcr();
+ $('#fc').onclick=()=>addToCart();$('#kCt').onclick=()=>addToCart();$('#kDr').onclick=saveDraft;$('#kSv').onclick=()=>{saveCur();try{saveAll()}catch(_){}toast('सेव हो गया ✓ — '+((looks[curLook]||{}).name||''))};$('#kAdd').onclick=()=>startProduct();$('#kcs').onclick=e=>{const b=e.target.closest('[data-cu]');if(!b)return;b.dataset.cu==='+'?addCustomer():switchCust(b.dataset.cu)};$('#pf').addEventListener('click',e=>{if(e.target.closest('[data-cu]')){e.stopImmediatePropagation();addCustomer();return}if(e.target.closest('[data-dr]')){e.stopImmediatePropagation();openDrafts()}},true);$('#bn').onclick=buyNow;$('#ocf').onclick=()=>openOcr();
  {const kn=$('#bkn'),sw=$('#bsw');let sx=0,dx=0,dr=false;const mx=()=>(sw.clientWidth-kn.clientWidth)/2;
   kn.addEventListener('pointerdown',e=>{dr=true;sx=e.clientX;dx=0;try{kn.setPointerCapture(e.pointerId)}catch(_){}kn.style.transition='none'});
   kn.addEventListener('pointermove',e=>{if(!dr)return;dx=Math.max(-mx(),Math.min(mx(),e.clientX-sx));kn.style.transform=`translateX(${dx}px)`;sw.dataset.d=dx>10?'r':dx<-10?'l':''});
@@ -1606,9 +1615,10 @@ function paintTray(){
  const pf=$('#pf');pf.className='kcust press '+(custOK()?'ok':'need');
  {const dn=(()=>{try{return JSON.parse(localStorage.getItem('db_drafts')||'[]').length}catch(_){return 0}})();
  const lines=[cust.mobile?`<span>📱 ${esc(cust.mobile)}</span>`:'',cust.rel?`<span>${esc(cust.rel)}</span>`:'',cust.due?`<span>📅 ${esc(fmt(cust.due))}</span>`:''].filter(Boolean).join('');
- pf.innerHTML=`<span class="kav" style="${cust.photo?`background-image:url(${cust.photo})`:''}">${cust.photo?'':(cust.name?esc(cust.name[0].toUpperCase()):'👤')}</span><span class="kin"><b>${cust.name?esc(cust.name):'ग्राहक जोड़ें'}</b>${custOK()||cust.name?`<span class="kl">${lines}</span>${cust.addr?`<small>📍 ${esc(cust.addr)}</small>`:''}`:'<small>नाम और मोबाइल भरें</small>'}</span><i class="ked">✎</i>${dn?`<em class="kdr" data-dr="1">📂 ड्राफ्ट ${dn}</em>`:''}`}
+ pf.innerHTML=`<span class="kav" style="${cust.photo?`background-image:url(${cust.photo})`:''}">${cust.photo?'':(cust.name?esc(cust.name[0].toUpperCase()):'👤')}</span><span class="kin"><b>${cust.name?esc(cust.name):'ग्राहक जोड़ें'}</b>${custOK()||cust.name?`<span class="kl">${lines}</span>${cust.addr?`<small>📍 ${esc(cust.addr)}</small>`:''}`:'<small>नाम और मोबाइल भरें</small>'}</span><i class="ked">✎</i>${cids().length<2?`<em class="kplus" data-cu="+">＋ ग्राहक</em>`:''}${dn?`<em class="kdr" data-dr="1">📂 ड्राफ्ट ${dn}</em>`:''}`}
  $('#pc').innerHTML=`<span class="pth">${lk?`<img src="${lk.thumb}" alt="">`:'👗'}</span><span class="ctx"><b>${lk?esc(lk.name):'प्रोडक्ट'}</b><small>कीमत ₹${tot}</small></span><i>⌄</i>${looks.length>1?`<em class="cnt">${looks.length}</em>`:''}`;
- {const T=$('#ptl');if(T){T.innerHTML=looks.map((l,i)=>`<button class="ptab ${i===curLook?'on':''}" data-pt="${i}"><span class="pth">${l.em?l.em:`<img src="${l.thumb||''}" alt="">`}</span><span class="ptt"><b>${esc(l.name)}</b><small>₹${i===curLook?tot:lookPrice(l)}</small></span>${i===curLook&&looks.length>1?`<i class="ptx" data-px="${i}" aria-label="हटाएँ">✕</i>`:''}</button>`).join('')+'<button class="ptab ptadd" data-pt="+" aria-label="नया प्रोडक्ट">＋<small>प्रोडक्ट</small></button>'}}
+ {const KS=$('#kcs');if(KS){const ids=cids();KS.hidden=ids.length<2;KS.innerHTML=ids.map(id=>{const c=custs.find(x=>x.id===id)||(id===cust.id?cust:{name:'ग्राहक'});const n=looks.filter(l=>(l.cid||'_')===id).length;return `<button class="kcu ${id===(cust.id||'_')?'on':''}" data-cu="${esc(id)}"><span class="kuv" style="${c.photo?`background-image:url(${c.photo})`:''}">${c.photo?'':esc((c.name||'?')[0].toUpperCase())}</span><b>${esc((c.name||'').split(' ')[0])}</b><em>${n}</em></button>`}).join('')+'<button class="kcu kadd" data-cu="+"><span class="kuv">＋</span><b>ग्राहक</b></button>'}}
+ {const T=$('#ptl');if(T){const myc=cust.id||'_';T.innerHTML=looks.map((l,i)=>(l.cid||'_')!==myc?'':`<button class="ptab ${i===curLook?'on':''}" data-pt="${i}"><span class="pth">${l.em?l.em:`<img src="${l.thumb||''}" alt="">`}</span><span class="ptt"><b>${esc(l.name)}</b><small>₹${i===curLook?tot:lookPrice(l)}</small></span>${i===curLook&&looks.length>1?`<i class="ptx" data-px="${i}" aria-label="हटाएँ">✕</i>`:''}</button>`).join('')+'<button class="ptab ptadd" data-pt="+" aria-label="नया प्रोडक्ट">＋<small>प्रोडक्ट</small></button>'}}
  const ad=ADD.filter(a=>addons[a[0]]);
  $('#tm').innerHTML=`${ad.length?stack(ad.map(a=>`<span class="sb1">${a[2]}</span>`)):'<span class="sb1 e">🪡</span>'}<b>${ad.length?`${ad.length} आइटम · ₹${addTotal()}`:'डोरी, ज़िप…'}</b><button class="pl press" tabindex="-1">＋</button>`;
  $('#ts').innerHTML=`<span class="sb1 ${curSize?'':'e'}">${curSize?esc(curSize):'XL'}</span><b>${curSize?'साइज़ '+esc(curSize):'M · L · XL'}</b><button class="pl press" tabindex="-1">＋</button>`;
@@ -2420,15 +2430,15 @@ function addToCart(go){
  const it=buildPiece(lk);
  it.no=nextPno();cart.push(it);saveAll();
  fly(it.thumb,()=>{
-  if(lk){looks.splice(curLook,1);curLook=Math.max(0,Math.min(curLook,looks.length-1))}
+  if(lk){const pc=lk.cid;looks.splice(curLook,1);curLook=Math.max(0,Math.min(curLook,looks.length-1));fixCurCust(pc)}
   if(go===true){if(looks.length){loadLook(looks[curLook]);applyLook(looks[curLook])}else resetForm(false);closeDrop();toast(`बास्केट में जुड़ गया ✓ (${cart.length} पीस)`);setTimeout(showCart,450)}
   else if(looks.length){loadLook(looks[curLook]);applyLook(looks[curLook]);showForm();const b=document.querySelector('#fs .bkb .bdg');b&&b.classList.add('bump');toast(`बास्केट में जुड़ गया ✓ · ${looks.length} सूट की नाप बाकी`)}
   else{resetForm(false);closeDrop();toast(`बास्केट में जुड़ गया ✓ (${cart.length} पीस)`);setTimeout(showCart,500)}},$('#fc'),$('#bn'))}
 /* ---------- SAVED CUSTOMERS / FAMILY ---------- */
 const REL=['स्वयं','पत्नी','पति','बेटी','बेटा','माँ','पिता','बहन','अन्य'];
 let custs=LS('db_custs')||[],custCb=null;
-function openCust(){
- const today=new Date().toISOString().slice(0,10);let sel=cust.id||null,photo=cust.photo||'',rel=cust.rel||'',kind=cust.kind||'ग्राहक';
+function openCust(opts){
+ const add=!!(opts&&opts.add),B=add?{}:cust,cid0=add?'__new__':(cust.id||'_');const today=new Date().toISOString().slice(0,10);let sel=B.id||null,photo=B.photo||'',rel=B.rel||'',kind=B.kind||'ग्राहक';
  const o=sheet(`<h3>ग्राहक की जानकारी</h3><p class="sub">नाम या मोबाइल लिखिए — सुझाव अपने-आप नीचे आएँगे</p><div class="sc">
  <div class="pcs" id="pcs"></div><div class="note3" id="h3"></div>
  <div class="field kf"><p>नाम</p><div class="kfr"><input id="cn" placeholder="नाम लिखें या बोलें" autocomplete="off"><button class="kmic press" data-mic="cn" aria-label="बोलकर लिखें">${MIC(22)}</button></div></div>
@@ -2438,19 +2448,19 @@ function openCust(){
  <button class="kfold press" id="kmb"><span>फोटो · पता · संबंध · डिलीवरी</span><i>⌄</i></button>
  <div class="kmore" id="kmore" hidden>
  <label class="pfp"><span id="pp">📷</span><small>फोटो (वैकल्पिक)</small><input type="file" accept="image/*" hidden id="pf0"></label>
- <div class="field"><p>पता (पिकअप / डिलीवरी के लिए)</p><input id="ca" placeholder="घर / दुकान का पता"></div>
+ <div class="field"><p>पता (पिकअप / डिलीवरी के लिए)</p><input id="ca" placeholder="घर / दुकान का पता" list="kaddr" autocomplete="off"><datalist id="kaddr">${[...new Set(custs.map(c=>c.addr).filter(Boolean))].map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div>
  <div class="lbl">संबंध</div><div class="rels" id="rels"></div>
  <div class="field" id="cdw" style="cursor:pointer"><p>डिलीवरी की तारीख (वैकल्पिक)</p><div class="cdv ph" id="cdv">तारीख चुनें…</div><input id="cd" type="hidden"></div></div></div>
  <div class="two"><button class="btn ghost press" id="fm" style="display:none">＋ नया फैमिली मेंबर</button><button class="btn press" id="ok">SAVE</button></div>`,{h:'90%'});
  const F=(id)=>$('#'+id,o);
- let remv=cust.rem==null?1:cust.rem;
+ let remv=B.rem==null?1:B.rem;
  const allRels=()=>REL.concat(LS('db_rels')||[]);
  const drawRels=()=>{F('rels').innerHTML=allRels().map(r=>{const mine=!REL.includes(r);return `<button data-r="${esc(r)}" class="${r===rel?'on':''}">${esc(r)}${mine?`<i data-delrel="${esc(r)}">✕</i>`:''}</button>`}).join('')+'<button data-new="1" class="rnew">＋ नई कैटेगरी</button>'};
  const setCdv=()=>{const v=F('cd').value;F('cdv').textContent=v?fmt(v)+'  ·  🔔 '+REM_LBL(remv):'तारीख चुनें…';F('cdv').classList.toggle('ph',!v)};
  const cards=()=>{F('pcs').innerHTML=custs.length?`<button class="pcd ${sel?'':'on'}" data-id=""><span>＋</span><b>नया</b></button>`+custs.map(c=>`<button class="pcd ${sel===c.id?'on':''}" data-id="${c.id}"><span style="background-image:${c.photo?`url(${c.photo})`:'none'}">${c.photo?'':esc((c.name||'?')[0].toUpperCase())}</span><b>${esc(c.name)}</b><small>${esc(c.rel||'')}</small></button>`).join(''):''};
  const fill=()=>{F('cn').value=cust0.name;F('cm').value=cust0.mobile;F('ca').value=cust0.addr||'';F('cd').value=cust0.due||'';F('pp').style.backgroundImage=photo?`url(${photo})`:'none';F('pp').textContent=photo?'':'📷';
   drawRels();F('fm').style.display=sel?'':'none';cards();setCdv()};
- let cust0={name:cust.name||'',mobile:cust.mobile||'',due:cust.due||'',addr:cust.addr||''};fill();
+ let cust0={name:B.name||'',mobile:B.mobile||'',due:B.due||'',addr:B.addr||''};fill();
  if(sel)F('h3').textContent='✓ सेव जानकारी — बदलकर SAVE करेंगे तो यही अपडेट होगी';
  F('pcs').onclick=e=>{const b=e.target.closest('.pcd');if(!b)return;const c=custs.find(x=>x.id===b.dataset.id);
   if(c){sel=c.id;photo=c.photo||'';rel=c.rel||'';kind=c.kind||'ग्राहक';try{drawKinds()}catch(_){}cust0={name:c.name,mobile:c.mobile,due:F('cd').value,addr:c.addr||''};F('h3').textContent='✓ सेव जानकारी भरी गई — बदलकर SAVE = अपडेट · या नीचे "नया फैमिली मेंबर" दबाइए'}
@@ -2470,7 +2480,7 @@ function openCust(){
  const drawKinds=()=>{F('kkv').textContent=kind;F('kkinds').innerHTML=allKinds().map(k=>`<button data-k="${esc(k)}" class="${k===kind?'on':''}">${esc(k)}</button>`).join('')+'<button data-kn="1" class="rnew">＋ नई</button>'};drawKinds();
  F('kkb').onclick=()=>{F('kkinds').hidden=!F('kkinds').hidden;F('kkb').classList.toggle('open',!F('kkinds').hidden)};
  F('kmb').onclick=()=>{F('kmore').hidden=!F('kmore').hidden;F('kmb').classList.toggle('open',!F('kmore').hidden)};
- if(cust.addr||cust.photo||cust.due){F('kmore').hidden=false;F('kmb').classList.add('open')}
+ if(B.addr||B.photo||B.due){F('kmore').hidden=false;F('kmb').classList.add('open')}
  F('kkinds').onclick=e=>{if(e.target.closest('[data-kn]')){F('kkinds').innerHTML='<input id="knc" class="rnc" placeholder="जैसे: दर्जी, रिश्तेदार" autocomplete="off"><button data-ka="1" class="rok">जोड़ें</button>';F('knc').focus();return}
   if(e.target.closest('[data-ka]')){const n=F('knc').value.trim();if(n){const L=LS('db_kinds')||[];if(!allKinds().includes(n)){L.push(n);LS('db_kinds',L)}kind=n}drawKinds();return}
   const b=e.target.closest('[data-k]');if(b){kind=b.dataset.k;drawKinds();F('kkinds').hidden=true;F('kkb').classList.remove('open')}};
@@ -2492,7 +2502,7 @@ function openCust(){
  F('ok').onclick=()=>{const n=F('cn').value.trim(),m=F('cm').value;
   if(!n)return toast('ग्राहक का नाम लिखें');if(!/^\d{10}$/.test(m))return toast('10 अंक का मोबाइल नंबर लिखें');
   const rec={id:sel||'u'+Date.now(),name:n,mobile:m,photo,rel:rel||'स्वयं',kind,addr:F('ca').value.trim()},i=custs.findIndex(x=>x.id===rec.id);i>=0?custs[i]=rec:custs.push(rec);LS('db_custs',custs);
-  cust={...rec,due:F('cd').value,rem:remv};paintProfile();o.close();toast(i>=0?'ग्राहक की जानकारी अपडेट ✓':'नया ग्राहक सेव ✓');if(custCb){const f=custCb;custCb=null;f()}else setTimeout(()=>openAcct(rec.mobile,rec.name),350)}}
+  if(add)saveCur();cust={...rec,due:F('cd').value,rem:remv};looks.forEach(l=>{if(!l.cid||l.cid===cid0)l.cid=rec.id});paintProfile();o.close();toast(i>=0?'ग्राहक की जानकारी अपडेट ✓':'नया ग्राहक सेव ✓');if(custCb){const f=custCb;custCb=null;f()}else setTimeout(()=>openAcct(rec.mobile,rec.name),350)}}
 
 
 
@@ -2557,7 +2567,7 @@ function openCSearch(q0){
  const today=()=>iso(new Date()),tm=()=>iso(new Date(Date.now()+864e5));
  const build=(k)=>{const dig=k.replace(/\D/g,''),isN=/^[\d\s+-]+$/.test(k),kl=k.toLowerCase(),rows=[];
   groups().forEach(g=>g.names.forEach(c=>{const a=acctCalc(g.mob,c.name),ids=a.os.map(x=>x.id);let hit=!k;if(k){if(isN&&dig.length>=2&&g.mob.includes(dig))hit=true;if((c.name||'').toLowerCase().includes(kl))hit=true;if(ids.some(i=>i.toLowerCase().includes(kl)))hit=true}
-   if(!hit)return;if(flt==='due'&&!(a.rem>0))return;if(flt==='clear'&&a.rem>0)return;if(flt==='soon'&&!a.os.some(x=>!oDone(x)&&oDue(x)&&oDue(x)<=tm()))return;rows.push({g,c,a,ids})}));
+   if(!hit)return;if(flt.startsWith('k:')&&(c.kind||'ग्राहक')!==flt.slice(2))return;if(flt==='due'&&!(a.rem>0))return;if(flt==='clear'&&a.rem>0)return;if(flt==='soon'&&!a.os.some(x=>!oDone(x)&&oDue(x)&&oDue(x)<=tm()))return;rows.push({g,c,a,ids})}));
   rows.sort((x,y)=>y.a.rem-x.a.rem);return rows};
  const draw=()=>{const k=($('#cq',R)||{value:q0||''}).value.trim(),isN=/^[\d\s+-]+$/.test(k),dig=k.replace(/\D/g,''),rows=build(k);
   const allRows=(()=>{const f=flt;flt='all';const r=build('');flt=f;return r})();let T={tot:0,paid:0,rem:0};allRows.forEach(r=>{T.tot+=r.a.tot;T.paid+=r.a.paid;T.rem+=Math.max(0,r.a.rem)});
@@ -2571,7 +2581,7 @@ function openCSearch(q0){
   if(!rows.length)list=`<div class="kempty2">${k?'कोई मिलान नहीं':'अभी कोई सेव ग्राहक नहीं'}</div>`;
   if(k&&!exact)list+=`<button class="knew" data-new="1">➕<div>नया ग्राहक बनाएँ<small style="display:block;font-weight:500;color:#6f6b76">${isN?'नंबर '+esc(dig)+' भरा हुआ आएगा — बस नाम लिखें':'नाम "'+esc(k)+'" भरा हुआ आएगा — बस नंबर लिखें'}</small></div></button>`;
   const keep=$('#cq',R)?$('#cq',R).value:(q0||'');const hadF=document.activeElement&&document.activeElement.id==='cq';
-  R.innerHTML=`<div class="kct"><h3>ग्राहक खाते</h3><button class="kic ${vw==='list'?'kon':''}" data-vw="list" aria-label="लिस्ट">☰</button><button class="kic ${vw==='grid'?'kon':''}" data-vw="grid" aria-label="ग्रिड">▦</button><button class="kic ${vw==='tab'?'kon':''}" data-vw="tab" aria-label="टैब">🗂</button></div><div class="ksb">🔍<input id="cq" autocomplete="off" placeholder="मोबाइल / नाम / ऑर्डर ID" value="${esc(keep)}"></div><div class="kov"><div class="kn"><div><small>कुल बाकी (लेना)</small><b class="kbig ${T.rem>0?'kdr':'kcr'}">${rup(T.rem)}</b></div><small style="text-align:right">${allRows.length} खाते</small></div><div class="ks"><div><b>${rup(T.tot)}</b>कुल</div><div><b class="kcr">${rup(T.paid)}</b>मिला</div><div><b class="${T.rem>0?'kdr':'kcr'}">${rup(T.rem)}</b>बाकी</div></div><div class="kbr2"><i style="width:${T.tot>0?Math.min(100,Math.round(T.paid/T.tot*100)):100}%"></i></div></div><div class="kchips">${[['all','सभी'],['due','बाकी वाले'],['clear','चुकता'],['soon','आज / कल डिलीवरी']].map(([f,n])=>`<button data-f="${f}" class="${flt===f?'kon':''}">${n}</button>`).join('')}</div><div class="kbody">${list}</div><button class="kfab" data-new="1">＋ ग्राहक जोड़ें</button>`;
+  R.innerHTML=`<div class="kct"><h3>ग्राहक खाते</h3><button class="kic ${vw==='list'?'kon':''}" data-vw="list" aria-label="लिस्ट">☰</button><button class="kic ${vw==='grid'?'kon':''}" data-vw="grid" aria-label="ग्रिड">▦</button><button class="kic ${vw==='tab'?'kon':''}" data-vw="tab" aria-label="टैब">🗂</button></div><div class="ksb">🔍<input id="cq" autocomplete="off" placeholder="मोबाइल / नाम / ऑर्डर ID" value="${esc(keep)}"></div><div class="kov"><div class="kn"><div><small>कुल बाकी (लेना)</small><b class="kbig ${T.rem>0?'kdr':'kcr'}">${rup(T.rem)}</b></div><small style="text-align:right">${allRows.length} खाते</small></div><div class="ks"><div><b>${rup(T.tot)}</b>कुल</div><div><b class="kcr">${rup(T.paid)}</b>मिला</div><div><b class="${T.rem>0?'kdr':'kcr'}">${rup(T.rem)}</b>बाकी</div></div><div class="kbr2"><i style="width:${T.tot>0?Math.min(100,Math.round(T.paid/T.tot*100)):100}%"></i></div></div><div class="kchips">${[['all','सभी'],['due','बाकी वाले'],['clear','चुकता'],['soon','आज / कल डिलीवरी']].concat([...new Set(custs.map(c=>c.kind||'ग्राहक'))].length>1?[...new Set(custs.map(c=>c.kind||'ग्राहक'))].map(k=>['k:'+k,k]):[]).map(([f,n])=>`<button data-f="${f}" class="${flt===f?'kon':''}">${n}</button>`).join('')}</div><div class="kbody">${list}</div><button class="kfab" data-new="1">＋ ग्राहक जोड़ें</button>`;
   const q=$('#cq',R);if(hadF){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(_){}}
   q.oninput=()=>{q._auto=0;draw();const d=q.value.replace(/\D/g,'');if(d.length===10&&/^[\d\s+-]+$/.test(q.value.trim())&&!q._auto){const rs=build(q.value.trim());if(rs.some(r=>r.g.mob===d)){q._auto=1;go(d,rs.filter(r=>r.g.mob===d).length===1?rs.find(r=>r.g.mob===d).c.name:'')}}};
  };
@@ -2950,13 +2960,36 @@ function mkLookFrom(tp){saveCur();const l=newLookObj();const k=looks.filter(x=>x
 function pickCat(cb){
  const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3 style="letter-spacing:0">कौन-सा प्रोडक्ट जोड़ें?</h3><p class="sub">कैटेगरी चुनिए — उसकी नाप खुल जाएगी</p><div class="sc"><div class="kcat" id="kcat">${TPLS.map(t=>`<button class="kcb press" data-t="${esc(t.id)}"><i>${t.em}</i><b>${esc(t.name)}</b><small>₹${BASE} से</small></button>`).join('')}<button class="kcb press" data-t="__c" style="grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px"><i style="font-size:20px">➕</i><b>अपना कोई भी आइटम</b></button></div></div>`,{h:'66%',pop:false});
  $('#kcat',o).onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t==='__c'){o.close();return setTimeout(()=>{openCustomItem()},250)}if(!b)return;const t=tplOf(b.dataset.t);o.close();cb(t)}}
-function newLookTab(){pickCat(tp=>{mkLookFrom(tp);buildRows();paintTray();const L=$('#seli .list');L&&L.scrollTo({top:0});toast(tp.name+' जुड़ गया — उसकी नाप भरिए')})}
-function removeLookTab(i){if(looks.length<2)return;looks.splice(i,1);if(i<curLook)curLook--;else if(curLook>looks.length-1)curLook=looks.length-1;loadLook(looks[curLook]);applyLook(looks[curLook]);buildRows();paintTray();toast('प्रोडक्ट हटा दिया')}
+const cids=()=>{const a=[];looks.forEach(l=>{const c=l.cid||'_';if(!a.includes(c))a.push(c)});const me=cust.id||'_';if(!a.includes(me))a.unshift(me);return a};
+function fixCurCust(pc){if(!looks.length)return;let i=looks.findIndex(l=>l.cid===pc);if(i<0)i=Math.min(curLook,looks.length-1);curLook=i;const id=looks[i].cid;if(id&&id!=='_'&&id!==cust.id){const c=custs.find(x=>x.id===id);if(c)cust={...c}}}
+function switchCust(id){if(id===(cust.id||'_'))return;saveCur();const c=custs.find(x=>x.id===id),i=looks.findIndex(l=>l.cid===id);if(!c||i<0)return;cust={...c};curLook=i;loadLook(looks[i]);applyLook(looks[i]);buildRows();paintTray();const L=$('#seli .list');L&&L.scrollTo({top:0})}
+function addCustomer(){if(!custOK()){toast('पहले इस ग्राहक का नाम और मोबाइल भरिए');return openCust()}
+ const prev={...cust};custCb=()=>{custCb=null;const fresh={...cust};openCatalog(async m=>{await mkLookFromModel(m);paintTray();toast(fresh.name+' जुड़ गए — उनकी नाप भरिए')},()=>{cust=prev;paintTray()})};
+ openCust({add:true})}
+async function mkLookFromModel(m){if(m.lazy)await m.lazy();saveCur();await setModel(m,true);const l=newLookObj();l.name=m.name||l.name;looks.push(l);curLook=looks.length-1;loadLook(l);applyLook(l);buildRows();paintTray();const L=$('#seli .list');L&&L.scrollTo({top:0});return l}
+function openCatalog(cb,onCancel){
+ let picked=0,grp=null,cat='all';
+ const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3 style="letter-spacing:0">प्रोडक्ट चुनें</h3><div class="qdc kqc" id="kq1"></div><div class="qdc kqc" id="kq2"></div><div class="sc kqg" id="kqg"></div><button class="kq0 press" id="kq0">📏 सिर्फ नाप वाला प्रोडक्ट (बिना मॉडल)</button>`,{h:'92%',pop:false});
+ const c0=o.close;o.close=()=>{c0();if(!picked&&onCancel)onCancel()};$('.bd',o).onclick=o.close;o.querySelectorAll('[data-close]').forEach(b=>b.onclick=o.close);
+ const s2=()=>{try{return s2List()}catch(_){return[]}};
+ const items=()=>{const base=grp==='s2'?s2():allModels().filter(m=>!m.sys&&grpOfM(m)===(grp||grpOfM(curModel)));return cat==='all'?base:base.filter(m=>m.cat===cat)};
+ const draw=()=>{const g=grp||grpOfM(curModel);grp=g;
+  $('#kq1',o).innerHTML=GRPS.map(x=>`<button class="qdg ${g===x[0]?'on':''}" data-g="${x[0]}" title="${x[2]}">${x[1]}</button>`).join('')+(s2().length?`<button class="qdk ${g==='s2'?'on':''}" data-g="s2">सिस्टम 2</button>`:'');
+  $('#kq2',o).innerHTML=[['all','सभी']].concat(CATS.map(c=>[c[0],c[1]])).map(c=>`<button class="qdk ${cat===c[0]?'on':''}" data-k="${c[0]}">${c[1]}</button>`).join('');
+  const it=items();$('#kqg',o).innerHTML=it.length?it.map(m=>`<button class="kqp press" data-id="${m.id}"><div class="kqi"><img alt="" ${m.photo?`src="${m.photo}"`:`data-s2="${m.i}"`}></div><small>${esc(m.name)}</small></button>`).join(''):'<p class="qde">इस कैटेगरी में अभी मॉडल नहीं हैं</p>';
+  o.querySelectorAll('img[data-s2]').forEach(async im=>{const m=s2().find(x=>x.i==im.dataset.s2);if(m){await m.lazy();im.src=m.photo}})};
+ draw();try{loadSys().then(()=>draw())}catch(_){}
+ o.onclick=async e=>{const g=e.target.closest('[data-g]');if(g){grp=g.dataset.g;return draw()}const k=e.target.closest('[data-k]');if(k){cat=k.dataset.k;return draw()}
+  if(e.target.closest('#kq0')){picked=1;o.close();return pickCat(tp=>{cb({__tpl:tp})})}
+  const p=e.target.closest('.kqp');if(!p)return;const m=findModel(p.dataset.id);if(!m)return;picked=1;o.close();await cb(m)}}
+function startProduct(cb){openCatalog(async m=>{if(m.__tpl){mkLookFrom(m.__tpl);buildRows();paintTray();return}await mkLookFromModel(m);cb&&cb()})}
+function newLookTab(){startProduct(()=>toast('नया प्रोडक्ट जुड़ा — उसकी नाप भरिए'))}
+function removeLookTab(i){if(looks.length<2)return;const rc=looks.splice(i,1)[0].cid;if(i<curLook)curLook--;else if(curLook>looks.length-1)curLook=looks.length-1;fixCurCust(rc);loadLook(looks[curLook]);applyLook(looks[curLook]);buildRows();paintTray();toast('प्रोडक्ट हटा दिया')}
 function saveCur(){const l=looks[curLook];if(!l||!$('#seli'))return;l.f={steps:steps.map(s=>({...s})),vals:{...vals},designs:{...designs},notes,imgs:imgs.slice(),curSize,addons:{...addons},adc:ADD.filter(a=>a[0][0]==='c').map(a=>a.slice())}}
 function loadLook(l){const f=l.f;curTplId=l.tpl||'suit';steps=f.steps.map(s=>({...s}));vals={...f.vals};designs={...f.designs};notes=f.notes;imgs=f.imgs.slice();curSize=f.curSize;addons={...f.addons};ADD=ADD.filter(a=>a[0][0]!=='c').concat(f.adc.map(a=>a.slice()))}
 function applyLook(l){const go=()=>{fab=l.fab.slice();fabNames=l.fabNames.slice();zoom=l.zoom.slice();rot=(l.rot||[0,0,0]).slice();ox=(l.ox||[0,0,0]).slice();oy=(l.oy||[0,0,0]).slice();fabName=l.fabName;if(cx&&orig){render();$('#chips')&&mark()}};
  if(l.modelId!==curModel.id){const m=findModel(l.modelId);if(m)return setModel(m,true).then(go)}go()}
-function newLookObj(){const tp=tplOf(curModel.tpl||tplFor(curModel.cat).id);return{id:'L'+Date.now()+Math.random().toString(36).slice(2,5),name:`${catName(curModel.cat)} ${cart.length+looks.length+1}`,thumb:thumb(),fab:fab.slice(),fabNames:fabNames.slice(),zoom:zoom.slice(),rot:rot.slice(),ox:ox.slice(),oy:oy.slice(),fabName,modelId:curModel.id,tpl:tp.id,f:{steps:stepsFromTpl(tp),vals:{},designs:{},notes:'',imgs:[],curSize:'',addons:{},adc:[]}}}
+function newLookObj(){const tp=tplOf(curModel.tpl||tplFor(curModel.cat).id);return{id:'L'+Date.now()+Math.random().toString(36).slice(2,5),cid:cust.id||'_',name:`${catName(curModel.cat)} ${cart.length+looks.length+1}`,thumb:thumb(),fab:fab.slice(),fabNames:fabNames.slice(),zoom:zoom.slice(),rot:rot.slice(),ox:ox.slice(),oy:oy.slice(),fabName,modelId:curModel.id,tpl:tp.id,f:{steps:stepsFromTpl(tp),vals:{},designs:{},notes:'',imgs:[],curSize:'',addons:{},adc:[]}}}
 function addLook(silent){
  if(!cv||!orig)return;
  const l=newLookObj();looks.push(l);
@@ -3279,7 +3312,7 @@ function openGrid(){
  const phDraw=()=>{$('#gpr',o).innerHTML=imgs.map((m,i)=>`<span class="gps"><img src="${m}" alt=""><i data-pd="${i}">✕</i></span>`).join('')+'<label class="gpa">🖼<small>प्रोडक्ट फोटो</small><input type="file" accept="image/*" multiple hidden id="gpf"></label>'};
  const syncThumb=()=>{const l=looks[curLook];if(l&&imgs.length)l.thumb=imgs[0];try{paintTray()}catch(_){}tabsDraw()};
  const swTab=fn=>{saveCur();fn();loadLook(looks[curLook]);applyLook(looks[curLook]);buildRows();try{paintTray()}catch(_){}gdraw();phDraw();tabsDraw()};
- $('#gtabs',o).onclick=e=>{const b=e.target.closest('[data-lt]');if(!b)return;const v=b.dataset.lt;if(v==='+'){pickCat(tp=>{mkLookFrom(tp);buildRows();try{paintTray()}catch(_){}gdraw();phDraw();tabsDraw();toast(tp.name+' जुड़ गया — उसकी नाप भरिए')});return}const i=+v;if(i===curLook)return;swTab(()=>{curLook=i});toast(looks[i].name+' की नाप')};
+ $('#gtabs',o).onclick=e=>{const b=e.target.closest('[data-lt]');if(!b)return;const v=b.dataset.lt;if(v==='+'){openCatalog(async m=>{if(m.__tpl)mkLookFrom(m.__tpl);else await mkLookFromModel(m);buildRows();try{paintTray()}catch(_){}gdraw();phDraw();tabsDraw()});return}const i=+v;if(i===curLook)return;swTab(()=>{curLook=i});toast(looks[i].name+' की नाप')};
  o.addEventListener('change',async e=>{if(e.target.id!=='gpf')return;for(const f of e.target.files)imgs.push(await readSmall(f));phDraw();syncThumb();toast('फोटो जुड़ गई ✓')});
  o.addEventListener('click',e=>{const d=e.target.closest('[data-pd]');if(d){imgs.splice(+d.dataset.pd,1);phDraw();syncThumb()}});
  $('#gSv',o).onclick=()=>{saveCur();tabsDraw();toast('सेव हो गया ✓ — '+((looks[curLook]||{}).name||'')+(looks.length>1?' ('+looks.length+' प्रोडक्ट)':''))};
@@ -4151,7 +4184,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.5';
+const APP_VER='2026-12-05.6';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
