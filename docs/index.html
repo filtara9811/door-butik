@@ -1122,6 +1122,13 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .csr .knew{border:1.5px dashed #c9bfcb;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700;width:100%;font-family:inherit;color:#1f1d23;text-align:left;background:#fff}
 .dupb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#f1ecf2;color:#5A1157;font-style:normal;font-size:13px;font-weight:800;margin-left:6px;vertical-align:middle;cursor:pointer}
 .gadd{display:flex;gap:8px;margin-top:10px}.gadd input{flex:1;border:1.5px solid #e6dde8;border-radius:14px;padding:10px 12px;font:600 14px inherit}.gadd button{border:0;border-radius:14px;background:#5A1157;color:#fff;font:800 14px inherit;padding:0 16px}
+
+.bbar{transition:transform .3s,opacity .3s,width .3s!important}.bbar.bhide{transform:translateY(150%);opacity:0;pointer-events:none}
+#seli .chips3{flex-wrap:wrap}#seli .cchip,#seli .pchip{flex:1 1 46%;height:auto;min-height:52px;padding:6px 10px 6px 8px}#seli .ctx b,#seli .ctx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word}
+.gq .gln{flex:1;width:auto;min-width:0;text-align:left;border:0;border-bottom:1.5px dashed #d9c9dc;border-radius:0;padding:8px 2px;font:600 14px 'Noto Sans Devanagari',sans-serif;color:#5A1157;background:transparent;box-shadow:none}.gq .gln:focus{border-bottom-color:#5A1157;box-shadow:none}
+.gq .gimg{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px dashed #cdbad0;background:#faf6fb;font-size:15px;overflow:hidden;padding:0;display:grid;place-items:center}.gq .gimg img{width:100%;height:100%;object-fit:cover}
+.gq .gplus{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#f1ecf2;color:#5A1157;font:800 17px/1 sans-serif;padding:0}
+.gq .gx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#fbeaea;color:#c0392b;font:800 13px/1 sans-serif;padding:0}
 </style>
 </head>
 <body>
@@ -1501,7 +1508,7 @@ function showForm(){
   </div>
   <div class="nb3"><div class="t" id="nt">नोट लिखें…</div><button class="press" id="clip" aria-label="अटैच">📎</button><button class="press mic" id="mic" aria-label="वॉइस नोट">${MIC(20)}</button></div></div></div>
  <div class="bbar" id="bbar"><button class="bmn press" id="bmn" aria-label="छोटा करें">⌄</button><div class="bth" id="bth"></div><div class="bin" id="bin"></div><div class="bsw" id="bsw"><span class="bsl" id="bn">‹ ऑर्डर</span><span class="bsr" id="fc">कार्ट ›</span><b class="bkn" id="bkn" aria-label="खींचें">⇄</b></div><i class="bbd" id="bbd"></i></div><button class="ocf press" id="ocf" aria-label="फोटो से नाप भरें">📷</button></div>`);
- buildRows();$('#mdx').onclick=closeDrop;$('#airab').onclick=airaToggle;$('#airag').onclick=airaSettings;
+ buildRows();{const L=$('#seli .list'),B=$('#bbar');let lt=0;if(L&&B)L.addEventListener('scroll',()=>{const t=L.scrollTop,d=t-lt;if(Math.abs(d)<6)return;B.classList.toggle('bhide',d>0&&t>50);lt=t},{passive:true})}$('#mdx').onclick=closeDrop;$('#airab').onclick=airaToggle;$('#airag').onclick=airaSettings;
  $('#rows').onclick=e=>{const xg=e.target.closest('[data-xg]');if(xg)return xg.dataset.xg==='share'?shareMeasForm():xg.dataset.xg==='ocr'?openOcr():openGrid();if(e.target.closest('[data-add]'))return openNamePicker(null);const a=e.target.closest('[data-act]');if(!a)return;const rw=a.closest('.row'),id=rw.dataset.id;cur=id;if(a.dataset.act==='dup')return openNamePicker(null,id);if(a.dataset.act==='tape')return rw.classList.contains('lock')?toast('पहले ऊपर की नाप भरें 🔒'):openTape();a.dataset.act==='guide'?openGuide():openVar()};
  $('#rows').oninput=e=>{const id=e.target.closest('.row').dataset.id;vals[id]=e.target.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');refresh()};
  $('#pf').onclick=openCust;$('#pc').onclick=openLooks;$('#addc').onclick=openAdd;$('#clip').onclick=openAttach;$('#nt').onclick=openMedia;$('#mic').onclick=openMedia;
@@ -3145,10 +3152,13 @@ function openOcr(){let mode=LS('db_tpl_last')?'tp':'any';
  o._test=l=>{list=l;draw()};window._ocrSheet=o}
 function openGrid(){
  const o=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><h3>⊞ सारी नाप एक साथ</h3><p class="sub2">एक्सेल की तरह — ऊपर से नीचे भरते जाइए, कीबोर्ड के "अगला" से अगली लाइन पर जाएँगे। खाली छोड़ना हो तो खाली छोड़ दें, ✕ के लिए "x" लिखें।</p><div class="gtb"><button class="btn press" id="gOcr">📷 फोटो से भरें</button></div><div class="grd" id="grd"></div><div class="gadd"><input id="gNn" placeholder="नया बॉक्स — नाम लिखें (जैसे हाफ लेंथ)" autocomplete="off"><button id="gNa">＋ बॉक्स</button></div><button class="btn gold press" id="gOk">✓ हो गया</button>`,{h:'94%',pop:false});
- const g=$('#grd',o);const gdraw=()=>{g.innerHTML=steps.map((st,i)=>`<label class="gq"><span>${esc(st.h)}</span><input data-g="${st.id}" inputmode="decimal" enterkeyhint="${i===steps.length-1?'done':'next'}" value="${vals[st.id]==='✕'?'x':esc(vals[st.id]||'')}" placeholder="—"><em>inch</em></label>`).join('');
+ const g=$('#grd',o);const gdraw=()=>{g.innerHTML=steps.map((st,i)=>{const im=metaOf(st.h).img||(st.gd&&st.gd.img)||'';return `<div class="gq"><button class="gimg" data-gi="${st.id}" aria-label="फोटो लगाएँ">${im?`<img src="${im}" alt="">`:'🖼'}</button><input class="gln" data-gl="${st.id}" value="${esc(st.h)}" enterkeyhint="next" autocomplete="off" aria-label="नाप का नाम"><input data-g="${st.id}" inputmode="decimal" enterkeyhint="${i===steps.length-1?'done':'next'}" value="${vals[st.id]==='✕'?'x':esc(vals[st.id]||'')}" placeholder="—"><em>inch</em><button class="gplus" data-gp="${st.id}" aria-label="एक और कार्ड">＋</button></div>`}).join('');
  const ins=[...g.querySelectorAll('input')];
  ins.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ins[i+1]||el).focus();if(!ins[i+1])el.blur()}}))};gdraw();
  const gAdd=()=>{const n=$('#gNn',o).value.trim();if(!n)return toast('बॉक्स का नाम लिखें');if(steps.some(x=>x.h.toLowerCase()===n.toLowerCase()))return toast(n+' पहले से है');const m=metaOf(n);steps.push({id:'c'+Date.now()+Math.floor(Math.random()*99),h:n,i:m.ic||iconFor(n)});bankSave(n);$('#gNn',o).value='';gdraw();buildRows();toast(n+' जुड़ गई ✓');const ii=[...g.querySelectorAll('input')];ii[ii.length-1]&&ii[ii.length-1].focus()};
+ g.addEventListener('change',e=>{const el=e.target,id=el.dataset.gl;if(!id)return;const st=steps.find(x=>x.id===id);if(!st)return;const n=el.value.trim();if(!n){el.value=st.h;return}if(n===st.h)return;if(steps.some(x=>x!==st&&x.h.toLowerCase()===n.toLowerCase())){toast(n+' पहले से है');el.value=st.h;return}st.h=n;bankSave(n);buildRows();toast('नाम बदल गया ✓')});
+ g.addEventListener('click',e=>{let b;if((b=e.target.closest('[data-gi]'))){const st=steps.find(x=>x.id===b.dataset.gi);if(!st)return;pickFile(u=>{metaSave(st.h,{img:u});st.gd={...(st.gd||{}),img:u};gdraw();buildRows();toast('फोटो लग गई ✓')});return}
+  if((b=e.target.closest('[data-gp]'))){const ai=steps.findIndex(x=>x.id===b.dataset.gp);if(ai<0)return;let k=2,n='नई नाप';while(steps.some(x=>x.h===n))n='नई नाप '+(k++);const id='c'+Date.now()+Math.floor(Math.random()*99);steps.splice(ai+1,0,{id,h:n,i:'📏'});gdraw();buildRows();const li=g.querySelector('[data-gl="'+id+'"]');if(li){li.focus();li.select()}}});
  $('#gNa',o).onclick=gAdd;$('#gNn',o).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAdd()}};
  g.addEventListener('input',e=>{const el=e.target,id=el.dataset.g;if(!id)return;let v=el.value.trim();if(/^[xX✕]$/.test(v)){vals[id]='✕';return}v=toAsc(v).replace(/,/g,'.');const n=numOf(v);if(v===''){delete vals[id]}else if(/^\d+(\.\d*)?$/.test(v))vals[id]=v;refresh()});
  $('#gOk',o).onclick=()=>{o.close();refresh()};$('#gOcr',o).onclick=()=>{o.close();setTimeout(openOcr,250)};
@@ -4016,7 +4026,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-04.2';
+const APP_VER='2026-12-04.3';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
