@@ -961,6 +961,18 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 
 /* v38 role + dashboard */
 [data-role=customer] .ocf,[data-role=customer] .pnl{display:none!important}
+#lgn{position:absolute;inset:0;z-index:99999;background:linear-gradient(165deg,#6d1769 0%,#3a0b37 70%,#1f0620);overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px}
+.lgb{position:relative;background:#fff;border-radius:30px;padding:26px 20px 22px;width:100%;max-width:370px;box-shadow:0 24px 70px rgba(0,0,0,.5);text-align:center}.lgb h2{margin:4px 0 4px;color:#5A1157;font:800 21px 'Noto Sans Devanagari',sans-serif}.lgb>p{margin:0 0 16px;color:#6b5b6e;font:500 13px/1.55 'Noto Sans Devanagari',sans-serif}.lgb>p b{color:#B8860B}
+.lgl{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(145deg,#FFD25A,#FFB800);display:grid;place-items:center;font-size:30px}.lgsp{animation:qmsp 3s linear infinite}
+.lgbk{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:#F4EDF5;color:#5A1157;font:800 18px sans-serif}
+.lgf{display:flex;align-items:center;gap:8px;border:1.5px solid #e5d5e6;border-radius:16px;padding:0 12px;margin-bottom:10px;background:#faf6fb;text-align:left}.lgf span{font:700 15px sans-serif;color:#5A1157;flex:none}.lgf input{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;font:600 15px 'Noto Sans Devanagari',sans-serif;outline:0;color:#2f2233}
+.lgo{width:100%;border:1.5px solid #e5d5e6;border-radius:16px;background:#faf6fb;padding:13px;text-align:center;font:800 26px 'Plus Jakarta Sans',sans-serif;letter-spacing:10px;outline:0;color:#5A1157;margin-bottom:8px}
+.lgp{width:100%;margin-top:8px;border:0;border-radius:24px;padding:14px;background:linear-gradient(180deg,#7a2a77,#5A1157);color:#fff;font:800 15px 'Noto Sans Devanagari',sans-serif}.lgp:disabled{opacity:.6}
+.lge{min-height:18px;color:#D32F2F;font:600 12.5px 'Noto Sans Devanagari',sans-serif;margin:2px 0}.lgad{display:block;width:100%;margin-top:6px;border:0;background:none;color:#8b7d8e;font:600 12.5px 'Noto Sans Devanagari',sans-serif;padding:8px}
+.lgs{text-align:left}.lgcl{font:700 12px 'Noto Sans Devanagari',sans-serif;color:#6b5b6e;margin:2px 0 5px}.lgch{display:flex;gap:8px;margin-bottom:10px}.lgch button{flex:1;border:1.5px solid #e5d5e6;border-radius:14px;background:#faf6fb;padding:10px 4px;font:700 13px 'Noto Sans Devanagari',sans-serif;color:#4b3b4f}.lgch button.on{border-color:#5A1157;background:#5A1157;color:#fff}
+.lgls{max-height:52vh;overflow-y:auto;text-align:left}.lgu{display:flex;gap:8px;align-items:center;border:1.5px solid #eee1ee;border-radius:16px;padding:10px;margin-bottom:8px}.lgu>div:first-child{flex:1;min-width:0}.lgu b{display:block;font:800 14px 'Noto Sans Devanagari',sans-serif;color:#2f2233}.lgu small{display:block;font:500 11.5px 'Noto Sans Devanagari',sans-serif;color:#8b7d8e}.lgu em{font:700 11px 'Noto Sans Devanagari',sans-serif;font-style:normal;color:#B8860B}.lgu em.active{color:#1E9E4B}.lgu em.rejected{color:#D32F2F}
+.lgub{display:flex;flex-direction:column;gap:5px}.lgub button{border:0;border-radius:12px;background:#1E9E4B;color:#fff;padding:7px 10px;font:700 12px 'Noto Sans Devanagari',sans-serif}.lgub button.no{background:#F8E2DD;color:#D32F2F}
+.lgo2{margin-left:auto;border:0;border-radius:14px;background:#F8E2DD;color:#D32F2F;padding:7px 12px;font:700 12px 'Noto Sans Devanagari',sans-serif}.pnl[hidden]{display:none!important}
 #rolep{position:absolute;inset:0;z-index:99999;background:rgba(40,8,38,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .rpb{background:#fff;border-radius:30px;padding:24px 20px;width:100%;max-width:360px;box-shadow:0 24px 70px rgba(0,0,0,.45)}.rpb h2{margin:0 0 4px;color:#5A1157;font:800 20px 'Noto Sans Devanagari',sans-serif;text-align:center}.rpb>p{margin:0 0 16px;text-align:center;color:#6b5b6e;font:500 13px 'Noto Sans Devanagari',sans-serif}
 .rpc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:20px;border:1.5px solid #e5d5e6;margin-bottom:10px;background:#faf6fb}.rpc.v{background:#5A1157;color:#fff;border-color:#5A1157}.rpc span{font-size:30px}.rpc b{display:block;font:700 15px 'Noto Sans Devanagari',sans-serif}.rpc small{display:block;font:500 11.5px 'Noto Sans Devanagari',sans-serif;opacity:.8;margin-top:2px}.rpn{display:block;text-align:center;color:#8b7d8e;font-size:11px;margin-top:4px}
@@ -3130,13 +3142,56 @@ let ROLE=LS('db_role')||null;
 const isV=()=>ROLE==='vendor';
 function setRole(r){ROLE=r;LS('db_role',r);document.documentElement.dataset.role=r||'customer'}
 document.documentElement.dataset.role=ROLE||'customer';
-function rolePicker(){if(ROLE||document.getElementById('rolep'))return;
- const d=document.createElement('div');d.id='rolep';d.innerHTML=`<div class="rpb"><h2>Door Butik में स्वागत है</h2><p>आप इस ऐप को किस तरह इस्तेमाल करेंगे?</p>
- <button class="rpc press" data-r="customer"><span>👤</span><div><b>मैं ग्राहक हूँ</b><small>नाप भरूँ, मॉडल और कपड़ा चुनूँ, ऑर्डर दूँ</small></div></button>
- <button class="rpc v press" data-r="vendor"><span>🧵</span><div><b>मैं वेंडर / बुटीक हूँ</b><small>ऑर्डर डैशबोर्ड, कैलेंडर, मेन्यू और टेम्पलेट एडिट, रिक्वेस्ट स्वीकार, OCR</small></div></button><small class="rpn">बाद में मेन्यू → "मैं हूँ" से बदल सकते हैं</small></div>`;
- d.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;setRole(b.dataset.r);d.remove();try{showHome()}catch(_){}};
- const host=document.querySelector('.phone')||document.body;host.append(d)}
-setTimeout(rolePicker,900);
+let SESS=LS('db_sess')||null;
+function logout(){LS('db_sess',null);try{localStorage.removeItem('db_role')}catch(_){}ROLE=null;SESS=null;document.documentElement.dataset.role='customer';loginFlow()}
+function enterApp(u){SESS={id:u.id,role:u.role,name:u.name,mobile:u.mobile,shop:u.shop||'',status:u.status};LS('db_sess',SESS);setRole(u.role);
+ if(u.role==='vendor'){prof=Object.assign({},prof,{name:u.shop||prof.name,owner:u.name,mobile:u.mobile});LS('db_prof',prof)}
+ else{try{if(cust&&typeof cust==='object'){if(!cust.name)cust.name=u.name;if(!cust.mobile)cust.mobile=u.mobile}}catch(_){}}
+ const d=document.getElementById('lgn');if(d)d.remove();try{showHome()}catch(_){}try{refreshAv()}catch(_){}toast('स्वागत है, '+u.name+' 🙏')}
+function loginFlow(){if(ROLE||document.getElementById('lgn'))return;
+ const d=document.createElement('div');d.id='lgn';(document.querySelector('.phone')||document.body).append(d);
+ const st={role:'',mobile:'',gender:'',key:''},q=x=>d.querySelector(x),card=h=>{d.innerHTML=`<div class="lgb">${h}</div>`},err=m=>{const e=q('.lge');if(e)e.textContent=m||''};
+ const NET='इंटरनेट जाँचकर फिर कोशिश करें';
+ const busy=(b,on)=>{if(b){b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?'⏳ रुकिए…':b.dataset.t}};
+ const handle=u=>{if(u.role==='vendor'&&u.status==='pending')return sWait(u);if(u.status==='rejected')return sRej();enterApp(u)};
+ const sRole=()=>{st.role='';card(`<div class="lgl">🧵</div><h2>Door Butik</h2><p>आप कौन हैं?</p>
+  <button class="rpc press" data-r="customer"><span>👤</span><div><b>मैं ग्राहक हूँ</b><small>नाप भरूँ, मॉडल और कपड़ा चुनूँ, ऑर्डर दूँ</small></div></button>
+  <button class="rpc v press" data-r="vendor"><span>🧵</span><div><b>मैं वेंडर / बुटीक हूँ</b><small>ऑर्डर, कारीगर, खाता, दुकान पर डिज़ाइन दिखाना</small></div></button>
+  <button class="lgad press" data-ad="1">🛡 एडमिन</button>`);
+  d.onclick=e=>{const b=e.target.closest('[data-r]');if(b){st.role=b.dataset.r;return sMob()}if(e.target.closest('[data-ad]'))sAdmin()}};
+ const sMob=()=>{card(`<button class="lgbk" data-bk aria-label="वापस">←</button><div class="lgl">${st.role==='vendor'?'🧵':'👤'}</div><h2>${st.role==='vendor'?'वेंडर लॉगिन':'ग्राहक लॉगिन'}</h2><p>अपना मोबाइल नंबर डालें</p>
+  <label class="lgf"><span>+91</span><input id="lgm" type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 अंक का मोबाइल" value="${esc(st.mobile)}"></label><div class="lge"></div><button class="lgp press" id="lgg">OTP भेजें</button>`);
+  const i=q('#lgm');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,10)};
+  d.onclick=e=>{if(e.target.closest('[data-bk]'))return sRole();if(e.target.closest('#lgg')){if(i.value.length!==10)return err('10 अंक का मोबाइल नंबर लिखें');st.mobile=i.value;sPin()}}};
+ const sPin=()=>{card(`<button class="lgbk" data-bk aria-label="वापस">←</button><div class="lgl">🔐</div><h2>PIN डालें</h2><p>+91 ${st.mobile} पर आया OTP / PIN डालें<br><b>अभी डेमो: 123 डालें</b></p>
+  <input id="lgo" class="lgo" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • •"><div class="lge"></div><button class="lgp press" id="lgg">पुष्टि करें</button>`);
+  const i=q('#lgo');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6)};setTimeout(()=>i.focus(),200);
+  d.onclick=async e=>{if(e.target.closest('[data-bk]'))return sMob();const b=e.target.closest('#lgg');if(!b)return;if(!/^123/.test(i.value))return err('PIN गलत है — डेमो में 123 डालें');busy(b,true);
+   try{const u=await brpc('db_login',{p_role:st.role,p_mobile:st.mobile});busy(b,false);u?handle(u):sSign()}catch(_){busy(b,false);err(NET)}}};
+ const sSign=()=>{const V=st.role==='vendor';card(`<button class="lgbk" data-bk aria-label="वापस">←</button><h2>नया खाता बनाएँ</h2><p>${V?'बुटीक की जानकारी भरें — एडमिन की मंज़ूरी के बाद पैनल खुलेगा':'बस एक बार अपनी जानकारी भरें'}</p><div class="lgs">
+  <label class="lgf"><span>📱</span><input value="+91 ${st.mobile}" readonly></label>
+  <label class="lgf"><span>👤</span><input id="sn" name="name" autocomplete="name" placeholder="आपका पूरा नाम"></label>
+  <div class="lgcl">जेंडर</div><div class="lgch" id="sg"><button data-g="पुरुष">👨 पुरुष</button><button data-g="महिला">👩 महिला</button><button data-g="अन्य">🧑 अन्य</button></div>
+  <div class="lgcl">जन्मतिथि</div><label class="lgf"><span>🎂</span><input id="sd" type="date" name="bday" autocomplete="bday" max="${iso(new Date())}"></label>
+  <label class="lgf"><span>✉️</span><input id="se" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ईमेल आईडी" autocapitalize="off"></label>
+  ${V?`<label class="lgf"><span>🏪</span><input id="ss" name="organization" autocomplete="organization" placeholder="बुटीक / दुकान का नाम"></label><label class="lgf"><span>📍</span><input id="sc" name="city" autocomplete="address-level2" placeholder="शहर"></label>`:''}</div><div class="lge"></div><button class="lgp press" id="lgg">${V?'आवेदन भेजें':'खाता बनाएँ'}</button>`);
+  d.onclick=async e=>{if(e.target.closest('[data-bk]'))return sRole();const g=e.target.closest('[data-g]');if(g){st.gender=g.dataset.g;q('#sg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===g));return}
+   const b=e.target.closest('#lgg');if(!b)return;const n=q('#sn').value.trim(),em=q('#se').value.trim(),sh=V?q('#ss').value.trim():'';
+   if(n.length<2)return err('नाम लिखें');if(!st.gender)return err('जेंडर चुनें');if(em&&!/^\S+@\S+\.\S+$/.test(em))return err('ईमेल सही लिखें');if(V&&sh.length<2)return err('बुटीक का नाम लिखें');
+   busy(b,true);try{const u=await brpc('db_signup',{p_role:st.role,p_name:n,p_mobile:st.mobile,p_gender:st.gender,p_dob:q('#sd').value||null,p_email:em,p_shop:sh,p_city:V?q('#sc').value.trim():''});busy(b,false);handle(u)}catch(_){busy(b,false);err(NET)}}};
+ const sWait=u=>{card(`<div class="lgl lgsp">⏳</div><h2>मंज़ूरी का इंतज़ार</h2><p>${esc(u.shop||'आपका बुटीक')} का आवेदन भेज दिया गया है।<br>एडमिन मंज़ूर करेगा तब वेंडर पैनल खुलेगा।</p><div class="lge"></div><button class="lgp press" id="lgg">🔄 स्थिति जाँचें</button><button class="lgad press" data-bk>← वापस</button>`);
+  const chk=async(show)=>{try{const x=await brpc('db_me',{p_id:u.id});if(!x)return;if(x.status==='active')return enterApp(x);if(x.status==='rejected')return sRej();if(show)err('अभी मंज़ूरी बाकी है…')}catch(_){if(show)err(NET)}};
+  const tm=setInterval(()=>{if(!document.body.contains(d)||!q('.lgsp')){clearInterval(tm);return}chk(false)},6000);
+  d.onclick=e=>{if(e.target.closest('[data-bk]')){clearInterval(tm);return sRole()}if(e.target.closest('#lgg'))chk(true)}};
+ const sRej=()=>{card(`<div class="lgl">🚫</div><h2>आवेदन मंज़ूर नहीं हुआ</h2><p>कृपया एडमिन से संपर्क करें।</p><button class="lgad press" data-bk>← वापस</button>`);d.onclick=e=>{if(e.target.closest('[data-bk]'))sRole()}};
+ const sAdmin=()=>{card(`<button class="lgbk" data-bk aria-label="वापस">←</button><div class="lgl">🛡</div><h2>एडमिन</h2><p>एडमिन कोड डालें</p><input id="ak" class="lgo" type="password" autocomplete="off" placeholder="कोड"><div class="lge"></div><button class="lgp press" id="lgg">खोलें</button>`);
+  d.onclick=async e=>{if(e.target.closest('[data-bk]'))return sRole();const b=e.target.closest('#lgg');if(!b)return;st.key=q('#ak').value.trim();busy(b,true);try{const L=await brpc('db_admin_list',{p_key:st.key});busy(b,false);sList(L)}catch(x){busy(b,false);err(/denied/.test(x.message)?'कोड गलत है':NET)}}};
+ const sList=L=>{const SB={pending:'⏳ इंतज़ार',active:'✅ मंज़ूर',rejected:'🚫 मना'};
+  card(`<button class="lgbk" data-bk aria-label="बाहर">←</button><h2>वेंडर आवेदन</h2><p>${L.length} वेंडर</p><div class="lgls">${L.map(u=>`<div class="lgu"><div><b>${esc(u.shop||'—')}</b><small>${esc(u.name)} · ${esc(u.mobile)}${u.city?' · '+esc(u.city):''}</small><em class="${u.status}">${SB[u.status]}</em></div><div class="lgub">${u.status!=='active'?`<button data-s="active" data-id="${u.id}">✔ मंज़ूर</button>`:''}${u.status!=='rejected'?`<button class="no" data-s="rejected" data-id="${u.id}">✖ मना</button>`:''}</div></div>`).join('')||'<p>अभी कोई आवेदन नहीं</p>'}</div>`);
+  d.onclick=async e=>{if(e.target.closest('[data-bk]'))return sRole();const b=e.target.closest('[data-s]');if(!b)return;busy(b,true);try{await brpc('db_admin_set',{p_key:st.key,p_id:b.dataset.id,p_status:b.dataset.s});sList(await brpc('db_admin_list',{p_key:st.key}));toast('हो गया ✓')}catch(_){busy(b,false);toast(NET)}}};
+ sRole()}
+{const lw=setInterval(()=>{if(ROLE){clearInterval(lw);return}if(document.querySelector('.home')&&!document.querySelector('#sp')){clearInterval(lw);setTimeout(loginFlow,300)}},300)}
+if(SESS&&SESS.role==='vendor')setTimeout(()=>{brpc('db_me',{p_id:SESS.id}).then(u=>{if(u&&u.status!=='active'){toast('आपका वेंडर खाता सक्रिय नहीं है');logout()}}).catch(()=>{})},4000);
 const WD2=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],MN2=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
 const oDone=o=>o.fs==='done'||o.stage>=6,oPcs=o=>o.pieces.reduce((a,p)=>a+(p.qty||1),0),oDue=o=>(o.cust&&o.cust.due)||'',oMade=o=>o.times&&o.times[0]?iso(new Date(o.times[0])):'';
 const kfmt=v=>v>=100000?(v/100000).toFixed(1).replace(/\.0$/,'')+'L':v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'k':String(v);
@@ -4311,21 +4366,22 @@ async function ensureTid(o){if(o.tid)return o.tid;const sh=await shopAuth(),out=
 let _ta=null;window.trackAll=()=>{clearTimeout(_ta);_ta=setTimeout(()=>orders.forEach(o=>o.tid&&trackSync(o)),1500)};
 /* ---------- PROFILE MENU (drawer) ---------- */
 let prof=LS('db_prof')||{name:'Door Butik',owner:'',mobile:'',photo:''},notifOn=LS('db_notif')!==false;
-const profIni=()=>esc((prof.owner||prof.name||'D')[0].toUpperCase());
+const profIni=()=>esc((!isV()&&SESS&&SESS.name?SESS.name:(prof.owner||prof.name||'D'))[0].toUpperCase());
 function navAv(){return `<span class="nav-av" style="background-image:${prof.photo?`url(${prof.photo})`:'none'}">${prof.photo?'':profIni()}</span>`}
 function basketBtn(){return `<button class="bkb press" aria-label="बास्केट"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>${bdg(cart.length)}</button>`}
-function refreshAv(){document.querySelectorAll('.nav-av,.dav').forEach(a=>{a.style.backgroundImage=prof.photo?`url(${prof.photo})`:'none';a.textContent=prof.photo?'':(prof.owner||prof.name||'D')[0].toUpperCase()})}
+function refreshAv(){document.querySelectorAll('.nav-av,.dav').forEach(a=>{a.style.backgroundImage=prof.photo?`url(${prof.photo})`:'none';a.textContent=prof.photo?'':profIni()})}
 function closeMenu(cb){const d=$('#drw');if(!d)return cb&&cb();d.classList.add('out');setTimeout(()=>{d.remove();cb&&cb()},260)}
 function openMenu(){
  if($('#drw'))return;
  const V=isV(),it=[['prof','👤','मेरी प्रोफाइल'],['orders','📦',V?'ऑर्डर डैशबोर्ड':'My Orders',orders.filter(o=>o.stage<6).length],...(V?[['vreq','📥','रिक्वेस्ट स्वीकार करें',flowCount('vendor')],['vmodels','🗂️','मेन्यू / मॉडल'],['vtpl','📏','नाप टेम्पलेट'],['vacc','🪢','सामान और रेट']]:[]),['cart','🛍️','बास्केट',cart.length],['custs','👥',V?'सेव ग्राहक':'मेरी फैमिली',custs.length],['sizes','📏','साइज़ चार्ट'],...(V?[['coupons','🏷️','कूपन और ऑफ़र']]:[]),['notif','🔔','नोटिफिकेशन'],['share','📤','ऐप शेयर करें'],['help','🎧','सहायता'],...(V?[['reset','🗑️','डेमो डेटा रीसेट']]:[])];
  const d=document.createElement('div');d.id='drw';
- d.innerHTML=`<div class="dbd"></div><button class="dx press" aria-label="बंद करें">✕</button><aside class="dpn"><div class="dhd"><span class="dav" data-k="prof" style="background-image:${prof.photo?`url(${prof.photo})`:'none'}">${prof.photo?'':profIni()}</span><div class="dnm"><b>${esc(prof.name)}</b><small>${esc(prof.owner||'बुटीक मालिक')}${prof.mobile?' · 📱 '+esc(prof.mobile):''}</small></div></div>
- <div class="dlist"><div class="pnl"><button class="pnb press" data-k="admin"><span>🛡️</span><b>एडमिन पैनल</b>${flowCount('admin')?`<i>${flowCount('admin')}</i>`:''}</button><button class="pnb press" data-k="vendor"><span>🧵</span><b>वेंडर पैनल</b>${flowCount('vendor')?`<i>${flowCount('vendor')}</i>`:''}</button><button class="pnb press" data-k="delivery"><span>🚴</span><b>डिलीवरी पैनल</b>${flowCount('delivery')?`<i>${flowCount('delivery')}</i>`:''}</button></div><div class="dset"><div class="dsr2"><span>🧑‍💼</span><b>मैं हूँ</b><div class="seg" id="sgR"><button data-ro="customer" class="${!V?'on':''}">👤 ग्राहक</button><button data-ro="vendor" class="${V?'on':''}">🧵 वेंडर</button></div></div><div class="dsr2"><span>🌗</span><b>थीम</b><div class="seg" id="sgT"><button data-th="light" class="${theme==='light'?'on':''}">☀️ लाइट</button><button data-th="dark" class="${theme==='dark'?'on':''}">🌙 डार्क</button></div></div>
+ d.innerHTML=`<div class="dbd"></div><button class="dx press" aria-label="बंद करें">✕</button><aside class="dpn"><div class="dhd"><span class="dav" data-k="prof" style="background-image:${prof.photo?`url(${prof.photo})`:'none'}">${prof.photo?'':profIni()}</span><div class="dnm"><b>${esc(!V&&SESS?SESS.name:prof.name)}</b><small>${V?esc(prof.owner||'बुटीक मालिक')+(prof.mobile?' · 📱 '+esc(prof.mobile):''):(SESS?'ग्राहक · 📱 '+esc(SESS.mobile):'ग्राहक')}</small></div></div>
+ <div class="dlist"><div class="pnl" ${V?'':'hidden'}><button class="pnb press" data-k="admin"><span>🛡️</span><b>एडमिन पैनल</b>${flowCount('admin')?`<i>${flowCount('admin')}</i>`:''}</button><button class="pnb press" data-k="vendor"><span>🧵</span><b>वेंडर पैनल</b>${flowCount('vendor')?`<i>${flowCount('vendor')}</i>`:''}</button><button class="pnb press" data-k="delivery"><span>🚴</span><b>डिलीवरी पैनल</b>${flowCount('delivery')?`<i>${flowCount('delivery')}</i>`:''}</button></div><div class="dset"><div class="dsr2"><span>${V?'🧵':'👤'}</span><b>${V?'वेंडर':'ग्राहक'}${SESS?' · '+esc(SESS.name):''}</b><button class="lgo2 press" data-lo="1">🚪 लॉगआउट</button></div><div class="dsr2"><span>🌗</span><b>थीम</b><div class="seg" id="sgT"><button data-th="light" class="${theme==='light'?'on':''}">☀️ लाइट</button><button data-th="dark" class="${theme==='dark'?'on':''}">🌙 डार्क</button></div></div>
  <div class="dsr2"><span>🌐</span><b>भाषा</b><div class="seg" id="sgL"><button data-lg="hi" class="${lang==='hi'?'on':''}">हिंदी</button><button data-lg="en" class="${lang==='en'?'on':''}">English</button></div></div></div>
  ${it.map(x=>`<button class="di" data-k="${x[0]}" style="animation-delay:${it.indexOf(x)*30}ms"><span>${x[1]}</span><b>${x[2]}</b>${x[3]?`<i class="dbg">${x[3]}</i>`:''}${x[0]==='notif'?`<em class="sw2 ${notifOn?'on':''}"></em>`:'<u>›</u>'}</button>`).join('')}</div><div class="dft">Door Butik · डेमो वर्ज़न</div></aside>`;
  ph.append(d);applyLang();
  d.onclick=e=>{if(e.target.closest('.dx')||e.target.classList.contains('dbd'))return closeMenu();
+  if(e.target.closest('[data-lo]')){closeMenu(logout);return}
   const ro=e.target.closest('[data-ro]');if(ro){setRole(ro.dataset.ro);closeMenu(()=>{showHome();toast(ro.dataset.ro==='vendor'?'वेंडर मोड चालू 🧵':'ग्राहक मोड चालू 👤')});return}
   const th=e.target.closest('[data-th]');if(th){theme=th.dataset.th;LS('db_theme',theme);applyTheme();d.querySelectorAll('#sgT button').forEach(b=>b.classList.toggle('on',b===th));return}
   const lg=e.target.closest('[data-lg]');if(lg){lang=lg.dataset.lg;LS('db_lang',lang);d.querySelectorAll('#sgL button').forEach(b=>b.classList.toggle('on',b===lg));applyLang();return}
@@ -5792,7 +5848,7 @@ applyTheme();
 showSplash();applyLang();
 
 /* ---------- ऐप के अंदर अपडेट ---------- */
-const APP_VER='2026-12-05.26';
+const APP_VER='2026-12-06.27';
 function showUpd(j){if($('.upd'))return;const o=document.createElement('div');o.className='upd';o.innerHTML=`<div class="updb"><div class="updi">⬆</div><h3>नया अपडेट आया है</h3><p>${esc(j.notes||'ऐप में नए सुधार हैं')}</p><button class="ok" data-a="u">अपडेट करें</button><button class="no" data-a="x">बाद में</button></div>`;ph.append(o);
  o.onclick=e=>{const a=e.target.dataset.a;if(a==='x')o.remove();if(a==='u'){e.target.textContent='अपडेट हो रहा है…';const go=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now());Promise.resolve().then(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(_){}}).then(go,go)}}}
 function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
