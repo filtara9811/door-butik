@@ -1305,7 +1305,7 @@ html[data-theme=dark] #seli .pill{--pb:#2a2030;background:#2a2030!important;bord
 .kmi u,.kmp u{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#5A1157;color:#FFB800;font:700 8px/16px sans-serif;text-align:center;text-decoration:none}.kmp u{font-size:12px;color:#fff;line-height:15px}
 .kmd{flex:1;position:relative;display:flex;align-items:baseline;justify-content:center;gap:4px;height:100%;padding-top:2px}.kmd em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:600 11px/15px 'Noto Sans Devanagari',sans-serif;font-style:normal;color:#5A1157;white-space:nowrap;display:flex;align-items:center;gap:5px}.kmd em i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#f1e7f2;text-align:center;line-height:16px;font-size:12px}
 .kmd input{width:90px;align-self:center;border:0;background:transparent;text-align:center;font:600 22px 'Noto Sans Devanagari',sans-serif;color:#2f2233;outline:0}.kmd input::placeholder{color:#cbbfce;font-weight:500}.kmd small{align-self:center;font-size:10px;color:#94a3b8}
-.kml{gap:0!important}.kdb .tray3{margin:14px 0 8px}.kdb .nb3{margin:0 0 12px}.kdb .kml .amrow{margin:10px 0 4px}.kdb .kmr{user-select:none;-webkit-user-select:none}.kdb .kmr input{user-select:text;-webkit-user-select:text}
+.kml{gap:0!important}
 /* edit tray: sirf kapda — zoom/ghumao model ke upar glass */
 #tray .chips2 .chip[data-i]{display:none}
 #tray .chips2{position:absolute;left:0;right:0;bottom:calc(100% + 10px);padding:0 12px}
@@ -4581,11 +4581,6 @@ function openCatalog(cb,onCancel,opts){
   l.f.adc=(l.f.adc||[]).filter(a=>a[0]!=='ctier');l.f.addons=l.f.addons||{};delete l.f.addons.ctier;
   if(ex>0){l.f.adc.push(['ctier',t[0]+' सिलाई','⭐',ex]);l.f.addons.ctier=1}
   l.f.vals=l.f.vals||{};Object.keys(d.v).forEach(k=>{if(d.v[k]!=='')l.f.vals[k]=d.v[k]});
-  if(d.hid&&d.hid.length)l.f.steps=l.f.steps.filter(x=>!d.hid.includes(x.id));
-  Object.entries(d.ren||{}).forEach(([k,n])=>{const x=l.f.steps.find(y=>y.id===k);if(x)x.h=n});
-  (d.xs||[]).forEach(x=>{const y=l.f.steps.find(z=>z.id===x.id);if(y)y.h=x.h;else l.f.steps.push({id:x.id,h:x.h,i:x.i})});
-  Object.entries(d.add||{}).forEach(([k,q])=>{if(q)l.f.addons[k]=q;else delete l.f.addons[k]});
-  if(d.size)l.f.curSize=d.size;
   {l.f.imgs=(l.f.imgs||[]).filter(x=>!(d._ri||[]).includes(x)).concat(d.refs||[]);d._ri=(d.refs||[]).slice();
    const n=(l.f.notes||'').split('\n').filter(x=>!x.startsWith('🪢 एसेसरीज:')&&!x.startsWith('📝 ग्राहक नोट:')),ad=[];if(d.acc&&d.acc.length)ad.push('🪢 एसेसरीज: '+d.acc.join(', '));if(d.note)ad.push('📝 ग्राहक नोट: '+d.note);l.f.notes=n.concat(ad).join('\n').trim()}
   loadLook(l);try{if($('#rows')){buildRows();paintTray()}}catch(_){}};
@@ -4593,7 +4588,7 @@ function openCatalog(cb,onCancel,opts){
   w.close();if(dw){try{dw.close()}catch(_){}dw=null}
   if(opts.multi){if(mode==='fill'){o.close();opts.onDone&&opts.onDone()}else toast('✓ '+m.name+' कार्ट में जुड़ गया')}
   else o.close()};
- const popup=m=>{const d=DV[m.id],pr=d?tiers(m)[d.tier||0][2]+ADD.reduce((t,a)=>t+a[3]*((d.add||{})[a[0]]||0),0):(m.bprice||BASE);
+ const popup=m=>{const d=DV[m.id],pr=d?tiers(m)[d.tier||0][2]:(m.bprice||BASE);
   const rel=(()=>{const P=pool().filter(x=>x.id!==m.id),mp=Array.isArray(m.rel)?m.rel:[],a=P.filter(x=>mp.includes(x.id)),b=P.filter(x=>!mp.includes(x.id)&&x.cat===m.cat&&gOf(x)===gOf(m)),c=mp.length?[]:P.filter(x=>x.cat!==m.cat&&gOf(x)===gOf(m));return a.concat(b,c).slice(0,14)})();
   const w=sheet(`<button class="pmx" data-close aria-label="बंद करें">✕</button><div class="kpp"><div class="kppi">${imgOf(m)}</div><div class="kppt"><h3 style="letter-spacing:0;margin:0">${esc(m.name)}</h3><p>${esc(catName(m.cat))} · ${cust.name?esc(cust.name):'ग्राहक'} के लिए</p><div class="khp">₹${pr}</div><small>सिलाई का भाव</small><button class="krb kpm press" id="kpa">＋ ऐड</button></div></div>${rel.length?`<div class="kdrel"><h4>🧵 इसी के साथ और जोड़ें <small>दाएँ स्क्रॉल करें →</small></h4><div class="krs" id="krs">${rel.map((r,i)=>`<div class="krc"><div class="kri">${imgOf(r)}</div><b>${esc(r.name)}</b><em>₹${r.bprice||BASE}</em><button class="krb press" data-ri="${i}">＋ ऐड</button></div>`).join('')}</div></div>`:''}`,{h:rel.length?'74%':'46%',pop:true});
   w.querySelectorAll('img[data-s2]').forEach(async im=>{try{const k=im.closest('.krc');const mm=k?rel[+k.querySelector('[data-ri]').dataset.ri]:m;await mm.lazy();im.src=mm.photo}catch(_){}});
@@ -4603,18 +4598,14 @@ function openCatalog(cb,onCancel,opts){
   $('#kpa',w).onclick=async e=>{const b=e.currentTarget;if(!opts.multi){b.classList.add('bz');return doAdd(m,w,'fill')}if(b.classList.contains('on'))return;b.disabled=true;try{picked=1;await cb(m);applyDV(m);added++;const c=$('#khcart em',o);if(c)c.textContent=added;b.classList.add('on');b.textContent='✓ जुड़ गया';pill()}catch(_){toast('नहीं जुड़ पाया')}b.disabled=false}};
  const detail=m=>{const eng=!!(cv&&orig&&$('#c'));const tp=tplOf(m.tpl||tplFor(m.cat).id),pn=(m.pn||PN0||[]).filter(Boolean),gl=(GRPS.find(x=>x[0]===gOf(m))||[0,'',m.__s2?'सिस्टम 2':''])[2];
   const d=DV[m.id]=DV[m.id]||{tier:0,v:{}},T=tiers(m);
-  d.hid=d.hid||[];d.ren=d.ren||{};d.xs=d.xs||[];d.add=d.add||{};d.size=d.size||'';
-  const flds=()=>tp.fields.filter(f=>f.head||!d.hid.includes(f.id)).concat(d.xs),nBox=()=>flds().filter(f=>!f.head).length;
-  const fl=()=>flds().map(f=>f.head?`<h5 class="kmh">${esc(f.h)}</h5>`:`<label class="kmr" data-k="${esc(f.id)}"><span class="kmi">${ico(f.i)}<u>▶</u></span><span class="kmd"><em>${esc(d.ren[f.id]||f.h)}<i>＋</i></em><input inputmode="decimal" autocomplete="off" placeholder="00.0" data-f="${esc(f.id)}" value="${esc(d.v[f.id]||'')}"><small>inch</small></span><span class="kmp">🎨<u>＋</u></span></label>`).join('')+'<div class="amrow"><button class="amb press" id="kma">नाप जोड़ें <b>＋</b></button></div><p class="lphint">किसी नाप को लंबा दबाइए — नाम बदलें या हटाएँ</p>';
-  const addT=()=>ADD.reduce((t,a)=>t+a[3]*(d.add[a[0]]||0),0),totP=()=>T[d.tier||0][2]+addT();
+  const fl=tp.fields.map(f=>f.head?`<h5 class="kmh">${esc(f.h)}</h5>`:`<label class="kmr"><span class="kmi">${ico(f.i)}<u>▶</u></span><span class="kmd"><em>${esc(f.h)}<i>＋</i></em><input inputmode="decimal" autocomplete="off" placeholder="00.0" data-f="${esc(f.id)}" value="${esc(d.v[f.id]||'')}"><small>inch</small></span><span class="kmp">🎨<u>＋</u></span></label>`).join('');
   const w=sheet(`<div class="kdt"><div class="kdh"><button class="khb press" data-close aria-label="वापस">←</button><b>प्रोडक्ट की डिटेल</b></div><div class="kdb"><div class="kdi">${imgOf(m)}${eng?'<canvas class="kdc" id="kdc"></canvas><div class="kdfab" id="kdfab"><button class="kdfx" id="kdfx" aria-label="बंद करें">⌄</button><button class="kdpb press" id="kdpb" aria-label="पार्ट जोड़ें"><svg viewBox="0 0 40 40"><circle cx="15" cy="15" r="9" fill="#ff7ab8" opacity=".75"/><circle cx="25" cy="15" r="9" fill="#ffd34d" opacity=".75"/><circle cx="20" cy="25" r="9" fill="#5cc8ff" opacity=".75"/></svg></button><div class="kdfz"><input type="range" id="kdz" min="10" max="400" value="100" aria-label="कपड़े का ज़ूम"></div><div class="kdfwr"><div class="kdfw" id="kdfw"></div><div class="fring kdring"><i>＋</i></div></div></div>':''}</div><div class="kdn"><h2>${esc(m.name)}</h2><div class="kdc"><span>${esc(catName(m.cat))}</span><span>${esc(gl)}</span><span>${esc(tp.name)} नाप</span></div></div>
   <div class="kds"><h4>⭐ सिलाई का पैकेज चुनिए</h4><div class="ktr" id="ktr">${T.map((t,i)=>`<button class="ktp ${i===(d.tier||0)?'on':''}" data-t="${i}"><b>${t[0]}</b><em>₹${t[2]}</em><small>${t[1]}</small></button>`).join('')}</div></div>
+  <div class="kds"><h4>🎨 रंग व कपड़ा</h4><button class="kfb press" id="kde"><span>✏️</span><b>कपड़ा लगाएँ · रंग बदलें</b><i>›</i></button></div>
   ${pn.length?`<div class="kds"><h4>👗 इसमें शामिल हिस्से</h4><div class="kdc">${pn.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
-  <div class="kds"><button class="kch" id="kmh"><span id="kmn">📏 नाप (${nBox()} बॉक्स)</span><i>⌄</i></button><div class="kml" id="kmb" style="display:none">${fl()}</div></div>
-  <div class="kds kex"><h4>📎 सैंपल और रेफरेंस फोटो</h4><p class="kxs">पसंद की फोटो या सैंपल प्रोडक्ट की फोटो जोड़िए — सिलाई वाले को मिलेगी।</p><div class="pegal" id="kx2"></div>
-   <div class="tray3" id="ktr3"><div class="tc"><small>मटीरियल</small><div class="tp" id="ktm"></div></div><div class="tc"><small>साइज़</small><div class="tp" id="kts"></div></div><div class="tc"><small>डिज़ाइन फोटो</small><div class="tp" id="ktf"></div></div></div>
-   <div class="nb3"><div class="t" id="knt">नोट लिखें…</div><button class="press" id="kclip" aria-label="फोटो जोड़ें">📎</button><button class="press mic" id="kmic" aria-label="बोलकर नोट">${MIC(20)}</button></div></div></div>
-  <div class="kdfo"><div class="kdt2"><small>कुल सिलाई</small><b id="kdp">₹${totP()}</b></div><button class="khc press" id="kda">🛒 ADD TO CART</button></div></div>`,{h:'100%',r:'0px',bg:'#fff',pop:false});
+  <div class="kds"><button class="kch" id="kmh"><span>📏 नाप (${tp.fields.filter(f=>!f.head).length} बॉक्स)</span><i>⌄</i></button><div class="kml" id="kmb" style="display:none">${fl}</div></div>
+  <div class="kds kex"><h4>📎 सैंपल और रेफरेंस फोटो</h4><p class="kxs">पसंद की फोटो या सैंपल प्रोडक्ट की फोटो जोड़िए — सिलाई वाले को मिलेगी।</p><div class="pegal" id="kx2"></div></div></div>
+  <div class="kdfo"><div class="kdt2"><small>कुल सिलाई</small><b id="kdp">₹${T[d.tier||0][2]}</b></div><button class="khc press" id="kda">🛒 ADD TO CART</button></div></div>`,{h:'100%',r:'0px',bg:'#fff',pop:false});
   dw=w;let openFab=()=>{};{const kb=w.querySelector('.kdb');if(kb&&(m.desc||m.specs||(m.gal&&m.gal.length)))kb.insertAdjacentHTML('beforeend',extraHTML(m))}
   if(eng){const kc=$('#kdc',w),F=$('#kdfab',w),zr=$('#kdz',w),SWf=$('#kdfw',w),bg0=bg,ctx=kc.getContext('2d');
    const c0=w.close;w.close=()=>{window.__mir=null;bg=bg0;try{render()}catch(_){}c0()};
@@ -4638,52 +4629,15 @@ function openCatalog(cb,onCancel,opts){
    (async()=>{try{if(m.lazy)await m.lazy();bg={k:'none'};if(curModel.id!==m.id)await setModel(m,true);else render();window.__mir=mir;mir();kc.style.display='block';const im=$('.kdi>img',w);if(im)im.style.display='none';sync()}catch(_){}})()}
   w.querySelector('.sh').classList.add('kfull');w.querySelectorAll('img[data-s2]').forEach(async im=>{await m.lazy();im.src=m.photo});
   $('.bd',w).onclick=w.close;w.querySelectorAll('[data-close]').forEach(b=>b.onclick=w.close);
-  const kmb=$('#kmb',w);kmb.oninput=e=>{const i=e.target.closest('input[data-f]');if(i)d.v[i.dataset.f]=i.value.trim()};
-  const pDT=()=>{$('#kdp',w).textContent='₹'+totP();
-   const sel=ADD.filter(a=>d.add[a[0]]),st=a=>`<span class="stk">${a.slice(0,3).join('')}${a.length>3?`<em>+${a.length-3}</em>`:''}</span>`;
-   $('#ktm',w).innerHTML=`${sel.length?st(sel.map(a=>`<span class="sb1">${ico(a[5]||a[2])}</span>`)):'<span class="sb1 e">🪡</span>'}<b>${sel.length?`${sel.length} आइटम · ₹${addT()}`:'डोरी, ज़िप…'}</b><button class="pl press" tabindex="-1">＋</button>`;
-   $('#kts',w).innerHTML=`<span class="sb1 ${d.size?'':'e'}">${d.size?esc(d.size):'XL'}</span><b>${d.size?'साइज़ '+esc(d.size):'M · L · XL'}</b><button class="pl press" tabindex="-1">＋</button>`;
-   $('#ktf',w).innerHTML=`${d.refs.length?st(d.refs.map(g=>`<img class="sb1 im" src="${g}" alt="">`)):'<span class="sb1 e">🖼️</span>'}<b>${d.refs.length?d.refs.length+' फोटो':'फोटो / डिज़ाइन'}</b><button class="pl press" tabindex="-1">＋</button>`;
-   const nt=$('#knt',w);nt.textContent=d.note||'नोट लिखें…';nt.classList.toggle('has',!!d.note)};
-  const rML=()=>{kmb.innerHTML=fl();$('#kmn',w).textContent=`📏 नाप (${nBox()} बॉक्स)`};
-  /* नया नाप जोड़ें */
-  kmb.addEventListener('click',e=>{if(!e.target.closest('#kma'))return;e.preventDefault();let ic=OPTS[0][1];
-   const o=sheet(`<h3>नाप जोड़ें</h3><p class="sub">नाम लिखें और तरीका चुनें</p><input class="nm" id="nn" placeholder="उदा. कमर, हिप, लंबाई..."><div class="sc"><div class="grid3">${OPTS.map((x,i)=>`<div class="opt" data-i="${i}"><div>${x[1]}</div>${x[0]}</div>`).join('')}</div></div><div class="two"><button class="btn ghost press" data-close>रद्द</button><button class="btn green press" id="ok">जोड़ें</button></div>`,{h:'66%'});
-   o.querySelector('.grid3').onclick=e2=>{const c=e2.target.closest('.opt');if(!c)return;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');ic=OPTS[c.dataset.i][1];$('#nn',o).value=OPTS[c.dataset.i][0]};
-   $('#ok',o).onclick=()=>{const n=$('#nn',o).value.trim();if(!n)return toast('नाम लिखें');d.xs.push({id:'c'+Date.now(),h:n,i:ic});rML();o.close();toast(n+' जुड़ गया ✓')}});
-  /* लंबा दबाकर: नाम बदलें / हटाएँ */
-  {let lt=0,lk=null;const go=k=>{const f=flds().find(x=>x.id===k);if(!f)return;const nm=d.ren[k]||f.h;
-    const o=sheet(`<h3 style="letter-spacing:0">${esc(nm)}</h3><p class="sub">नाम बदलें या यह नाप हटाएँ</p><input class="nm" id="rn" value="${esc(nm)}"><div class="two"><button class="btn ghost press" id="rd">🗑 हटाएँ</button><button class="btn gold press" id="rs">✓ सेव</button></div>`,{h:'44%'});
-    $('#rs',o).onclick=()=>{const v=$('#rn',o).value.trim();if(!v)return toast('नाम लिखें');const x=d.xs.find(y=>y.id===k);if(x)x.h=v;else d.ren[k]=v;rML();o.close();toast('नाम बदल गया ✓')};
-    $('#rd',o).onclick=()=>{if(nBox()<2)return toast('कम से कम एक नाप रहने दें');const j=d.xs.findIndex(y=>y.id===k);if(j>=0)d.xs.splice(j,1);else d.hid.push(k);delete d.v[k];rML();o.close();toast(nm+' हटा दिया')}};
-   kmb.addEventListener('pointerdown',e=>{const r=e.target.closest('.kmr');if(!r)return;lk=r.dataset.k;clearTimeout(lt);lt=setTimeout(()=>{lt=0;try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}go(lk)},550)});
-   ['pointerup','pointercancel','pointerleave'].forEach(t=>kmb.addEventListener(t,()=>clearTimeout(lt)));kmb.addEventListener('contextmenu',e=>{if(e.target.closest('.kmr'))e.preventDefault()})}
+  w.querySelectorAll('.kmr input').forEach(i=>i.oninput=()=>{d.v[i.dataset.f]=i.value.trim()});
   {const mh=$('#kmh',w),mb=$('#kmb',w);mh.onclick=()=>{const on=mb.style.display==='none';mb.style.display=on?'':'none';mh.classList.toggle('open',on)};
    d.refs=d.refs||[];d.acc=d.acc||[];d.note=d.note||'';
-   const pR=()=>{$('#kx2',w).innerHTML=d.refs.map((g,i)=>`<div class="pgi"><img src="${g}"><i data-d="${i}">✕</i></div>`).join('')+'<button class="pgi pga" data-a="1">＋</button>';pDT()};pR();
-   const addRef=()=>{if(d.refs.length>=5)return toast('5 फोटो तक');pickImage(async f=>{d.refs.push(await readSmall(f));pR()},'डिज़ाइन / रेफरेंस फोटो')};
-   /* मटीरियल: डोरी, ज़िप, लेस… (कीमत कुल में जुड़ती है) */
-   const mat=()=>{let g='';const o=sheet(`<div class="sth"><h3>मटीरियल · डोरी, ज़िप…</h3><button class="sx" data-close aria-label="बंद करें">✕</button></div><div class="sc" id="kmg"></div><button class="gbar press" data-close><span class="gth" id="kmth"></span><b id="kmtt"></b><i>➜</i></button>`,{h:'86%',bg:'#f5f5f5',r:'40px'});
-    const pm=()=>{const G=[...new Set(ADD.map(grpOf))],it=ADD.filter(a=>!g||grpOf(a)===g),sel=ADD.filter(a=>d.add[a[0]]);
-     $('#kmg',o).innerHTML=`<div class="fstrip"><button class="fc ${!g?'on':''}" data-g=""><span>🛍️</span><small>सभी</small></button>${G.map(n=>`<button class="fc ${g===n?'on':''}" data-g="${esc(n)}"><span>${ADD.find(a=>grpOf(a)===n)[2]}</span><small>${esc(n)}</small>${sel.some(a=>grpOf(a)===n)?'<u>✓</u>':''}</button>`).join('')}</div>`+it.map(a=>{const q=d.add[a[0]]||0;return `<div class="mrow ${q?'on':''}" data-id="${a[0]}"><span class="rd">${q?'✓':''}</span><div class="mtx"><b>${esc(a[1])}</b><small>${esc(grpOf(a))}</small><strong>₹${a[3]}${q>1?` × ${q} = ₹${a[3]*q}`:''}</strong></div><span class="mim">${ico(a[5]||a[2])}</span>${q?`<div class="mst"><i data-s="-1">−</i><em>${q}</em><i data-s="1">+</i></div>`:'<button class="madd press" data-s="1">Add</button>'}</div>`}).join('');
-     $('#kmth',o).innerHTML=sel.slice(0,3).map(a=>`<i>${ico(a[5]||a[2])}</i>`).join('')||'<i>🛍️</i>';$('#kmtt',o).textContent=sel.length?`₹${addT()} · ${sel.length} आइटम`:'कुछ चुनें';pDT()};pm();
-    $('#kmg',o).onclick=e=>{const x=e.target.closest('[data-g]');if(x){g=x.dataset.g;return pm()}const r=e.target.closest('.mrow');if(!r)return;const id=r.dataset.id,b=e.target.closest('[data-s]');
-     if(b)d.add[id]=Math.max(0,(d.add[id]||0)+ +b.dataset.s);else if(!(d.add[id]||0))d.add[id]=1;else return;if(!d.add[id])delete d.add[id];pm()}};
-   /* साइज़: M · L · XL चुनते ही नाप अपने-आप भरें */
-   const size=()=>{const t=tp;if(!t.sizes||!t.sizes.length)return toast('इस प्रोडक्ट का साइज़ चार्ट नहीं है');
-    const o=sheet(`<h3>साइज़ चुनें</h3><p class="sub">${esc(t.name||'')} — चुनते ही नाप अपने-आप भर जाएँगे (बाद में बदल सकते हैं)</p><div class="sc"><div class="szg">${t.sizes.map(z=>`<button data-s="${esc(z.n)}" class="${d.size===z.n?'on':''}"><b>${esc(z.n)}</b><small>${t.fields.filter(x=>!x.head).slice(0,2).map(x=>`${esc(x.h)} ${z.v[x.id]??'–'}`).join(' · ')}</small></button>`).join('')}</div></div>`,{h:'64%'});
-    $('.szg',o).onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const z=t.sizes.find(x=>x.n===b.dataset.s);if(!z)return;d.size=z.n;let n=0;flds().forEach(f=>{const v=z.v[f.id];if(!f.head&&v!==undefined&&v!==''){d.v[f.id]=String(v);n++}});rML();if(kmb.style.display==='none'){kmb.style.display='';$('#kmh',w).classList.add('open')}pDT();o.close();toast(`साइज़ ${z.n} — ${n} नाप भर गए ✓`)}};
-   /* नोट: लिखें या बोलें */
-   const note=()=>{const o=sheet(`<h3>नोट</h3><p class="sub">सिलाई वाले के लिए कुछ खास — लिखें या 🎙 बोलें</p><div class="sc"><div class="nmrow"><textarea class="ta" id="kta" placeholder="जैसे: गला थोड़ा गहरा, बाजू पर लेस">${esc(d.note)}</textarea><button class="nmic big press" id="ktm2" aria-label="बोलकर लिखें">${MIC(26)}</button></div></div><button class="btn gold press" id="kok">✓ सेव</button>`,{h:'56%'});
-    $('#ktm2',o).onclick=function(){dictate(t=>{if(!t)return;const a=$('#kta',o);a.value=(a.value.trim()+' '+t).trim()},this)};
-    $('#kok',o).onclick=()=>{d.note=$('#kta',o).value.trim();pDT();o.close();if(d.note)toast('नोट सेव ✓')}};
-   $('#ktr3',w).onclick=e=>{const t=e.target.closest('.tp');if(!t)return;({ktm:mat,kts:size,ktf:addRef})[t.id]()};
-   $('#knt',w).onclick=note;$('#kclip',w).onclick=addRef;
-   $('#kmic',w).onclick=function(){dictate(t=>{if(!t)return;d.note=(d.note+' '+t).trim();pDT();toast('🎙 नोट जुड़ गया ✓')},this)};
+   const pR=()=>{$('#kx2',w).innerHTML=d.refs.map((g,i)=>`<div class="pgi"><img src="${g}"><i data-d="${i}">✕</i></div>`).join('')+'<button class="pgi pga" data-a="1">＋</button>'};pR();
    $('#kx2',w).onclick=e=>{const x=e.target.closest('[data-d]');if(x){d.refs.splice(+x.dataset.d,1);return pR()}if(e.target.closest('[data-a]')){if(d.refs.length>=5)return toast('5 फोटो तक');pickImage(async f=>{d.refs.push(await readSmall(f));pR()},'रेफरेंस फोटो')}};
    }
-  w.querySelectorAll('.ktp').forEach(b=>b.onclick=()=>{d.tier=+b.dataset.t;w.querySelectorAll('.ktp').forEach(x=>x.classList.toggle('on',x===b));pDT()});
-  $('#kda',w).onclick=()=>popup(m)};
+  w.querySelectorAll('.ktp').forEach(b=>b.onclick=()=>{d.tier=+b.dataset.t;w.querySelectorAll('.ktp').forEach(x=>x.classList.toggle('on',x===b));$('#kdp',w).textContent='₹'+T[d.tier][2]});
+  $('#kda',w).onclick=()=>popup(m);
+  $('#kde',w).onclick=async()=>{if(eng){openFab();return}if(m.lazy)await m.lazy();w.close();o.close();if($('#seli'))closeDrop();await setModel(m,true);try{closeTray()}catch(_){}try{const hs=$('#hscr');hs&&hs.scrollTo({top:0})}catch(_){}toast(m.name+' — कपड़े का हिस्सा दबाकर एडिट कीजिए')}};
  draw();if(host)window.__catDraw=draw;try{loadSys().then(()=>{if(!picked&&document.body.contains(o)&&!q)draw()})}catch(_){}
  o.onclick=e=>{if(o._pd){return}const g=e.target.closest('[data-g]');if(g){grp=g.dataset.g;return draw()}const k=e.target.closest('[data-k]');if(k){cat=k.dataset.k;return draw()}
   if(e.target.closest('[data-close]'))return o.close();
